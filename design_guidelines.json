@@ -1,0 +1,131 @@
+{
+  "project_overview": {
+    "name": "Swalpa Adjust Maadi - Interactive Auto Rickshaw Portfolio",
+    "theme": "Wispr Flow aesthetics meets Bangalore Auto Rickshaw Journey",
+    "concept": "An interactive portfolio landing screen styled as an auto rickshaw ride through Bangalore, where every upcoming stop will represent a chapter of the career. Set up style, landing hero, hop-in lever, fare meter, audio honk, and scroll-driven auto rickshaw on a near-black asphalt road.",
+    "app_type": "portfolio",
+    "file_format": "js"
+  },
+  "color_palette": {
+    "background_cream": "#FEFFEE",
+    "road_near_black": "#18181B",
+    "road_text": "#FFFFFF",
+    "accent_lavender": "#EAD7FB",
+    "accent_dark_green": "#1F4A40",
+    "accent_yellow": "#FACC15",
+    "border_black": "#000000",
+    "muted_text": "#52525B",
+    "glass_background": "rgba(254, 255, 238, 0.85)"
+  },
+  "typography": {
+    "primary_font": "Figtree, sans-serif",
+    "google_font_cdn": "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap",
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-none",
+      "h2_section": "text-2xl sm:text-4xl font-bold tracking-tight text-slate-900",
+      "subtitle": "text-lg sm:text-xl font-medium text-slate-700 leading-relaxed",
+      "body": "text-base font-normal text-slate-700 leading-relaxed",
+      "badge": "text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full",
+      "meter_mono": "font-mono font-bold tracking-widest text-emerald-400"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_philosophy": "Generous Wispr Flow aesthetic: 2-3x padding with clean boundaries, thick 2px-3px solid black outlines on lavender elements, rounded 2xl/3xl corners.",
+    "container": "max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-16",
+    "card_style": "bg-[#EAD7FB] border-3 border-black rounded-3xl p-6 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all",
+    "green_card_style": "bg-[#1F4A40] text-white border-3 border-black rounded-3xl p-6 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+  },
+  "key_components": [
+    {
+      "name": "NavigationHeader",
+      "path": "src/components/NavigationHeader.js",
+      "description": "Top sticky navigation with cream semi-transparent glass backdrop (`bg-[#FEFFEE]/80 backdrop-blur-md`), thick black bottom border, logo 'Swalpa Adjust Maadi', live status badge ('Meter Off' / 'Meter Running'), sound toggle button, and quick jump controls.",
+      "data_testids": ["navbar", "nav-logo", "nav-sound-toggle", "nav-meter-status"]
+    },
+    {
+      "name": "HeroSection",
+      "path": "src/components/HeroSection.js",
+      "description": "Cream background section featuring line-by-line staggered text reveal: 'Swalpa Adjust Maadi' and 'Squeeze in. It's a long ride from Benne Dosa to LA.' Hand-drawn SVG illustrations of Vidhana Soudha, rain trees, filter coffee tumbler, and roadside dhaba. Features the interactive Hop-In Lever.",
+      "data_testids": ["hero-section", "hero-headline", "hero-subheading", "illustration-vidhana-soudha", "illustration-rain-trees", "illustration-coffee"]
+    },
+    {
+      "name": "HopInLever",
+      "path": "src/components/HopInLever.js",
+      "description": "Playful physical lever switch control styled in Lavender `#EAD7FB` and Dark Green `#1F4A40` with thick black borders. Pulling or tapping the lever plays Web Audio API synthesized auto horn ('Pomp-Pomp!'), starts the digital fare meter at ₹0.00 / 0.0 km, and unlocks full ride scroll navigation.",
+      "data_testids": ["hop-in-lever", "lever-handle", "lever-status", "honk-button"]
+    },
+    {
+      "name": "FareMeter",
+      "path": "src/components/FareMeter.js",
+      "description": "Wispr Flow styled floating digital rickshaw fare meter widget fixed at top-right or bottom. Displays real-time fare dynamically incrementing as user scrolls along the road (Base Fare ₹30, ₹15/km), current distance travelled, speed, and trip status ('PARKED AT INDIRANAGAR' -> 'EN ROUTE TO LA').",
+      "data_testids": ["fare-meter", "meter-amount", "meter-distance", "meter-status-pill"]
+    },
+    {
+      "name": "RoadContainer",
+      "path": "src/components/RoadContainer.js",
+      "description": "Near-black `#18181B` central road section with dashed yellow centerlines and embedded white text on asphalt. Houses the scroll-driven Auto Rickshaw hero vehicle that moves along the road based on window scroll progress. Contains roadside chapters placeholders for future stops.",
+      "data_testids": ["road-container", "road-asphalt", "auto-rickshaw-vehicle", "chapter-placeholder-1", "chapter-placeholder-2", "chapter-placeholder-3"]
+    },
+    {
+      "name": "AutoRickshawSVG",
+      "path": "src/components/AutoRickshawSVG.js",
+      "description": "Custom inline SVG hand-drawn illustration of iconic Bangalore Auto Rickshaw (yellow canopy, dark green body `#1F4A40`, lavender seat details `#EAD7FB`, black outline strokes, headlights with animated glow, turning wheels).",
+      "data_testids": ["auto-rickshaw-svg", "rickshaw-wheels"]
+    },
+    {
+      "name": "EditorialMarquee",
+      "path": "src/components/EditorialMarquee.js",
+      "description": "Slow, smooth drifting editorial marquee ticker in lavender `#EAD7FB` background with thick top/bottom black borders, featuring fun Bangalore slang & career milestones: 'BENNE DOSA ➔ SILICON VALLEY ➔ AUTO RICKSHAW CHRONICLES ➔ SWALPA ADJUST MAADI ➔ NEXT STOP: LA'.",
+      "data_testids": ["editorial-marquee"]
+    },
+    {
+      "name": "AudioController",
+      "path": "src/utils/audio.js",
+      "description": "Web Audio API helper synthesizing classic dual-pitch auto rickshaw horn (440Hz + 880Hz square/triangle oscillators with quick pitch drop) and engine idling rumble sound without external media assets.",
+      "data_testids": ["audio-controller"]
+    }
+  ],
+  "illustrations_spec": {
+    "style": "Clean light hand-drawn inline SVG line art with solid black 2px stroke, minimal fill accents using lavender `#EAD7FB` and dark green `#1F4A40`.",
+    "elements": [
+      "Hero Auto Rickshaw (Yellow roof, green lower body, lavender windshield trim, black wheels)",
+      "Vidhana Soudha iconic dome outline",
+      "Bangalore Rain Trees with lush canopy outlines",
+      "Filter Coffee tumbler & dabara set with steam line art",
+      "Roadside South Indian Dhaba / Tiffin Stall with signboard",
+      "Milestone road signboards: 'Indiranagar 0km', 'Koramangala 3km', 'LA Airport 14,000km'"
+    ]
+  },
+  "testing_attributes": {
+    "rule": "ALL interactive components, buttons, inputs, key status text, and section containers MUST include explicit data-testid attributes.",
+    "list": [
+      "data-testid=\"navbar\"",
+      "data-testid=\"nav-logo\"",
+      "data-testid=\"nav-sound-toggle\"",
+      "data-testid=\"hero-section\"",
+      "data-testid=\"hero-headline\"",
+      "data-testid=\"hero-subheading\"",
+      "data-testid=\"hop-in-lever\"",
+      "data-testid=\"honk-button\"",
+      "data-testid=\"fare-meter\"",
+      "data-testid=\"meter-amount\"",
+      "data-testid=\"meter-distance\"",
+      "data-testid=\"road-container\"",
+      "data-testid=\"auto-rickshaw-vehicle\"",
+      "data-testid=\"editorial-marquee\"",
+      "data-testid=\"chapter-placeholder-1\"",
+      "data-testid=\"chapter-placeholder-2\""
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Load Figtree font in public/index.html via Google Fonts CDN link and set `font-family: 'Figtree', sans-serif;` as the default in index.css.",
+    "2. Configure tailwind.config.js to include color primitives: `cream: '#FEFFEE'`, `road: '#18181B'`, `lavender: '#EAD7FB'`, `darkgreen: '#1F4A40'`. Define border-3 utility (`borderWidth: { 3: '3px' }`).",
+    "3. Build Web Audio API sound generator in src/utils/audio.js for authentic auto rickshaw horn sound ('Pomp-Pomp!') and subtle engine idle beat on hop-in lever trigger.",
+    "4. Create HopInLever.js component with smooth Framer Motion spring lever drag/click interaction. Pulling lever sets `isHoppedIn = true`, triggers horn audio, starts the fare meter counter, and enables smooth scrolling.",
+    "5. Create FareMeter.js component: Wispr-Flow pill widget tracking scroll progress via Framer Motion `useScroll()`. Displays live fare (₹30 minimum base fare + distance counter), current location status, and honk button.",
+    "6. Create RoadContainer.js: Near-black `#18181B` road layout with white pavement markings, embedded text on road ('KEEP SCROLLING ➔', 'CHAPTER 1 AHEAD', 'SWALPA ADJUST MAADI'), roadside SVG rain trees, filter coffee shop, dhaba, and coming-soon chapter cards with thick black borders.",
+    "7. Render AutoRickshawSVG.js riding along the road track driven by scroll position using Framer Motion `useTransform` and `useScroll` with subtle bouncing/wobble idle animation.",
+    "8. Ensure mobile responsiveness: layout must scale seamlessly on mobile devices with sticky fare meter controls, touch-friendly lever, and scroll tracking.",
+    "9. Add data-testid attributes to all interactive and key informational elements as mandated."
+  ]
+}

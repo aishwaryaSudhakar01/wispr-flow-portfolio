@@ -1,0 +1,29 @@
+# Swalpa Adjust Maadi — PRD
+
+## Original problem statement
+I want to build an interactive portfolio about me. It's an auto rickshaw ride through Bangalore, and every step is a chapter of my career.
+The look should feel like Wispr Flow's website meets Bangalore:
+- Cream background around hex #FEFFEE
+- Near-black for the main road, with white text on it
+- A lavender accent around #EAD7FB, with thick black borders and rounded corners
+- A dark green accent around #1F4A40
+- The font Figtree
+- Clean, playful, with lots of space and simple, hand-drawn, light illustrations
+It has to work well on mobile. Don't build the stops yet. Just set up the style and empty landing screen. Know that this is going to be a Wispr Flow cum Bangalore vibe.
+
+User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride from Benne Dosa to LA." Hop-in lever: tap auto-honks, meter starts at zero, then scrolling drives the auto forward. Inline SVG line art (black strokes, lavender/green accents): Vidhana Soudha skyline, rain trees, auto rickshaw hero, filter coffee tumbler and dhaba details.
+
+## Architecture
+Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
+
+## Implemented (2026-10-29)
+- Style system: cream/ink/road/lavender/moss tokens, Figtree, 3px borders, grain overlay, SVG favicon/logo mark
+- Landing: masked line reveal headline, coffee tumbler with steam, parallax skyline (far/mid/near layers), dhaba, rain trees
+- Hop-in lever (tap or drag) → honk + "For hire" flag flips to running fare meter (₹0, ₹15/km, 14,000 km total)
+- Scroll locked until hop-in; then 600vh scroll drives the auto (wheels spin, exhaust, world moves, painted road text, placeholder stop signs, LA at the end)
+- End section: slow marquee, "stops being paved", back-to-stand button, footer; sound toggle + honk button
+
+## Backlog
+- P0: Build the career stops (chapters) along the road
+- P1: Stop detail panels, real about/contact info
+- P2: Night mode ride, rain weather easter egg
