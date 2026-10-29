@@ -1,8 +1,29 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const S = { stroke: "#0B0B0B", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" };
 
 const SEAT = "M74 32 H144 Q150 32 150 38 V82 H68 V38 Q68 32 74 32 Z";
+
+const SKIN = "#E2B08A";
+
+const WavingHand = () => (
+  <motion.g
+    data-testid="avatar-wave"
+    initial={{ opacity: 0, scale: 0.4 }}
+    animate={{ opacity: 1, scale: 1, rotate: [-12, 16, -12] }}
+    exit={{ opacity: 0, scale: 0.4 }}
+    transition={{ rotate: { duration: 0.6, repeat: Infinity, ease: "easeInOut" }, default: { duration: 0.25 } }}
+    style={{ transformOrigin: "132px 76px", transformBox: "view-box" }}
+  >
+    <path d="M132 76 L146 46" stroke="#0B0B0B" strokeWidth="9" strokeLinecap="round" />
+    <path d="M132 76 L146 46" stroke={SKIN} strokeWidth="5" strokeLinecap="round" />
+    <path d="M141 34 V27 M146 32 V25 M151 33 V27 M155 37 V32" stroke="#0B0B0B" strokeWidth="6" strokeLinecap="round" />
+    <path d="M141 34 V27 M146 32 V25 M151 33 V27 M155 37 V32" stroke={SKIN} strokeWidth="2.6" strokeLinecap="round" />
+    <ellipse cx="148" cy="41" rx="8" ry="8.5" fill={SKIN} stroke="#0B0B0B" strokeWidth="2.5" />
+    <path d="M141 44 L136 39" stroke="#0B0B0B" strokeWidth="6" strokeLinecap="round" />
+    <path d="M141 44 L136 39" stroke={SKIN} strokeWidth="2.6" strokeLinecap="round" />
+  </motion.g>
+);
 
 const Wheel = ({ cx, cy, r, rotate }) => (
   <motion.g style={{ rotate }}>
@@ -12,7 +33,7 @@ const Wheel = ({ cx, cy, r, rotate }) => (
   </motion.g>
 );
 
-export const AutoRickshaw = ({ wheelRotate, running }) => (
+export const AutoRickshaw = ({ wheelRotate, running, reacting }) => (
   <svg viewBox="0 0 240 160" className="h-auto w-full overflow-visible" fill="none" data-testid="auto-rickshaw-svg" aria-label="Auto rickshaw">
     {running &&
       [0, 1, 2].map((i) => (
@@ -37,7 +58,11 @@ export const AutoRickshaw = ({ wheelRotate, running }) => (
       <path d="M20 84 Q14 44 36 24 Q48 14 70 14 L166 14 Q186 14 194 30 L208 80 Z" fill="#EAD7FB" />
       <path d="M40 24 H164" strokeWidth="2" />
       <path d={SEAT} fill="#FEFFEE" />
-      <image href="/aishwarya-avatar.png" x="64" y="20" width="90" height="90" clipPath="url(#seat-clip)" data-testid="auto-avatar" />
+      <g clipPath="url(#seat-clip)">
+        <motion.g animate={reacting ? { y: [0, -4, 0], rotate: [0, -3, 0] } : { y: 0, rotate: 0 }} transition={reacting ? { duration: 0.6, repeat: Infinity } : { duration: 0.3 }}>
+          <image href="/aishwarya-avatar.png?v=2" x="64" y="20" width="90" height="90" data-testid="auto-avatar" />
+        </motion.g>
+      </g>
       <path d={SEAT} fill="none" />
       <path d="M156 30 H184 L198 80 H156 Z" fill="#FEFFEE" />
       <path d="M166 62 L186 54" />
@@ -52,5 +77,6 @@ export const AutoRickshaw = ({ wheelRotate, running }) => (
     <text x="125" y="117.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0B0B0B" fontFamily="Figtree, sans-serif">KA 01 SAM</text>
     <Wheel cx={60} cy={130} r={22} rotate={wheelRotate} />
     <Wheel cx={196} cy={132} r={18} rotate={wheelRotate} />
+    <AnimatePresence>{reacting && <WavingHand key="wave" />}</AnimatePresence>
   </svg>
 );

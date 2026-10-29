@@ -17,6 +17,7 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
 ## Implemented (2026-10-29)
+- Iteration 3: lighter-skin avatar, avatar waves + bounces at each stop (with driver bubble), night ride (dusk sky, stars, moon, glowing streetlights from ~60% of ride)
 - Iteration 2: removed "interactive portfolio" pill and nav wordmark, headline raised with intro right below, "Aishwarya for hire" meter flag, bitmoji-style avatar (generated from user photo, /public/aishwarya-avatar.png) seated in the auto, driver speech bubbles per phase (start, stops 01-03, LA)
 - Style system: cream/ink/road/lavender/moss tokens, Figtree, 3px borders, grain overlay, SVG favicon/logo mark
 - Landing: masked line reveal headline, coffee tumbler with steam, parallax skyline (far/mid/near layers), dhaba, rain trees

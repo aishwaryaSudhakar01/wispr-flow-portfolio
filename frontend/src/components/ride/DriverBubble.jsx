@@ -6,16 +6,19 @@ const LINES = [
   { from: 0.36, to: 0.46, text: "First stop, madam. Meter-u running!" },
   { from: 0.57, to: 0.68, text: "Traffic jam-u. Just 2 minutes, madam." },
   { from: 0.78, to: 0.88, text: "Almost there. Silk Board was worse!" },
-  { from: 0.94, to: 1.01, text: "LA bantu! One-and-half extra, madam?" },
+  { from: 0.89, to: 0.955, text: "LA bantu! One-and-half extra, madam?" },
 ];
 
-export const DriverBubble = ({ progress, active }) => {
+export const usePhase = (progress, active) => {
   const [idx, setIdx] = useState(-1);
   useMotionValueEvent(progress, "change", (v) => {
     setIdx(LINES.findIndex((l) => v >= l.from && v < l.to));
   });
-  const line = active ? LINES[idx] : null;
+  return active ? idx : -1;
+};
 
+export const DriverBubble = ({ idx }) => {
+  const line = LINES[idx];
   return (
     <div className="pointer-events-none absolute bottom-[88%] left-[38%] z-20 w-max max-w-[58vw] md:max-w-[300px]">
       <AnimatePresence>

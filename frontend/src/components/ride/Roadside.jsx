@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { VidhanaSoudha, RainTree, Dhaba, Milestone, Signboard, PalmTree, FarSkyline } from "./Illustrations";
+import { StreetLight } from "./Night";
 
 const rise = (delay) => ({
   initial: { opacity: 0, y: 40 },
@@ -33,8 +34,13 @@ const stops = [
   { left: "344vw", title: "STOP 03", sub: "Being paved" },
 ];
 
-export const NearLayer = ({ x }) => (
+export const NearLayer = ({ x, night }) => (
   <motion.div style={{ x }} className="absolute bottom-0 left-0 h-0 w-[500vw]">
+    {["284vw", "330vw", "372vw", "426vw", "470vw"].map((left) => (
+      <At key={left} left={left} className="w-[12vw] md:w-[5vw]">
+        <StreetLight glow={night} className="w-full" />
+      </At>
+    ))}
     <At left="1vw" className="w-[30vw] md:!left-[42vw] md:w-[12vw]" delay={0.7}>
       <RainTree className="h-auto w-full" />
     </At>

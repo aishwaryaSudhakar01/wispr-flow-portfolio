@@ -7,6 +7,7 @@ import { Headline } from "@/components/ride/Headline";
 import { FarLayer, MidLayer, NearLayer } from "@/components/ride/Roadside";
 import { Road } from "@/components/ride/Road";
 import { EndOfRoad } from "@/components/ride/EndOfRoad";
+import { NightSky } from "@/components/ride/Night";
 
 export default function Landing() {
   const [hopped, setHopped] = useState(false);
@@ -47,6 +48,7 @@ export default function Landing() {
   const dashPos = useTransform(progress, (v) => `${-v * 400}vw 0`);
   const headOpacity = useTransform(progress, [0, 0.07], [1, 0]);
   const headY = useTransform(progress, [0, 0.07], [0, -90]);
+  const night = useTransform(progress, [0.6, 0.9], [0, 1]);
 
   const beep = () => {
     if (!muted) honk();
@@ -67,9 +69,10 @@ export default function Landing() {
       <section ref={rideRef} data-testid="ride-section" className="relative" style={{ height: "600vh" }}>
         <div onPointerMove={onMove} className="sticky top-0 h-[100svh] overflow-hidden" style={{ "--road": "clamp(260px, 40svh, 420px)" }}>
           <div className="absolute inset-x-0 top-0" style={{ bottom: "var(--road)" }}>
+            <NightSky night={night} />
             <FarLayer x={farX} />
             <MidLayer x={midX} />
-            <NearLayer x={stripX} />
+            <NearLayer x={stripX} night={night} />
           </div>
           <Headline style={{ opacity: headOpacity, y: headY }} />
           <Road progress={progress} stripX={stripX} dashPos={dashPos} hopped={hopped} onHop={hopIn} mx={mx} my={my} />
