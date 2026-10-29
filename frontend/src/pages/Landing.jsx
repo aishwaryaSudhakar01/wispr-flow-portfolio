@@ -65,7 +65,7 @@ export default function Landing() {
 
   return (
     <div className="bg-cream font-sans text-ink">
-      <Nav hopped={hopped} progress={progress} muted={muted} onToggleMute={() => setMuted((m) => !m)} onHonk={beep} onLogo={toStart} />
+      <Nav progress={progress} muted={muted} onToggleMute={() => setMuted((m) => !m)} onLogo={toStart} />
       <section ref={rideRef} data-testid="ride-section" className="relative" style={{ height: "600vh" }}>
         <div onPointerMove={onMove} className="sticky top-0 h-[100svh] overflow-hidden" style={{ "--road": "clamp(260px, 40svh, 420px)" }}>
           <div className="absolute inset-x-0 top-0" style={{ bottom: "var(--road)" }}>

@@ -32,8 +32,8 @@ export const VidhanaSoudha = ({ className = "" }) => (
   </svg>
 );
 
-export const RainTree = ({ className = "" }) => (
-  <svg viewBox="0 0 200 184" className={className} fill="none" data-testid="illustration-rain-tree" aria-hidden="true">
+export const RainTree = ({ className = "", flower = L, testId = "illustration-rain-tree" }) => (
+  <svg viewBox="0 0 200 184" className={className} fill="none" data-testid={testId} aria-hidden="true">
     <g {...S}>
       <path d="M94 92 Q96 130 88 180 M106 92 Q104 130 114 180" />
       <path d="M98 132 Q82 114 64 96 M102 122 Q124 106 142 92 M100 104 Q100 98 100 92" strokeWidth="2.5" />
@@ -41,7 +41,22 @@ export const RainTree = ({ className = "" }) => (
       <path d="M50 70 Q64 60 78 66 M116 52 Q132 46 144 56" stroke={C} strokeWidth="2" />
     </g>
     {[[44, 58], [92, 40], [132, 36], [160, 70], [70, 82], [118, 78]].map(([x, y]) => (
-      <circle key={`${x}${y}`} cx={x} cy={y} r="4" fill={L} stroke="#0B0B0B" strokeWidth="1.5" />
+      <circle key={`${x}${y}`} cx={x} cy={y} r="4" fill={flower} stroke="#0B0B0B" strokeWidth="1.5" />
+    ))}
+  </svg>
+);
+
+const BLOOMS = [[34, 60], [52, 46], [72, 40], [96, 30], [118, 36], [140, 30], [160, 48], [172, 70], [150, 78], [124, 62], [96, 70], [64, 76], [40, 78], [110, 84]];
+
+export const Gulmohar = ({ className = "" }) => (
+  <svg viewBox="0 0 200 184" className={className} fill="none" data-testid="illustration-gulmohar" aria-hidden="true">
+    <g {...S}>
+      <path d="M96 90 Q92 130 86 180 M104 90 Q108 130 116 180" />
+      <path d="M98 126 Q76 106 56 92 M102 116 Q128 100 150 88" strokeWidth="2.5" />
+      <path d="M14 82 Q4 66 26 56 Q32 34 62 38 Q82 18 110 30 Q140 16 160 40 Q192 42 186 68 Q196 86 168 92 Q140 100 100 94 Q54 100 14 82 Z" fill={G} />
+    </g>
+    {BLOOMS.map(([x, y]) => (
+      <circle key={`${x}${y}`} cx={x} cy={y} r="6" fill="#F2643A" stroke="#0B0B0B" strokeWidth="1.5" />
     ))}
   </svg>
 );
@@ -71,8 +86,8 @@ export const CoffeeTumbler = ({ className = "" }) => (
   </svg>
 );
 
-export const Dhaba = ({ className = "" }) => (
-  <svg viewBox="0 0 220 180" className={className} fill="none" data-testid="illustration-dhaba" aria-hidden="true">
+export const Darshini = ({ className = "" }) => (
+  <svg viewBox="0 0 220 180" className={className} fill="none" data-testid="illustration-darshini" aria-hidden="true">
     <g {...S}>
       <path d="M34 42 V174 M186 42 V174" />
       <rect x="22" y="8" width="176" height="34" rx="9" fill={G} />
@@ -85,7 +100,7 @@ export const Dhaba = ({ className = "" }) => (
       <rect x="30" y="116" width="160" height="50" rx="6" fill={G} />
       <path d="M4 174 H216" />
     </g>
-    <text x="110" y="31" textAnchor="middle" fontSize="15" fontWeight="800" fill={C} fontFamily="Figtree, sans-serif" letterSpacing="2">NAMMA DHABA</text>
+    <text x="110" y="31" textAnchor="middle" fontSize="15" fontWeight="800" fill={C} fontFamily="Figtree, sans-serif" letterSpacing="1.5">NAMMA DARSHINI</text>
     <text x="110" y="146" textAnchor="middle" fontSize="11" fontWeight="700" fill={C} fontFamily="Figtree, sans-serif" letterSpacing="1.5">TIFFIN · FILTER COFFEE</text>
   </svg>
 );
@@ -110,18 +125,6 @@ export const Signboard = ({ title, sub, className = "" }) => (
     </g>
     <text x="100" y="46" textAnchor="middle" fontSize="22" fontWeight="900" fill="#0B0B0B" fontFamily="Figtree, sans-serif">{title}</text>
     <text x="100" y="74" textAnchor="middle" fontSize="14" fontWeight="600" fill={G} fontFamily="Figtree, sans-serif">{sub}</text>
-  </svg>
-);
-
-export const PalmTree = ({ className = "" }) => (
-  <svg viewBox="0 0 140 220" className={className} fill="none" aria-hidden="true">
-    <g {...S}>
-      <path d="M70 214 Q60 140 74 52 M82 214 Q72 140 84 52" fill="none" />
-      <path d="M78 52 Q50 30 14 48 Q44 40 78 56 Z" fill={G} />
-      <path d="M78 52 Q104 26 134 44 Q104 38 78 56 Z" fill={G} />
-      <path d="M78 52 Q60 12 30 10 Q62 20 76 54 Z" fill={L} />
-      <path d="M78 52 Q96 10 124 12 Q94 22 80 54 Z" fill={L} />
-    </g>
   </svg>
 );
 

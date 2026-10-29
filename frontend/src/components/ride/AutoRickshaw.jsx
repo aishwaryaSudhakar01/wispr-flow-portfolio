@@ -60,7 +60,7 @@ export const AutoRickshaw = ({ wheelRotate, running, reacting }) => (
       <path d={SEAT} fill="#FEFFEE" />
       <g clipPath="url(#seat-clip)">
         <motion.g animate={reacting ? { y: [0, -4, 0], rotate: [0, -3, 0] } : { y: 0, rotate: 0 }} transition={reacting ? { duration: 0.6, repeat: Infinity } : { duration: 0.3 }}>
-          <image href="/aishwarya-avatar.png?v=2" x="64" y="20" width="90" height="90" data-testid="auto-avatar" />
+          <image href="/aishwarya-avatar.png?v=3" x="64" y="20" width="90" height="90" data-testid="auto-avatar" />
         </motion.g>
       </g>
       <path d={SEAT} fill="none" />
@@ -73,8 +73,8 @@ export const AutoRickshaw = ({ wheelRotate, running, reacting }) => (
       <circle cx="220" cy="94" r="6" fill="#FFF6B0" />
     </g>
     <path d="M26 101 H170" stroke="#EAD7FB" strokeWidth="4" strokeLinecap="round" />
-    <rect x="100" y="106" width="50" height="15" rx="3" fill="#FEFFEE" stroke="#0B0B0B" strokeWidth="2" />
-    <text x="125" y="117.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0B0B0B" fontFamily="Figtree, sans-serif">KA 01 SAM</text>
+    <rect x="97" y="106" width="56" height="15" rx="3" fill="#FEFFEE" stroke="#0B0B0B" strokeWidth="2" />
+    <text x="125" y="117.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0B0B0B" fontFamily="Figtree, sans-serif">KA01 AISH</text>
     <Wheel cx={60} cy={130} r={22} rotate={wheelRotate} />
     <Wheel cx={196} cy={132} r={18} rotate={wheelRotate} />
     <AnimatePresence>{reacting && <WavingHand key="wave" />}</AnimatePresence>

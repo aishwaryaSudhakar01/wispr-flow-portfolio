@@ -1,7 +1,7 @@
 import { motion, useTransform, useSpring } from "framer-motion";
 import { AutoRickshaw } from "./AutoRickshaw";
 import { HopInLever } from "./HopInLever";
-import { DriverBubble, usePhase } from "./DriverBubble";
+import { usePhase } from "./DriverBubble";
 
 const painted = [
   { left: "100vw", text: "Swalpa adjust maadi" },
@@ -41,7 +41,6 @@ export const Road = ({ progress, stripX, dashPos, hopped, onHop, mx, my }) => {
       </motion.p>
 
       <motion.div style={{ x: autoX }} className="absolute bottom-[6%] left-[3vw] w-[48vw] max-w-[320px] md:left-[7vw] md:w-[24vw]">
-        <DriverBubble idx={phase} />
         <motion.div
           data-testid="auto-rickshaw-vehicle"
           initial={{ x: "-90vw" }}

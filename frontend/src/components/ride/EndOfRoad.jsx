@@ -3,7 +3,7 @@ import { ArrowUp } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { RainTree } from "./Illustrations";
 
-const words = ["Swalpa adjust maadi", "Benne Dosa → LA", "Meter is running", "One-and-a-half after 10pm", "Chapters loading", "Namma Bengaluru"];
+const words = ["Swalpa adjust maadi", "Benne Dosa → LA", "Next stop: LA", "One-and-a-half after 10pm", "Chapters loading", "Namma Bengaluru"];
 
 const Marquee = () => (
   <div data-testid="editorial-marquee" className="overflow-hidden border-y-3 border-ink bg-lavender py-4 md:py-6">

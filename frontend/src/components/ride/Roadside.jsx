@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { VidhanaSoudha, RainTree, Dhaba, Milestone, Signboard, PalmTree, FarSkyline } from "./Illustrations";
+import { VidhanaSoudha, RainTree, Gulmohar, Darshini, Milestone, Signboard, FarSkyline } from "./Illustrations";
 import { StreetLight } from "./Night";
 
 const rise = (delay) => ({
@@ -45,11 +45,11 @@ export const NearLayer = ({ x, night }) => (
       <RainTree className="h-auto w-full" />
     </At>
     <At left="74vw" className="w-[25vw] md:!left-[86vw] md:w-[12vw]" delay={0.85}>
-      <Dhaba className="h-auto w-full" />
+      <Darshini className="h-auto w-full" />
     </At>
     <At left="106vw" className="w-[12vw] md:w-[5vw]"><Milestone top="BLR" bottom="0 KM" className="h-auto w-full" /></At>
     <At left="122vw" className="w-[30vw] md:w-[16vw]"><RainTree className="h-auto w-full" /></At>
-    <At left="150vw" className="w-[24vw] md:w-[13vw]"><RainTree className="h-auto w-full" /></At>
+    <At left="150vw" className="w-[24vw] md:w-[13vw]"><Gulmohar className="h-auto w-full" /></At>
     {stops.map((s) => (
       <At key={s.title} left={s.left} className="w-[34vw] md:w-[13vw]">
         <Signboard title={s.title} sub={s.sub} className="h-auto w-full" />
@@ -57,10 +57,10 @@ export const NearLayer = ({ x, night }) => (
     ))}
     <At left="214vw" className="w-[30vw] md:w-[16vw]"><RainTree className="h-auto w-full" /></At>
     <At left="236vw" className="w-[12vw] md:w-[5vw]"><Milestone top="KM" bottom="4,200" className="h-auto w-full" /></At>
-    <At left="300vw" className="w-[30vw] md:w-[15vw]"><RainTree className="h-auto w-full" /></At>
+    <At left="300vw" className="w-[30vw] md:w-[15vw]"><Gulmohar className="h-auto w-full" /></At>
     <At left="318vw" className="w-[12vw] md:w-[5vw]"><Milestone top="KM" bottom="9,800" className="h-auto w-full" /></At>
-    <At left="392vw" className="w-[22vw] md:w-[10vw]"><PalmTree className="h-auto w-full" /></At>
-    <At left="414vw" className="w-[18vw] md:w-[8vw]"><PalmTree className="h-auto w-full" /></At>
+    <At left="392vw" className="w-[26vw] md:w-[13vw]"><RainTree className="h-auto w-full" /></At>
+    <At left="412vw" className="w-[24vw] md:w-[11vw]"><Gulmohar className="h-auto w-full" /></At>
     <At left="440vw" className="w-[40vw] md:w-[16vw]">
       <Signboard title="LA" sub="14,000 km. Finally." className="h-auto w-full" />
     </At>

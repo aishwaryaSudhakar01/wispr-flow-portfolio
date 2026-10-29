@@ -1,58 +1,48 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useMotionValueEvent } from "framer-motion";
-import { Volume2, VolumeX, Megaphone } from "lucide-react";
+import { Volume2, VolumeX, CornerUpRight, MapPin } from "lucide-react";
 import { LogoMark } from "./Logo";
 
-const TOTAL_KM = 14000;
-const PER_KM = 15;
+const LEGS = [
+  { until: 0.42, label: "Next", place: "CTR, Malleshwaram", eta: "10 min" },
+  { until: 0.64, label: "Next", place: "Uber, Sarjapur", eta: "Heavy traffic" },
+  { until: 0.84, label: "Next", place: "Kempegowda Airport", eta: "Boarding soon" },
+  { until: 0.97, label: "Next", place: "LAX, Los Angeles", eta: "14,000 km" },
+  { until: 2, label: "Arrived", place: "Los Angeles", eta: "You're here" },
+];
 
-const Meter = ({ hopped, progress, onHonk }) => {
-  const [km, setKm] = useState(0);
-  useMotionValueEvent(progress, "change", (v) => {
-    if (hopped) setKm(v * TOTAL_KM);
-  });
-  const fare = Math.round(km * PER_KM).toLocaleString("en-IN");
+const EtaLine = ({ progress }) => {
+  const [idx, setIdx] = useState(0);
+  useMotionValueEvent(progress, "change", (v) => setIdx(LEGS.findIndex((l) => v < l.until)));
+  const leg = LEGS[idx] ?? LEGS[0];
+  const Icon = leg.label === "Arrived" ? MapPin : CornerUpRight;
 
   return (
-    <AnimatePresence initial={false} mode="popLayout">
-      {hopped ? (
+    <div data-testid="nav-eta" className="relative mx-2 flex h-10 min-w-0 flex-1 items-center overflow-hidden rounded-full bg-moss pl-1 pr-3 text-cream">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lavender text-ink">
+        <Icon className="h-4 w-4" strokeWidth={3} />
+      </span>
+      <AnimatePresence initial={false}>
         <motion.div
-          key="on"
-          data-testid="fare-meter"
-          initial={{ rotateX: -90, opacity: 0 }}
-          animate={{ rotateX: 0, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 260, damping: 18 }}
-          className="flex items-center gap-2 rounded-full border-3 border-ink bg-ink py-1 pl-3 pr-1 text-cream"
+          key={leg.place}
+          initial={{ y: 26, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -26, opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-y-0 left-11 right-3 flex flex-col items-start justify-center leading-tight sm:flex-row sm:items-center sm:justify-between sm:gap-2"
         >
-          <span data-testid="meter-amount" className="font-extrabold tabular-nums text-lavender">₹{fare}</span>
-          <span data-testid="meter-distance" className="hidden text-xs font-semibold tabular-nums text-cream/80 sm:inline">
-            {km.toFixed(1)} km
+          <span className="block min-w-0 max-w-full truncate text-[13px] font-bold sm:text-sm md:text-base">
+            <span className="hidden font-medium text-cream/75 sm:inline">{leg.label} · </span>
+            <span data-testid="nav-eta-place">{leg.place}</span>
           </span>
-          <button
-            type="button"
-            data-testid="honk-button"
-            onClick={onHonk}
-            aria-label="Honk"
-            className="grid h-8 w-8 place-items-center rounded-full bg-lavender text-ink transition-transform duration-200 hover:-rotate-12 active:scale-90"
-          >
-            <Megaphone className="h-4 w-4" strokeWidth={2.5} />
-          </button>
+          <span data-testid="nav-eta-time" className="shrink-0 text-[11px] font-extrabold text-lavender sm:text-xs md:text-sm">{leg.label === "Next" ? <span className="sm:hidden">Next · </span> : null}{leg.eta}</span>
         </motion.div>
-      ) : (
-        <motion.div
-          key="hire"
-          data-testid="meter-status-pill"
-          exit={{ rotateX: 90, opacity: 0 }}
-          className="rounded-full border-3 border-ink bg-moss px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] sm:px-4 sm:text-xs sm:tracking-[0.18em] text-cream"
-        >
-          Aishwarya for hire
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </div>
   );
 };
 
-export const Nav = ({ hopped, progress, muted, onToggleMute, onHonk, onLogo }) => (
+export const Nav = ({ progress, muted, onToggleMute, onLogo }) => (
   <motion.header
     initial={{ y: -80, opacity: 0 }}
     animate={{ y: 0, opacity: 1 }}
@@ -61,11 +51,11 @@ export const Nav = ({ hopped, progress, muted, onToggleMute, onHonk, onLogo }) =
     className="fixed inset-x-3 top-3 z-50 md:inset-x-6 md:top-5"
   >
     <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border-3 border-ink bg-cream/85 py-1.5 pl-1.5 pr-1.5 backdrop-blur-md md:pl-2">
-      <button type="button" onClick={onLogo} data-testid="nav-logo" className="flex items-center gap-2.5" aria-label="Swalpa Adjust Maadi, back to start">
+      <button type="button" onClick={onLogo} data-testid="nav-logo" className="shrink-0" aria-label="Swalpa Adjust Maadi, back to start">
         <LogoMark className="h-10 w-10 transition-transform duration-300 hover:rotate-[-8deg]" />
       </button>
-      <div className="flex items-center gap-2" style={{ perspective: 600 }}>
-        <Meter hopped={hopped} progress={progress} onHonk={onHonk} />
+      <EtaLine progress={progress} />
+      <div className="flex shrink-0 items-center">
         <button
           type="button"
           data-testid="nav-sound-toggle"
