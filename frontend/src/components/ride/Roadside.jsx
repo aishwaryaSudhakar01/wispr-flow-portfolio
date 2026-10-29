@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
-import { VidhanaSoudha, RainTree, Gulmohar, Darshini, Milestone, Signboard, FarSkyline } from "./Illustrations";
+import { VidhanaSoudha, RainTree, Gulmohar, Darshini, Milestone, FarSkyline } from "./Illustrations";
+import { CTRDrawing, CafeDrawing, UberOffice, AirportDrawing, RoyceHall, Cloud } from "./Landmarks";
+import { StopSign } from "./StopSign";
+import { STOPS } from "@/data/route";
 import { StreetLight } from "./Night";
 
 const rise = (delay) => ({
@@ -28,17 +31,38 @@ export const MidLayer = ({ x }) => (
   </motion.div>
 );
 
-const stops = [
-  { left: "176vw", title: "STOP 01", sub: "Being paved" },
-  { left: "262vw", title: "STOP 02", sub: "Being paved" },
-  { left: "344vw", title: "STOP 03", sub: "Being paved" },
+const ART = { ctr: CTRDrawing, hsr: CafeDrawing, uber: UberOffice, blr: AirportDrawing, ucla: RoyceHall };
+
+const StopSet = ({ stop, index }) => {
+  const Art = ART[stop.id];
+  return (
+    <>
+      <At left={`calc(${stop.W}vw + var(--lm))`} className="w-[50vw] [--lm:2vw] md:w-[24vw] md:max-w-[420px] md:[--lm:10vw]">
+        <Art className="h-auto w-full" />
+      </At>
+      <At left={`calc(${stop.W}vw + var(--sg))`} className="w-[40vw] [--sg:56vw] md:w-auto md:min-w-[200px] md:[--sg:38vw]">
+        <StopSign stop={stop} index={index} />
+      </At>
+    </>
+  );
+};
+
+const TREES = [
+  [224, RainTree], [252, Gulmohar], [400, Gulmohar], [432, RainTree], [574, RainTree], [604, Gulmohar],
 ];
+const LIGHTS = [590, 630, 744, 800, 860, 918];
+const CLOUDS = [[680, "!bottom-[30vh]"], [720, "!bottom-[12vh]"], [770, "!bottom-[36vh]"], [820, "!bottom-[18vh]"], [870, "!bottom-[32vh]"], [910, "!bottom-[14vh]"]];
 
 export const NearLayer = ({ x, night }) => (
-  <motion.div style={{ x }} className="absolute bottom-0 left-0 h-0 w-[500vw]">
-    {["284vw", "330vw", "372vw", "426vw", "470vw"].map((left) => (
-      <At key={left} left={left} className="w-[12vw] md:w-[5vw]">
+  <motion.div style={{ x }} className="absolute bottom-0 left-0 h-0 w-[1100vw]">
+    {LIGHTS.map((left) => (
+      <At key={left} left={`${left}vw`} className="w-[12vw] md:w-[5vw]">
         <StreetLight glow={night} className="w-full" />
+      </At>
+    ))}
+    {CLOUDS.map(([left, cls]) => (
+      <At key={left} left={`${left}vw`} className={`w-[30vw] md:w-[12vw] ${cls}`}>
+        <Cloud className="h-auto w-full" />
       </At>
     ))}
     <At left="1vw" className="w-[30vw] md:!left-[42vw] md:w-[12vw]" delay={0.7}>
@@ -47,22 +71,12 @@ export const NearLayer = ({ x, night }) => (
     <At left="74vw" className="w-[25vw] md:!left-[86vw] md:w-[12vw]" delay={0.85}>
       <Darshini className="h-auto w-full" />
     </At>
-    <At left="106vw" className="w-[12vw] md:w-[5vw]"><Milestone top="BLR" bottom="0 KM" className="h-auto w-full" /></At>
-    <At left="122vw" className="w-[30vw] md:w-[16vw]"><RainTree className="h-auto w-full" /></At>
-    <At left="150vw" className="w-[24vw] md:w-[13vw]"><Gulmohar className="h-auto w-full" /></At>
-    {stops.map((s) => (
-      <At key={s.title} left={s.left} className="w-[34vw] md:w-[13vw]">
-        <Signboard title={s.title} sub={s.sub} className="h-auto w-full" />
-      </At>
+    <At left="102vw" className="w-[12vw] md:w-[5vw]"><Milestone top="BLR" bottom="0 KM" className="h-auto w-full" /></At>
+    {TREES.map(([left, Tree]) => (
+      <At key={left} left={`${left}vw`} className="w-[28vw] md:w-[14vw]"><Tree className="h-auto w-full" /></At>
     ))}
-    <At left="214vw" className="w-[30vw] md:w-[16vw]"><RainTree className="h-auto w-full" /></At>
-    <At left="236vw" className="w-[12vw] md:w-[5vw]"><Milestone top="KM" bottom="4,200" className="h-auto w-full" /></At>
-    <At left="300vw" className="w-[30vw] md:w-[15vw]"><Gulmohar className="h-auto w-full" /></At>
-    <At left="318vw" className="w-[12vw] md:w-[5vw]"><Milestone top="KM" bottom="9,800" className="h-auto w-full" /></At>
-    <At left="392vw" className="w-[26vw] md:w-[13vw]"><RainTree className="h-auto w-full" /></At>
-    <At left="412vw" className="w-[24vw] md:w-[11vw]"><Gulmohar className="h-auto w-full" /></At>
-    <At left="440vw" className="w-[40vw] md:w-[16vw]">
-      <Signboard title="LA" sub="14,000 km. Finally." className="h-auto w-full" />
-    </At>
+    {STOPS.map((s, i) => (
+      <StopSet key={s.id} stop={s} index={i} />
+    ))}
   </motion.div>
 );

@@ -20,6 +20,20 @@ export const NightSky = ({ night }) => (
   </motion.div>
 );
 
+export const SunriseSky = ({ opacity, sunY }) => (
+  <motion.div style={{ opacity }} className="pointer-events-none absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#EAD7FB_0%,#FBDDE0_45%,#FFE2B8_100%)]" data-testid="sunrise-sky" aria-hidden="true">
+    <motion.div style={{ y: sunY }} className="absolute bottom-[-12vw] left-1/2 h-[34vw] w-[34vw] -translate-x-1/2 rounded-full border-3 border-ink bg-[#FFC98A] md:bottom-[-8vw] md:h-[22vw] md:w-[22vw]" />
+  </motion.div>
+);
+
+export const DrizzleTint = ({ opacity }) => (
+  <motion.div style={{ opacity }} className="pointer-events-none absolute inset-0 bg-[#C9CFCB]/60" data-testid="drizzle-tint" aria-hidden="true" />
+);
+
+export const Rain = ({ opacity }) => (
+  <motion.div style={{ opacity }} className="rain pointer-events-none absolute inset-0 z-30" data-testid="drizzle-rain" aria-hidden="true" />
+);
+
 export const StreetLight = ({ glow, className = "" }) => (
   <div className={`relative ${className}`} data-testid="illustration-streetlight">
     <motion.div style={{ opacity: glow }} className="absolute -top-[18%] left-[52%] h-[90%] w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,246,176,0.55),transparent)]" />

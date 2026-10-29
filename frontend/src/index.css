@@ -109,6 +109,13 @@ body::after {
 }
 
 .marquee { animation: marquee 70s linear infinite; }
+.idle { animation: idle 0.5s ease-in-out infinite; }
+@keyframes idle { 50% { transform: translateY(-2px); } }
+.rain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg stroke='%237C8796' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 10 l-6 18'/%3E%3Cpath d='M70 40 l-6 18'/%3E%3Cpath d='M120 16 l-6 18'/%3E%3Cpath d='M40 80 l-6 18'/%3E%3Cpath d='M100 96 l-6 18'/%3E%3Cpath d='M10 120 l-6 18'/%3E%3Cpath d='M80 128 l-4 12'/%3E%3C/g%3E%3C/svg%3E");
+    animation: rain 0.45s linear infinite;
+}
+@keyframes rain { to { background-position: -46px 140px; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 

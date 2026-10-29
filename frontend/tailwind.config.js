@@ -10,7 +10,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Figtree', 'sans-serif']
+        sans: ['Figtree', 'sans-serif'],
+        kannada: ['"Noto Sans Kannada"', 'Figtree', 'sans-serif']
       },
       borderWidth: {
         3: '3px'

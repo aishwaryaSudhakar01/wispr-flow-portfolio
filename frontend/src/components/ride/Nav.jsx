@@ -1,20 +1,17 @@
-import { useState } from "react";
-import { motion, AnimatePresence, useMotionValueEvent } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX, CornerUpRight, MapPin } from "lucide-react";
 import { LogoMark } from "./Logo";
+import { STOPS, useProgressValue } from "@/data/route";
 
-const LEGS = [
-  { until: 0.42, label: "Next", place: "CTR, Malleshwaram", eta: "10 min" },
-  { until: 0.64, label: "Next", place: "Uber, Sarjapur", eta: "Heavy traffic" },
-  { until: 0.84, label: "Next", place: "Kempegowda Airport", eta: "Boarding soon" },
-  { until: 0.97, label: "Next", place: "LAX, Los Angeles", eta: "14,000 km" },
-  { until: 2, label: "Arrived", place: "Los Angeles", eta: "You're here" },
-];
+const legAt = (p) => {
+  const i = STOPS.findIndex((s) => p < s.dwell[1]);
+  const s = STOPS[i === -1 ? STOPS.length - 1 : i];
+  const here = i === -1 || p >= s.dwell[0];
+  return { label: here ? "Arrived" : "Next", place: s.en, eta: here ? s.here : s.eta };
+};
 
 const EtaLine = ({ progress }) => {
-  const [idx, setIdx] = useState(0);
-  useMotionValueEvent(progress, "change", (v) => setIdx(LEGS.findIndex((l) => v < l.until)));
-  const leg = LEGS[idx] ?? LEGS[0];
+  const leg = useProgressValue(progress, legAt, legAt(0));
   const Icon = leg.label === "Arrived" ? MapPin : CornerUpRight;
 
   return (
@@ -24,7 +21,7 @@ const EtaLine = ({ progress }) => {
       </span>
       <AnimatePresence initial={false}>
         <motion.div
-          key={leg.place}
+          key={leg.label + leg.place}
           initial={{ y: 26, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -26, opacity: 0 }}

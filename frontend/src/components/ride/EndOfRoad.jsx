@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { ArrowUp } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { RainTree } from "./Illustrations";
+import { EMAIL, LINKEDIN } from "@/data/route";
 
-const words = ["Swalpa adjust maadi", "Benne Dosa → LA", "Next stop: LA", "One-and-a-half after 10pm", "Chapters loading", "Namma Bengaluru"];
+const words = ["Swalpa adjust maadi", "Benne Dosa → LA", "Next chapter: Wispr Flow", "Namma Bengaluru", "Book this ride"];
 
 const Marquee = () => (
   <div data-testid="editorial-marquee" className="overflow-hidden border-y-3 border-ink bg-lavender py-4 md:py-6">
@@ -22,35 +23,46 @@ const Marquee = () => (
   </div>
 );
 
-export const EndOfRoad = ({ onRestart }) => (
-  <section data-testid="end-of-road" className="relative bg-cream">
-    <Marquee />
-    <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-[6vw] md:py-36">
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-3xl"
-      >
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-moss">End of the road, for now</p>
-        <h2 className="text-4xl font-black leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
-          The stops are still being paved.
+const Reveal = ({ children, delay = 0, className = "" }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+const BTN = "inline-flex items-center justify-center gap-3 rounded-full border-3 border-ink px-7 py-4 text-lg font-extrabold shadow-[5px_5px_0_#0B0B0B] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#0B0B0B] active:translate-y-0.5 active:shadow-[2px_2px_0_#0B0B0B]";
+
+export const EndOfRoad = () => (
+  <section data-testid="closing-section" className="relative bg-cream">
+    <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-24 md:px-[6vw] md:pb-28 md:pt-36">
+      <Reveal className="max-w-4xl">
+        <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-moss">End of the ride · UCLA, Los Angeles</p>
+        <h2 data-testid="closing-message" className="text-4xl font-black leading-[1] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
+          This is my journey. This is what I'm good at. I want my next chapter to be at <span className="text-moss">Wispr Flow</span>.{" "}
+          <span className="bg-lavender px-2 [box-decoration-break:clone]">Reach out to me.</span>
         </h2>
-        <p className="mt-6 max-w-lg text-base text-ink/75 md:text-lg">Every chapter of the ride lands here soon. Till then, swalpa adjust maadi.</p>
-        <button
-          type="button"
-          data-testid="back-to-stand-button"
-          onClick={onRestart}
-          className="mt-10 inline-flex items-center gap-3 rounded-full border-3 border-ink bg-moss px-6 py-3.5 font-extrabold text-cream shadow-[5px_5px_0_#0B0B0B] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#0B0B0B] active:translate-y-0.5 active:shadow-[2px_2px_0_#0B0B0B]"
-        >
-          <ArrowUp className="h-5 w-5" strokeWidth={3} /> Back to the auto stand
-        </button>
-      </motion.div>
-      <RainTree className="pointer-events-none absolute bottom-0 right-4 hidden w-[22vw] max-w-[300px] md:block" />
+      </Reveal>
+      <Reveal delay={0.15} className="mt-12 rounded-[32px] border-3 border-ink bg-cream p-5 shadow-[6px_6px_0_#0B0B0B] md:mt-16 md:flex md:items-center md:justify-between md:p-8">
+        <p className="mb-5 max-w-sm text-base font-semibold md:mb-0 md:text-lg">Squeeze in. There's always room for one more.</p>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking your ride")}`} data-testid="book-ride-button" className={`${BTN} bg-lavender text-ink`}>
+            <Mail className="h-5 w-5" strokeWidth={2.75} /> Book this ride
+          </a>
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="linkedin-button" className={`${BTN} bg-moss text-cream`}>
+            <Linkedin className="h-5 w-5" strokeWidth={2.75} /> LinkedIn
+          </a>
+        </div>
+      </Reveal>
+      <RainTree className="pointer-events-none absolute right-6 top-10 hidden w-[16vw] max-w-[220px] lg:block" />
     </div>
+    <Marquee />
     <footer className="border-t-3 border-ink bg-moss px-5 py-6 text-sm font-semibold text-cream md:px-[6vw]">
-      © {new Date().getFullYear()} Swalpa Adjust Maadi · Made in Namma Bengaluru
+      © {new Date().getFullYear()} Aishwarya · Swalpa Adjust Maadi · Made in Namma Bengaluru
     </footer>
   </section>
 );

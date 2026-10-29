@@ -33,7 +33,7 @@ const Wheel = ({ cx, cy, r, rotate }) => (
   </motion.g>
 );
 
-export const AutoRickshaw = ({ wheelRotate, running, reacting }) => (
+export const AutoRickshaw = ({ wheelRotate, running, reacting, passenger = true }) => (
   <svg viewBox="0 0 240 160" className="h-auto w-full overflow-visible" fill="none" data-testid="auto-rickshaw-svg" aria-label="Auto rickshaw">
     {running &&
       [0, 1, 2].map((i) => (
@@ -58,7 +58,7 @@ export const AutoRickshaw = ({ wheelRotate, running, reacting }) => (
       <path d="M20 84 Q14 44 36 24 Q48 14 70 14 L166 14 Q186 14 194 30 L208 80 Z" fill="#EAD7FB" />
       <path d="M40 24 H164" strokeWidth="2" />
       <path d={SEAT} fill="#FEFFEE" />
-      <g clipPath="url(#seat-clip)">
+      <g clipPath="url(#seat-clip)" opacity={passenger ? 1 : 0} style={{ transition: "opacity 0.4s" }}>
         <motion.g animate={reacting ? { y: [0, -4, 0], rotate: [0, -3, 0] } : { y: 0, rotate: 0 }} transition={reacting ? { duration: 0.6, repeat: Infinity } : { duration: 0.3 }}>
           <image href="/aishwarya-avatar.png?v=3" x="64" y="20" width="90" height="90" data-testid="auto-avatar" />
         </motion.g>
