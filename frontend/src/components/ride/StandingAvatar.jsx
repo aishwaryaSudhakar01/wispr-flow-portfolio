@@ -10,32 +10,49 @@ const Lid = ({ left }) => (
   />
 );
 
+const layer = (src, part) => src.replace(".png", `-${part}.png`);
+
 export const StandingAvatar = ({ src, talking }) => (
-  <motion.div
-    key={src}
-    data-testid="standing-avatar"
-    initial={{ opacity: 0, x: "12vw", y: 30 }}
-    animate={{ opacity: 1, x: 0, y: 0 }}
-    exit={{ opacity: 0, y: 30 }}
-    transition={{ type: "spring", stiffness: 120, damping: 18 }}
-    className="pointer-events-none absolute bottom-[3%] left-0 z-40 aspect-[501/894] h-[46svh] md:left-[1vw] md:h-[min(64svh,560px)]"
-  >
+  <div className="pointer-events-none absolute inset-0 z-40 flex items-end pb-[3%] md:items-center md:pb-0 md:pl-[5vw]">
     <motion.div
-      className="absolute inset-0"
-      style={{ transformOrigin: "40% 100%" }}
-      animate={talking ? { rotate: [0, -1.4, 0, 1.4, 0] } : { rotate: 0 }}
-      transition={talking ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" } : { duration: 0.5 }}
+      data-testid="standing-avatar"
+      initial={{ opacity: 0, x: "10vw", y: 30 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      exit={{ opacity: 0, y: 30 }}
+      transition={{ type: "spring", stiffness: 120, damping: 18 }}
+      className="relative aspect-[501/894] h-[50svh] md:h-[min(74svh,620px)]"
     >
-      <img src={src} alt="Aishwarya standing" className="absolute inset-0 h-full w-full" />
-      <Lid left="24.4%" />
-      <Lid left="41.2%" />
-      <motion.span
-        data-testid="avatar-mouth"
-        className="absolute left-[34.6%] top-[24.4%] h-[1.7%] w-[5.8%] rounded-[50%] border border-[#3a1414] bg-[#6b2424]"
-        style={{ originY: 0.2 }}
-        animate={talking ? { scaleY: [0.15, 1, 0.35, 0.9, 0.2, 0.75, 0.15] } : { scaleY: 0 }}
-        transition={talking ? { duration: 0.9, repeat: Infinity } : { duration: 0.2 }}
-      />
+      <img src={layer(src, "body")} alt="Aishwarya standing" className="absolute inset-0 h-full w-full" />
+      <motion.div
+        data-testid="avatar-head"
+        className="absolute inset-0"
+        style={{ transformOrigin: "38.1% 30%" }}
+        animate={talking ? { rotate: [0, -2.2, 0, 2.2, 0] } : { rotate: 0 }}
+        transition={talking ? { duration: 1.3, repeat: Infinity, ease: "easeInOut" } : { duration: 0.4 }}
+      >
+        <img src={layer(src, "head")} alt="" className="absolute inset-0 h-full w-full" />
+        <Lid left="24.4%" />
+        <Lid left="41.2%" />
+        <motion.span
+          data-testid="avatar-mouth"
+          className="absolute left-[34.6%] top-[24.4%] h-[1.7%] w-[5.8%] rounded-[50%] border border-[#3a1414] bg-[#6b2424]"
+          style={{ originY: 0.2 }}
+          animate={talking ? { scaleY: [0.15, 1, 0.35, 0.9, 0.2, 0.75, 0.15] } : { scaleY: 0 }}
+          transition={talking ? { duration: 0.9, repeat: Infinity } : { duration: 0.2 }}
+        />
+      </motion.div>
+      <img src={layer(src, "front")} alt="" className="absolute inset-0 h-full w-full" />
     </motion.div>
-  </motion.div>
+  </div>
+);
+
+export const StopBackdrop = () => (
+  <motion.div
+    data-testid="stop-backdrop"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.45 }}
+    className="pointer-events-none absolute inset-0 z-[35] bg-cream/55 backdrop-blur-[7px]"
+  />
 );

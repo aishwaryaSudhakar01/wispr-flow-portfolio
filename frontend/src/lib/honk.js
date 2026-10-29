@@ -40,29 +40,54 @@ export const honk = () => {
 };
 
 let rain;
-const chime = (notes) => {
+const chime = (notes, peak = 0.2) => {
   try {
     const c = getCtx();
-    notes.forEach((f, i) => {
-      const t = c.currentTime + 0.02 + i * 0.09;
+    notes.forEach(([f0, f1], i) => {
+      const t = c.currentTime + 0.02 + i * 0.11;
       const o = c.createOscillator();
       const g = c.createGain();
       o.type = "sine";
-      o.frequency.setValueAtTime(f, t);
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(f1, t + 0.09);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.09, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
       o.connect(g);
       g.connect(c.destination);
       o.start(t);
-      o.stop(t + 0.34);
+      o.stop(t + 0.4);
     });
   } catch (e) {
     // audio not available
   }
 };
-export const flowStart = () => chime([659, 880]);
-export const flowEnd = () => chime([880, 587]);
+export const flowStart = () => chime([[520, 700], [700, 1040]]);
+export const flowEnd = () => chime([[1040, 760], [700, 520]]);
+
+export const tick = () => {
+  try {
+    const c = getCtx();
+    const t = c.currentTime + 0.005;
+    const len = Math.floor(c.sampleRate * 0.018);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const hp = c.createBiquadFilter();
+    hp.type = "bandpass";
+    hp.frequency.value = 3200 + Math.random() * 900;
+    const g = c.createGain();
+    g.gain.value = 0.09;
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(c.destination);
+    src.start(t);
+  } catch (e) {
+    // audio not available
+  }
+};
 let level = 0;
 
 const startRain = (c) => {

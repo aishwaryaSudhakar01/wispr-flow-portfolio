@@ -7,9 +7,9 @@ import { Headline } from "@/components/ride/Headline";
 import { FarLayer, MidLayer, NearLayer } from "@/components/ride/Roadside";
 import { Road } from "@/components/ride/Road";
 import { EndOfRoad } from "@/components/ride/EndOfRoad";
-import { NightSky, SunriseSky, DrizzleTint, Rain } from "@/components/ride/Night";
+import { NightSky, DrizzleTint, Rain } from "@/components/ride/Night";
 import { FlyingPlane } from "@/components/ride/Flight";
-import { StandingAvatar } from "@/components/ride/StandingAvatar";
+import { StandingAvatar, StopBackdrop } from "@/components/ride/StandingAvatar";
 import { FlowButton, DictationBubble, HeadingLine } from "@/components/ride/Dictation";
 import { WORLD_IN, WORLD_OUT, STOPS } from "@/data/route";
 
@@ -81,6 +81,7 @@ export default function Landing() {
     setActive(-1);
     setListening(false);
     lenisRef.current?.start();
+    lenisRef.current?.scrollTo(window.scrollY, { immediate: true, force: true });
   };
   useEffect(() => {
     window.history.scrollRestoration = "manual";
@@ -115,8 +116,6 @@ export default function Landing() {
   const headOpacity = useTransform(progress, [0, 0.07], [1, 0]);
   const headY = useTransform(progress, [0, 0.07], [0, -90]);
   const night = useTransform(progress, [0.53, 0.68, 0.84, 0.9], [0, 1, 1, 0]);
-  const sunrise = useTransform(progress, [0.84, 0.9, 0.97], [0, 1, 0.55]);
-  const sunY = useTransform(progress, [0.84, 0.96], ["70%", "0%"]);
   const drizzle = useTransform(progress, [0.36, 0.41, 0.53, 0.58], [0, 1, 1, 0]);
   useMotionValueEvent(drizzle, "change", (v) => {
     if (hopped) setAmbience(muted ? 0 : v);
@@ -154,7 +153,6 @@ export default function Landing() {
           <div className="absolute inset-x-0 top-0" style={{ bottom: "var(--road)" }}>
             <DrizzleTint opacity={drizzle} />
             <NightSky night={night} />
-            <SunriseSky opacity={sunrise} sunY={sunY} />
             <FarLayer x={farX} />
             <MidLayer x={midX} />
             <NearLayer x={stripX} night={night} />
@@ -163,6 +161,7 @@ export default function Landing() {
           <Headline style={{ opacity: headOpacity, y: headY }} />
           <Road progress={progress} world={world} stripX={stripX} dashPos={dashPos} hopped={hopped} parked={active >= 0} onHop={hopIn} mx={mx} my={my} />
           <Rain opacity={drizzle} />
+          <AnimatePresence>{active >= 0 && <StopBackdrop key="backdrop" />}</AnimatePresence>
           <AnimatePresence>
             {active >= 0 && <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />}
           </AnimatePresence>

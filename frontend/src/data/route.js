@@ -18,7 +18,7 @@ export const STOPS = [
   { id: "blr", W: 640, dwell: [0.66, 0.72], at: 0.69, en: "Kempegowda Airport", kn: "ಕೆಂಪೇಗೌಡ ವಿಮಾನ ನಿಲ್ದಾಣ", eta: "Getting dark", here: "Dropped off · BLR → LAX",
     app: "WhatsApp", icon: "chat", pose: "/avatar/blr.png", off: "Okay, off to LA.",
     text: "Boarding now! Bengaluru to LA. I'll text you the moment I land. Save me some benne dosa." },
-  { id: "ucla", W: 960, dwell: [0.94, 1.01], at: 0.975, en: "UCLA, Los Angeles", eta: "Flight to LAX", here: "Sunrise landing",
+  { id: "ucla", W: 960, dwell: [0.94, 1.01], at: 0.975, en: "UCLA, Los Angeles", eta: "Flight to LAX", here: "Landed in LA",
     app: "Email", icon: "mail", pose: "/avatar/ucla.png", off: "Okay, that's the ride. Keep scrolling.",
     text: "Hi Wispr Flow team, I just landed at UCLA and dictated this entire ride with Flow. I'd love to help build what's next." },
 ];
