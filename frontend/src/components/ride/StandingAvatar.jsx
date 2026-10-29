@@ -1,7 +1,14 @@
 import { motion } from "framer-motion";
 
-const HEAD = "radial-gradient(ellipse 30% 15.1% at 37.5% 15.7%, #000 85%, transparent 100%)";
-const BODY = "radial-gradient(ellipse 27% 13.6% at 37.5% 15.7%, transparent 85%, #000 100%)";
+const Lid = ({ left }) => (
+  <motion.span
+    className="absolute top-[16.6%] h-[2.3%] w-[10.4%] rounded-b-[60%] rounded-t-[45%] border-b-2 border-[#1a0d08] bg-[#E3A47C]"
+    style={{ left, originY: 0 }}
+    initial={{ scaleY: 0 }}
+    animate={{ scaleY: [0, 0, 1, 0] }}
+    transition={{ duration: 3.6, times: [0, 0.92, 0.96, 1], repeat: Infinity, repeatDelay: 0.4 }}
+  />
+);
 
 export const StandingAvatar = ({ src, talking }) => (
   <motion.div
@@ -13,14 +20,15 @@ export const StandingAvatar = ({ src, talking }) => (
     transition={{ type: "spring", stiffness: 120, damping: 18 }}
     className="pointer-events-none absolute bottom-[3%] left-0 z-40 aspect-[501/894] h-[46svh] md:left-[1vw] md:h-[min(64svh,560px)]"
   >
-    <img src={src} alt="Aishwarya standing" className="absolute inset-0 h-full w-full" style={{ WebkitMaskImage: BODY, maskImage: BODY }} />
     <motion.div
       className="absolute inset-0"
-      style={{ transformOrigin: "37.5% 30.4%", WebkitMaskImage: HEAD, maskImage: HEAD }}
-      animate={talking ? { rotate: [0, -2.2, 0, 2.2, 0] } : { rotate: 0 }}
-      transition={talking ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.4 }}
+      style={{ transformOrigin: "40% 100%" }}
+      animate={talking ? { rotate: [0, -1.4, 0, 1.4, 0] } : { rotate: 0 }}
+      transition={talking ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" } : { duration: 0.5 }}
     >
-      <img src={src} alt="" className="absolute inset-0 h-full w-full" />
+      <img src={src} alt="Aishwarya standing" className="absolute inset-0 h-full w-full" />
+      <Lid left="24.4%" />
+      <Lid left="41.2%" />
       <motion.span
         data-testid="avatar-mouth"
         className="absolute left-[34.6%] top-[24.4%] h-[1.7%] w-[5.8%] rounded-[50%] border border-[#3a1414] bg-[#6b2424]"
