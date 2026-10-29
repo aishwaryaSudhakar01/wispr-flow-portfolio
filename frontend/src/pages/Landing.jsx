@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import { useScroll, useTransform, useMotionValue } from "framer-motion";
-import { honk } from "@/lib/honk";
+import { useScroll, useTransform, useMotionValue, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { honk, setAmbience } from "@/lib/honk";
 import { Nav } from "@/components/ride/Nav";
 import { Headline } from "@/components/ride/Headline";
 import { FarLayer, MidLayer, NearLayer } from "@/components/ride/Roadside";
 import { Road } from "@/components/ride/Road";
 import { EndOfRoad } from "@/components/ride/EndOfRoad";
 import { NightSky, SunriseSky, DrizzleTint, Rain } from "@/components/ride/Night";
-import { FlyingPlane, AvatarChip } from "@/components/ride/Flight";
-import { WORLD_IN, WORLD_OUT } from "@/data/route";
+import { FlyingPlane } from "@/components/ride/Flight";
+import { StandingAvatar } from "@/components/ride/StandingAvatar";
+import { FlowButton, DictationBubble, HeadingLine } from "@/components/ride/Dictation";
+import { WORLD_IN, WORLD_OUT, STOPS } from "@/data/route";
 
 export default function Landing() {
   const [hopped, setHopped] = useState(false);
@@ -18,7 +20,50 @@ export default function Landing() {
   const rideRef = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
+  const [active, setActive] = useState(-1);
+  const [listening, setListening] = useState(false);
+  const [heading, setHeading] = useState("");
+  const visited = useRef(0);
+  const lockY = useRef(null);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const el = rideRef.current;
+      if (!el) return;
+      if (lockY.current != null) {
+        if (Math.abs(window.scrollY - lockY.current) > 2) window.scrollTo(0, lockY.current);
+        return;
+      }
+      const range = el.offsetHeight - window.innerHeight;
+      const p = (window.scrollY - el.offsetTop) / range;
+      const s = STOPS[visited.current];
+      if (!s || p < s.dwell[0]) return;
+      const y = Math.round(el.offsetTop + s.at * range);
+      lockY.current = y;
+      lenisRef.current?.scrollTo(y, { immediate: true, force: true });
+      lenisRef.current?.stop();
+      window.scrollTo(0, y);
+      setActive(visited.current);
+      setHeading("");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!heading) return undefined;
+    const t = setTimeout(() => setHeading(""), 3200);
+    return () => clearTimeout(t);
+  }, [heading]);
+
+  const continueRide = () => {
+    setHeading(STOPS[visited.current].off);
+    visited.current += 1;
+    lockY.current = null;
+    setActive(-1);
+    setListening(false);
+    lenisRef.current?.start();
+  };
   useEffect(() => {
     window.history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -55,17 +100,18 @@ export default function Landing() {
   const sunrise = useTransform(progress, [0.84, 0.9, 0.97], [0, 1, 0.55]);
   const sunY = useTransform(progress, [0.84, 0.96], ["70%", "0%"]);
   const drizzle = useTransform(progress, [0.36, 0.41, 0.53, 0.58], [0, 1, 1, 0]);
+  useMotionValueEvent(drizzle, "change", (v) => {
+    if (hopped) setAmbience(muted ? 0 : v);
+  });
+  useEffect(() => {
+    if (hopped) setAmbience(muted ? 0 : drizzle.get());
+  }, [muted, hopped, drizzle]);
   const plane = {
     opacity: useTransform(progress, [0.705, 0.72, 0.955, 0.968], [0, 1, 1, 0]),
     x: useTransform(progress, [0.72, 0.8, 0.88, 0.94, 0.968], ["6vw", "30vw", "40vw", "34vw", "110vw"]),
     y: useTransform(progress, [0.72, 0.79, 0.88, 0.94], ["0vh", "-32vh", "-30vh", "0vh"]),
     rotate: useTransform(progress, [0.72, 0.74, 0.79, 0.88, 0.91, 0.94], [0, -14, 0, 0, 10, 0]),
   };
-  const dropChip = {
-    opacity: useTransform(progress, [0.66, 0.67, 0.712, 0.722], [0, 1, 1, 0]),
-    x: useTransform(progress, [0.69, 0.72], ["0vw", "-16vw"]),
-  };
-  const uclaChip = { opacity: useTransform(progress, [0.955, 0.975], [0, 1]) };
 
   const beep = () => {
     if (!muted) honk();
@@ -83,6 +129,8 @@ export default function Landing() {
   return (
     <div className="bg-cream font-sans text-ink">
       <Nav progress={progress} muted={muted} onToggleMute={() => setMuted((m) => !m)} onLogo={toStart} />
+      {hopped && <FlowButton listening={listening} />}
+      <AnimatePresence>{heading && <HeadingLine key={heading} text={heading} />}</AnimatePresence>
       <section ref={rideRef} data-testid="ride-section" className="relative" style={{ height: "1000vh" }}>
         <div onPointerMove={onMove} className="sticky top-0 h-[100svh] overflow-hidden" style={{ "--road": "clamp(260px, 40svh, 420px)" }}>
           <div className="absolute inset-x-0 top-0" style={{ bottom: "var(--road)" }}>
@@ -93,12 +141,16 @@ export default function Landing() {
             <MidLayer x={midX} />
             <NearLayer x={stripX} night={night} />
             <FlyingPlane style={plane} />
-            <AvatarChip style={dropChip} testId="avatar-dropoff" />
-            <AvatarChip style={uclaChip} testId="avatar-ucla" waving />
           </div>
           <Headline style={{ opacity: headOpacity, y: headY }} />
-          <Road progress={progress} world={world} stripX={stripX} dashPos={dashPos} hopped={hopped} onHop={hopIn} mx={mx} my={my} />
+          <Road progress={progress} world={world} stripX={stripX} dashPos={dashPos} hopped={hopped} parked={active >= 0} onHop={hopIn} mx={mx} my={my} />
           <Rain opacity={drizzle} />
+          <AnimatePresence>
+            {active >= 0 && <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />}
+          </AnimatePresence>
+          <AnimatePresence>
+            {active >= 0 && <DictationBubble key={STOPS[active].id} stop={STOPS[active]} muted={muted} onListening={setListening} onNext={continueRide} />}
+          </AnimatePresence>
         </div>
       </section>
       <EndOfRoad />

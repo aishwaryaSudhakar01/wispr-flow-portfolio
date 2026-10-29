@@ -2,7 +2,7 @@ import { motion, useTransform, useSpring } from "framer-motion";
 import { AutoRickshaw } from "./AutoRickshaw";
 import { HopInLever } from "./HopInLever";
 import { Car, Bike, Bus } from "./Vehicles";
-import { stopIndexAt, useProgressValue, DROP_OFF } from "@/data/route";
+import { useProgressValue, DROP_OFF } from "@/data/route";
 
 const painted = [
   { left: "100vw", text: "Swalpa adjust maadi" },
@@ -53,12 +53,11 @@ const Traffic = () => (
   </div>
 );
 
-export const Road = ({ progress, world, stripX, dashPos, hopped, onHop, mx, my }) => {
+export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, mx, my }) => {
   const autoX = useTransform(progress, [0, 0.04], ["0vw", "8vw"]);
   const autoOpacity = useTransform(progress, [0.652, 0.662], [1, 0]);
   const wheelRotate = useTransform(world, (w) => w * 30);
   const passenger = useProgressValue(progress, (p) => p < DROP_OFF, true);
-  const atStop = useProgressValue(progress, (p) => { const i = stopIndexAt(p); return i >= 0 && i < 3; }, false);
   const hintOpacity = useTransform(progress, [0, 0.04], [1, 0]);
   const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 18 });
   const rotX = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 120, damping: 18 });
@@ -98,7 +97,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, onHop, mx, my }
             animate={hopped ? { y: [0, -2.5, 0, -1.5, 0] } : { y: 0 }}
             transition={hopped ? { duration: 0.35, repeat: Infinity } : {}}
           >
-            <AutoRickshaw wheelRotate={wheelRotate} running={hopped} reacting={hopped && atStop} passenger={passenger} />
+            <AutoRickshaw wheelRotate={wheelRotate} running={hopped} passenger={passenger && !parked} />
           </motion.div>
         </motion.div>
       </motion.div>
