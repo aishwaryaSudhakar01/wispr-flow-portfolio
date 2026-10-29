@@ -43,9 +43,9 @@ const Meter = ({ hopped, progress, onHonk }) => {
           key="hire"
           data-testid="meter-status-pill"
           exit={{ rotateX: 90, opacity: 0 }}
-          className="rounded-full border-3 border-ink bg-moss px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-cream"
+          className="rounded-full border-3 border-ink bg-moss px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] sm:px-4 sm:text-xs sm:tracking-[0.18em] text-cream"
         >
-          For hire
+          Aishwarya for hire
         </motion.div>
       )}
     </AnimatePresence>
@@ -63,7 +63,6 @@ export const Nav = ({ hopped, progress, muted, onToggleMute, onHonk, onLogo }) =
     <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border-3 border-ink bg-cream/85 py-1.5 pl-1.5 pr-1.5 backdrop-blur-md md:pl-2">
       <button type="button" onClick={onLogo} data-testid="nav-logo" className="flex items-center gap-2.5" aria-label="Swalpa Adjust Maadi, back to start">
         <LogoMark className="h-10 w-10 transition-transform duration-300 hover:rotate-[-8deg]" />
-        <span className="hidden text-base font-extrabold tracking-tight sm:inline">Swalpa Adjust Maadi</span>
       </button>
       <div className="flex items-center gap-2" style={{ perspective: 600 }}>
         <Meter hopped={hopped} progress={progress} onHonk={onHonk} />

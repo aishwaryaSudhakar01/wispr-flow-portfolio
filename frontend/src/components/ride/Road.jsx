@@ -1,9 +1,10 @@
 import { motion, useTransform, useSpring } from "framer-motion";
 import { AutoRickshaw } from "./AutoRickshaw";
 import { HopInLever } from "./HopInLever";
+import { DriverBubble } from "./DriverBubble";
 
 const painted = [
-  { left: "112vw", text: "Swalpa adjust maadi" },
+  { left: "100vw", text: "Swalpa adjust maadi" },
   { left: "180vw", text: "Stop 01 · coming soon" },
   { left: "266vw", text: "Stop 02 · coming soon" },
   { left: "348vw", text: "Stop 03 · coming soon" },
@@ -24,7 +25,7 @@ export const Road = ({ progress, stripX, dashPos, hopped, onHop, mx, my }) => {
 
       <motion.div style={{ x: stripX }} className="absolute left-0 top-[12%] h-0 w-[500vw]">
         {painted.map((p) => (
-          <span key={p.text} className="absolute whitespace-nowrap text-2xl font-black uppercase tracking-[0.12em] text-cream md:text-5xl" style={{ left: p.left }}>
+          <span key={p.text} className="absolute whitespace-nowrap text-lg font-black uppercase tracking-[0.1em] text-cream md:text-5xl" style={{ left: p.left }}>
             {p.text}
           </span>
         ))}
@@ -39,6 +40,7 @@ export const Road = ({ progress, stripX, dashPos, hopped, onHop, mx, my }) => {
       </motion.p>
 
       <motion.div style={{ x: autoX }} className="absolute bottom-[6%] left-[3vw] w-[48vw] max-w-[320px] md:left-[7vw] md:w-[24vw]">
+        <DriverBubble progress={progress} active={hopped} />
         <motion.div
           data-testid="auto-rickshaw-vehicle"
           initial={{ x: "-90vw" }}

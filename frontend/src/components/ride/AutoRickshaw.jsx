@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 
 const S = { stroke: "#0B0B0B", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" };
 
+const SEAT = "M74 32 H144 Q150 32 150 38 V82 H68 V38 Q68 32 74 32 Z";
+
 const Wheel = ({ cx, cy, r, rotate }) => (
   <motion.g style={{ rotate }}>
     <circle cx={cx} cy={cy} r={r} fill="#0B0B0B" stroke="#FEFFEE" strokeWidth="2.5" />
@@ -25,13 +27,18 @@ export const AutoRickshaw = ({ wheelRotate, running }) => (
           transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.4, ease: "easeOut" }}
         />
       ))}
+    <defs>
+      <clipPath id="seat-clip">
+        <path d={SEAT} />
+      </clipPath>
+    </defs>
     <ellipse cx="122" cy="154" rx="104" ry="5" fill="#000" opacity="0.55" />
     <g {...S}>
       <path d="M20 84 Q14 44 36 24 Q48 14 70 14 L166 14 Q186 14 194 30 L208 80 Z" fill="#EAD7FB" />
       <path d="M40 24 H164" strokeWidth="2" />
-      <path d="M78 34 H142 Q148 34 148 40 V82 H72 V40 Q72 34 78 34 Z" fill="#FEFFEE" />
-      <path d="M80 82 V54 Q80 48 86 48 H104" fill="none" strokeWidth="2.5" />
-      <path d="M76 66 H144" strokeWidth="2.5" />
+      <path d={SEAT} fill="#FEFFEE" />
+      <image href="/aishwarya-avatar.png" x="64" y="20" width="90" height="90" clipPath="url(#seat-clip)" data-testid="auto-avatar" />
+      <path d={SEAT} fill="none" />
       <path d="M156 30 H184 L198 80 H156 Z" fill="#FEFFEE" />
       <path d="M166 62 L186 54" />
       <path d="M18 84 L204 80 Q222 82 224 98 L226 118 Q226 128 216 128 L28 128 Q16 128 16 116 Z" fill="#1F4A40" />

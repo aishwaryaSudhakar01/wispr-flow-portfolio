@@ -12,15 +12,7 @@ const Line = ({ children, delay }) => (
 );
 
 export const Headline = ({ style }) => (
-  <motion.div style={style} className="absolute inset-x-0 top-[96px] z-20 px-5 md:top-[112px] md:px-[6vw]" data-testid="hero-section">
-    <motion.p
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2, duration: 0.7 }}
-      className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lavender px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] md:mb-6 md:text-xs"
-    >
-      <span className="h-2 w-2 rounded-full bg-moss" /> An interactive portfolio · Bengaluru → LA
-    </motion.p>
+  <motion.div style={style} className="absolute inset-x-0 top-[92px] z-20 px-5 md:top-[104px] md:px-[6vw]" data-testid="hero-section">
     <h1 data-testid="hero-headline" className="font-black leading-[0.92] tracking-[-0.035em] text-ink" style={{ fontSize: "clamp(2.6rem, min(10.5vw, 12svh), 8.4rem)" }}>
       <Line delay={0.35}>Swalpa Adjust</Line>
       <Line delay={0.5}>
@@ -44,7 +36,7 @@ export const Headline = ({ style }) => (
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.9, duration: 0.8, ease: EASE }}
-      className="mt-4 flex max-w-md items-center gap-3 md:mt-7"
+      className="mt-3 flex max-w-xl items-center gap-3 md:mt-4"
     >
       <CoffeeTumbler className="h-12 w-10 shrink-0 md:h-14 md:w-12" />
       <p data-testid="hero-subheading" className="text-base font-medium leading-snug text-ink/80 md:text-lg">
