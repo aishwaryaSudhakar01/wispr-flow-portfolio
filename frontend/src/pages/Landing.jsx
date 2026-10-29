@@ -62,7 +62,7 @@ export default function Landing() {
     rotate: useTransform(progress, [0.72, 0.74, 0.79, 0.88, 0.91, 0.94], [0, -14, 0, 0, 10, 0]),
   };
   const dropChip = {
-    opacity: useTransform(progress, [0.675, 0.69, 0.712, 0.722], [0, 1, 1, 0]),
+    opacity: useTransform(progress, [0.66, 0.67, 0.712, 0.722], [0, 1, 1, 0]),
     x: useTransform(progress, [0.69, 0.72], ["0vw", "-16vw"]),
   };
   const uclaChip = { opacity: useTransform(progress, [0.955, 0.975], [0, 1]) };

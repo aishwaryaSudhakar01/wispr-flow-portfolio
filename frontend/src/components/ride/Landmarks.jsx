@@ -41,7 +41,7 @@ export const CafeDrawing = ({ className = "" }) => (
       <path d="M50 170 h14 l-2 -12 h-10 Z M100 170 h14 l-2 -12 h-10 Z" fill={C} strokeWidth="2" />
       <path d="M4 190 H246" />
     </g>
-    <T x="125" y="95" fontSize="15" fontWeight="800" fill={C} letterSpacing="3">SABCO COFFEE</T>
+    <T x="125" y="95" fontSize="15" fontWeight="800" fill={C} letterSpacing="3">SUBKO COFFEE</T>
   </svg>
 );
 

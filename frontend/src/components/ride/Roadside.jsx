@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { VidhanaSoudha, RainTree, Gulmohar, Darshini, Milestone, FarSkyline } from "./Illustrations";
 import { CTRDrawing, CafeDrawing, UberOffice, AirportDrawing, RoyceHall, Cloud } from "./Landmarks";
-import { StopSign } from "./StopSign";
+import { StopSign, BruinSign } from "./StopSign";
 import { STOPS } from "@/data/route";
 import { StreetLight } from "./Night";
 
@@ -41,7 +41,7 @@ const StopSet = ({ stop, index }) => {
         <Art className="h-auto w-full" />
       </At>
       <At left={`calc(${stop.W}vw + var(--sg))`} className="w-[40vw] [--sg:56vw] md:w-auto md:min-w-[200px] md:[--sg:38vw]">
-        <StopSign stop={stop} index={index} />
+        {stop.id === "ucla" ? <BruinSign /> : <StopSign stop={stop} index={index} />}
       </At>
     </>
   );

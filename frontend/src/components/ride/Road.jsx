@@ -11,20 +11,34 @@ const painted = [
 ];
 
 const KINDS = {
-  car: [Car, "w-[22vw] md:w-[8vw]", 26],
-  bike: [Bike, "w-[13vw] md:w-[4.5vw]", 17],
-  bus: [Bus, "w-[38vw] md:w-[14vw]", 42],
+  car: [Car, "w-[22vw] md:w-[8vw]", 23],
+  bike: [Bike, "w-[13vw] md:w-[4.5vw]", 14],
+  bus: [Bus, "w-[38vw] md:w-[14vw]", 39],
 };
 const COLORS = ["#EAD7FB", "#FEFFEE", "#F2643A"];
 const TRAFFIC = (() => {
-  let pos = 330;
-  return ["car", "bike", "bus", "car", "bike", "car", "bus", "bike"].flatMap((k, i) => {
+  let pos = 316;
+  return ["car", "bike", "bus", "bike", "car", "car", "bike", "bus", "car", "bike", "car", "bike", "bus", "car"].flatMap((k, i) => {
     const items = [{ k, left: pos, color: COLORS[i % 3], extra: false }];
-    if (k !== "bike") items.push({ k: i % 2 ? "bike" : "car", left: pos + 17, color: COLORS[(i + 1) % 3], extra: true });
+    if (k !== "bike") items.push({ k: i % 2 ? "bike" : "car", left: pos + 15, color: COLORS[(i + 1) % 3], extra: true });
     pos += KINDS[k][2];
     return items;
   });
 })();
+
+const POTHOLES = [366, 386, 406, 426, 446, 466, 490, 512];
+
+const Potholes = () => (
+  <div className="absolute inset-x-0 bottom-[3%] h-[22%]" data-testid="potholes">
+    {POTHOLES.map((left, i) => (
+      <svg key={left} viewBox="0 0 120 40" className={`absolute ${i % 2 ? "bottom-1 w-[16vw] md:w-[6vw]" : "bottom-6 w-[12vw] md:w-[4.5vw]"}`} style={{ left: `${left}vw` }} fill="none" aria-hidden="true">
+        <path d="M8 22 Q10 8 34 7 Q52 2 72 8 Q100 6 112 18 Q116 32 92 34 Q66 40 40 36 Q10 36 8 22 Z" fill="#050505" stroke="#5A5A5A" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M28 16 Q48 12 66 16" stroke="#7C8796" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M112 18 L118 12 M8 24 L2 30 M70 36 L74 40" stroke="#5A5A5A" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ))}
+  </div>
+);
 
 const Traffic = () => (
   <div className="absolute inset-x-0 top-0 h-[34%]" data-testid="traffic">
@@ -40,8 +54,9 @@ const Traffic = () => (
 );
 
 export const Road = ({ progress, world, stripX, dashPos, hopped, onHop, mx, my }) => {
-  const autoX = useTransform(progress, [0, 0.04, 0.72, 0.76], ["0vw", "8vw", "8vw", "110vw"]);
-  const wheelRotate = useTransform([world, progress], ([w, p]) => w * 30 + Math.max(0, p - 0.72) * 20000);
+  const autoX = useTransform(progress, [0, 0.04], ["0vw", "8vw"]);
+  const autoOpacity = useTransform(progress, [0.652, 0.662], [1, 0]);
+  const wheelRotate = useTransform(world, (w) => w * 30);
   const passenger = useProgressValue(progress, (p) => p < DROP_OFF, true);
   const atStop = useProgressValue(progress, (p) => { const i = stopIndexAt(p); return i >= 0 && i < 3; }, false);
   const hintOpacity = useTransform(progress, [0, 0.04], [1, 0]);
@@ -55,6 +70,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, onHop, mx, my }
 
       <motion.div style={{ x: stripX }} className="absolute inset-y-0 left-0 w-[1100vw]">
         <Traffic />
+        <Potholes />
         {painted.map((p) => (
           <span key={p.text} className="absolute top-[12%] whitespace-nowrap text-lg font-black uppercase tracking-[0.1em] text-cream md:text-5xl" style={{ left: p.left }}>
             {p.text}
@@ -70,7 +86,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, onHop, mx, my }
         {hopped ? "Meter's on · scroll to drive →" : "Auto stand · Indiranagar"}
       </motion.p>
 
-      <motion.div style={{ x: autoX }} className="absolute bottom-[6%] left-[3vw] w-[48vw] max-w-[320px] md:left-[7vw] md:w-[24vw]">
+      <motion.div style={{ x: autoX, opacity: autoOpacity }} className="absolute bottom-[6%] left-[3vw] w-[48vw] max-w-[320px] md:left-[7vw] md:w-[24vw]">
         <motion.div
           data-testid="auto-rickshaw-vehicle"
           initial={{ x: "-90vw" }}
