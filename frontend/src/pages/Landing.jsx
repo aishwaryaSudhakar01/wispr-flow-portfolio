@@ -27,7 +27,9 @@ export default function Landing() {
   const lockY = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    let id;
+    const tick = () => {
+      id = requestAnimationFrame(tick);
       const el = rideRef.current;
       if (!el) return;
       if (lockY.current != null) {
@@ -43,11 +45,26 @@ export default function Landing() {
       lenisRef.current?.scrollTo(y, { immediate: true, force: true });
       lenisRef.current?.stop();
       window.scrollTo(0, y);
+      document.documentElement.classList.add("ride-paused");
       setActive(visited.current);
       setHeading("");
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const block = (e) => {
+      if (lockY.current != null && e.cancelable) e.preventDefault();
+    };
+    const keys = (e) => {
+      if (lockY.current != null && [" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"].includes(e.key) && e.target === document.body) e.preventDefault();
+    };
+    id = requestAnimationFrame(tick);
+    window.addEventListener("wheel", block, { passive: false });
+    window.addEventListener("touchmove", block, { passive: false });
+    window.addEventListener("keydown", keys);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", keys);
+    };
   }, []);
 
   useEffect(() => {
@@ -60,6 +77,7 @@ export default function Landing() {
     setHeading(STOPS[visited.current].off);
     visited.current += 1;
     lockY.current = null;
+    document.documentElement.classList.remove("ride-paused");
     setActive(-1);
     setListening(false);
     lenisRef.current?.start();
