@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { useScroll, useTransform, useMotionValue, useMotionValueEvent, AnimatePresence } from "framer-motion";
-import { honk, setAmbience, unlockFlowSounds } from "@/lib/honk";
+import { honk, setAmbience } from "@/lib/honk";
 import { Nav } from "@/components/ride/Nav";
 import { Headline } from "@/components/ride/Headline";
 import { FarLayer, MidLayer, NearLayer } from "@/components/ride/Roadside";
@@ -10,7 +10,7 @@ import { EndOfRoad } from "@/components/ride/EndOfRoad";
 import { NightSky, DrizzleTint, Rain } from "@/components/ride/Night";
 import { FlyingPlane } from "@/components/ride/Flight";
 import { StandingAvatar, StopBackdrop } from "@/components/ride/StandingAvatar";
-import { FlowButton, DictationBubble, HeadingLine } from "@/components/ride/Dictation";
+import { FlowButton, DictationBubble } from "@/components/ride/Dictation";
 import { WORLD_IN, WORLD_OUT, STOPS } from "@/data/route";
 
 export default function Landing() {
@@ -22,7 +22,6 @@ export default function Landing() {
   const my = useMotionValue(0);
   const [active, setActive] = useState(-1);
   const [listening, setListening] = useState(false);
-  const [heading, setHeading] = useState("");
   const visited = useRef(0);
   const lockY = useRef(null);
 
@@ -32,6 +31,7 @@ export default function Landing() {
       id = requestAnimationFrame(tick);
       const el = rideRef.current;
       if (!el) return;
+      if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
       if (lockY.current != null) {
         if (Math.abs(window.scrollY - lockY.current) > 2) window.scrollTo(0, lockY.current);
         return;
@@ -47,7 +47,6 @@ export default function Landing() {
       window.scrollTo(0, y);
       document.documentElement.classList.add("ride-paused");
       setActive(visited.current);
-      setHeading("");
     };
     const block = (e) => {
       if (lockY.current != null && e.cancelable) e.preventDefault();
@@ -67,14 +66,8 @@ export default function Landing() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!heading) return undefined;
-    const t = setTimeout(() => setHeading(""), 3200);
-    return () => clearTimeout(t);
-  }, [heading]);
 
   const continueRide = () => {
-    setHeading(STOPS[visited.current].off);
     visited.current += 1;
     lockY.current = null;
     document.documentElement.classList.remove("ride-paused");
@@ -135,7 +128,6 @@ export default function Landing() {
   };
   const hopIn = () => {
     setHopped(true);
-    unlockFlowSounds();
     beep();
   };
   const toStart = () => lenisRef.current?.scrollTo(0, { duration: 2.2 });
@@ -148,7 +140,6 @@ export default function Landing() {
     <div className="bg-cream font-sans text-ink">
       <Nav progress={progress} muted={muted} onToggleMute={() => setMuted((m) => !m)} onLogo={toStart} />
       {hopped && <FlowButton listening={listening} />}
-      <AnimatePresence>{heading && <HeadingLine key={heading} text={heading} />}</AnimatePresence>
       <section ref={rideRef} data-testid="ride-section" className="relative" style={{ height: "1000vh" }}>
         <div onPointerMove={onMove} className="sticky top-0 h-[100svh] overflow-hidden" style={{ "--road": "clamp(260px, 40svh, 420px)" }}>
           <div className="absolute inset-x-0 top-0" style={{ bottom: "var(--road)" }}>

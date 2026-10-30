@@ -14,10 +14,10 @@ const Line = ({ children, delay }) => (
 export const Headline = ({ style }) => (
   <motion.div style={style} className="absolute inset-x-0 top-[92px] z-20 px-5 md:top-[104px] md:px-[6vw]" data-testid="hero-section">
     <h1 data-testid="hero-headline" className="font-black leading-[0.92] tracking-[-0.035em] text-ink" style={{ fontSize: "clamp(2.6rem, min(10.5vw, 12svh), 8.4rem)" }}>
-      <Line delay={0.35}>Swalpa Adjust</Line>
+      <Line delay={0.35}>Meter's</Line>
       <Line delay={0.5}>
         <span className="relative inline-block text-moss">
-          Maadi.
+          Running.
           <svg viewBox="0 0 300 24" className="absolute -bottom-[0.06em] left-0 h-[0.16em] w-full overflow-visible" fill="none" aria-hidden="true">
             <motion.path
               d="M4 16 Q60 4 120 14 T 296 10"
@@ -40,7 +40,7 @@ export const Headline = ({ style }) => (
     >
       <CoffeeTumbler className="h-12 w-10 shrink-0 md:h-14 md:w-12" />
       <p data-testid="hero-subheading" className="text-base font-medium leading-snug text-ink/80 md:text-lg">
-        <span className="font-extrabold text-ink">Squeeze in.</span> It's a long ride from Benne Dosa to LA.
+        <span className="font-extrabold text-ink">I'm Aish.</span> Ops taught me to fix things. Building taught me to ship them. This ride is why I'd be a good fit for Wispr's growth team.
       </p>
     </motion.div>
   </motion.div>

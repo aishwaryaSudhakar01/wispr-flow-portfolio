@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { X, Check, StickyNote, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { flowStart, flowEnd, tick } from "@/lib/honk";
+import { tick } from "@/lib/honk";
 
 const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle };
 
@@ -36,14 +36,12 @@ const useTypewriter = (text, muted, onListening) => {
   const done = count >= words.length;
 
   useEffect(() => {
-    if (!muted) flowStart();
     onListening(true);
     return () => onListening(false);
   }, [text]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (done) {
-      if (!muted) flowEnd();
       onListening(false);
       return undefined;
     }

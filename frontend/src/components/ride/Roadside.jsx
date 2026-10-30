@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { VidhanaSoudha, RainTree, Gulmohar, Darshini, Milestone, FarSkyline } from "./Illustrations";
+import { VidhanaSoudha, RainTree, Gulmohar, Darshini, FarSkyline } from "./Illustrations";
+import { PLACES, SHOPS } from "./Bangalore";
 import { CTRDrawing, CafeDrawing, UberOffice, AirportDrawing, RoyceHall, Cloud } from "./Landmarks";
 import { StopSign, BruinSign } from "./StopSign";
 import { STOPS } from "@/data/route";
@@ -48,13 +49,13 @@ const StopSet = ({ stop, index }) => {
 };
 
 const TREES = [
-  [224, RainTree], [252, Gulmohar], [400, Gulmohar], [432, RainTree], [574, RainTree], [604, Gulmohar],
+  [318, RainTree], [386, Gulmohar], [500, RainTree], [592, Gulmohar], [700, RainTree], [896, Gulmohar],
 ];
-const LIGHTS = [590, 630, 744, 800, 860, 918];
-const CLOUDS = [[680, "!bottom-[30vh]"], [720, "!bottom-[12vh]"], [770, "!bottom-[36vh]"], [820, "!bottom-[18vh]"], [870, "!bottom-[32vh]"], [910, "!bottom-[14vh]"]];
+const LIGHTS = [100, 330, 520, 712, 904, 960, 1020, 1080];
+const CLOUDS = [[900, "!bottom-[30vh]"], [940, "!bottom-[12vh]"], [980, "!bottom-[36vh]"], [1020, "!bottom-[18vh]"], [1060, "!bottom-[32vh]"], [1090, "!bottom-[14vh]"]];
 
 export const NearLayer = ({ x, night }) => (
-  <motion.div style={{ x }} className="absolute bottom-0 left-0 h-0 w-[1100vw]">
+  <motion.div style={{ x }} className="absolute bottom-0 left-0 h-0 w-[1300vw]">
     {LIGHTS.map((left) => (
       <At key={left} left={`${left}vw`} className="w-[12vw] md:w-[5vw]">
         <StreetLight glow={night} className="w-full" />
@@ -71,7 +72,12 @@ export const NearLayer = ({ x, night }) => (
     <At left="74vw" className="w-[25vw] md:!left-[86vw] md:w-[12vw]" delay={0.85}>
       <Darshini className="h-auto w-full" />
     </At>
-    <At left="102vw" className="w-[12vw] md:w-[5vw]"><Milestone top="BLR" bottom="0 KM" className="h-auto w-full" /></At>
+    {PLACES.map((p) => (
+      <At key={p.left} left={`${p.left}vw`} className={p.w}>{p.el}</At>
+    ))}
+    {SHOPS.map((p) => (
+      <At key={p.left} left={`${p.left}vw`} className="w-[30vw] md:w-[11vw]">{p.el}</At>
+    ))}
     {TREES.map(([left, Tree]) => (
       <At key={left} left={`${left}vw`} className="w-[28vw] md:w-[14vw]"><Tree className="h-auto w-full" /></At>
     ))}

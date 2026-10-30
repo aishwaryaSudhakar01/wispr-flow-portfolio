@@ -43,20 +43,23 @@ export const EndOfRoad = () => (
       <Reveal className="max-w-4xl">
         <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-moss">End of the ride · UCLA, Los Angeles</p>
         <h2 data-testid="closing-message" className="text-4xl font-black leading-[1] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
-          This is my journey. This is what I'm good at. I want my next chapter to be at <span className="text-moss">Wispr Flow</span>.{" "}
-          <span className="bg-lavender px-2 [box-decoration-break:clone]">Reach out to me.</span>
+          <span className="text-moss">Meter's Stopped.</span> Swalpa adjust Maadi, Wispr.{" "}
+          <span className="bg-lavender px-2 [box-decoration-break:clone]">Make room for one more on the growth team.</span>
         </h2>
       </Reveal>
-      <Reveal delay={0.15} className="mt-12 rounded-[32px] border-3 border-ink bg-cream p-5 shadow-[6px_6px_0_#0B0B0B] md:mt-16 md:flex md:items-center md:justify-between md:p-8">
-        <p className="mb-5 max-w-sm text-base font-semibold md:mb-0 md:text-lg">Squeeze in. There's always room for one more.</p>
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking your ride")}`} data-testid="book-ride-button" className={`${BTN} bg-lavender text-ink`}>
-            <Mail className="h-5 w-5" strokeWidth={2.75} /> Book this ride
-          </a>
-          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="linkedin-button" className={`${BTN} bg-moss text-cream`}>
-            <Linkedin className="h-5 w-5" strokeWidth={2.75} /> LinkedIn
-          </a>
-        </div>
+      <Reveal delay={0.15} className="mt-12 flex max-w-sm flex-col gap-4 md:mt-16">
+        <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking your ride")}`} data-testid="book-ride-button" className={`${BTN} bg-lavender text-ink`}>
+          <Mail className="h-5 w-5" strokeWidth={2.75} /> Book this ride
+        </a>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="linkedin-button" className={`${BTN} bg-moss text-cream`}>
+          <Linkedin className="h-5 w-5" strokeWidth={2.75} /> LinkedIn
+        </a>
+      </Reveal>
+      <Reveal delay={0.2} className="mt-14 max-w-2xl rounded-[28px] border-3 border-ink bg-lavender p-6 shadow-[6px_6px_0_#0B0B0B] md:mt-20 md:p-8">
+        <h3 data-testid="budget-title" className="text-xl font-black tracking-tight md:text-2xl">What I'd do with $3,000</h3>
+        <p data-testid="budget-text" className="mt-3 text-base leading-relaxed text-ink/85 md:text-lg">
+          I'm a student paying for AI tools in dollars. Claude, Wispr Flow, and Lovable together are my dream-building setup, and this keeps all three running. More than anything, I want to fly home to Bangalore this December to see my parents and pay for the ticket myself.
+        </p>
       </Reveal>
       <RainTree className="pointer-events-none absolute right-6 top-10 hidden w-[16vw] max-w-[220px] lg:block" />
     </div>

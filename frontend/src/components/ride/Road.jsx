@@ -1,24 +1,24 @@
 import { motion, useTransform, useSpring } from "framer-motion";
-import { AutoRickshaw } from "./AutoRickshaw";
+import { AutoRickshaw } from "./BangaloreAuto";
 import { HopInLever } from "./HopInLever";
 import { Car, Bike, Bus } from "./Vehicles";
 import { useProgressValue, DROP_OFF } from "@/data/route";
 
 const painted = [
   { left: "100vw", text: "Swalpa adjust maadi" },
-  { left: "750vw", text: "BLR → LAX · 14,000 km" },
-  { left: "900vw", text: "Welcome to Los Angeles" },
+  { left: "920vw", text: "BLR → LAX · 14,000 km" },
+  { left: "1050vw", text: "Welcome to Los Angeles" },
 ];
 
 const KINDS = {
-  car: [Car, "w-[22vw] md:w-[8vw]", 23],
-  bike: [Bike, "w-[13vw] md:w-[4.5vw]", 14],
-  bus: [Bus, "w-[38vw] md:w-[14vw]", 39],
+  car: [Car, "w-[34vw] md:w-[13vw]", 38],
+  bike: [Bike, "w-[16vw] md:w-[6vw]", 20],
+  bus: [Bus, "w-[52vw] md:w-[19vw]", 56],
 };
 const COLORS = ["#EAD7FB", "#FEFFEE", "#F2643A"];
 const TRAFFIC = (() => {
-  let pos = 316;
-  return ["car", "bike", "bus", "bike", "car", "car", "bike", "bus", "car", "bike", "car", "bike", "bus", "car"].flatMap((k, i) => {
+  let pos = 450;
+  return ["car", "bike", "bus", "car", "bike", "car", "bike"].flatMap((k, i) => {
     const items = [{ k, left: pos, color: COLORS[i % 3], extra: false }];
     if (k !== "bike") items.push({ k: i % 2 ? "bike" : "car", left: pos + 15, color: COLORS[(i + 1) % 3], extra: true });
     pos += KINDS[k][2];
@@ -26,7 +26,7 @@ const TRAFFIC = (() => {
   });
 })();
 
-const POTHOLES = [366, 386, 406, 426, 446, 466, 490, 512];
+const POTHOLES = [496, 516, 536, 556, 576, 596, 620, 642];
 
 const Potholes = () => (
   <div className="absolute inset-x-0 bottom-[3%] h-[22%]" data-testid="potholes">
@@ -41,7 +41,7 @@ const Potholes = () => (
 );
 
 const Traffic = () => (
-  <div className="absolute inset-x-0 top-0 h-[34%]" data-testid="traffic">
+  <div className="absolute inset-x-0 top-0 h-[42%]" data-testid="traffic">
     {TRAFFIC.map((t, i) => {
       const [V, w] = KINDS[t.k];
       return (
@@ -58,6 +58,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
   const autoOpacity = useTransform(progress, [0.652, 0.662], [1, 0]);
   const wheelRotate = useTransform(world, (w) => w * 30);
   const passenger = useProgressValue(progress, (p) => p < DROP_OFF, true);
+  const uber = useProgressValue(progress, (p) => p >= 0.49, false);
   const hintOpacity = useTransform(progress, [0, 0.04], [1, 0]);
   const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 18 });
   const rotX = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 120, damping: 18 });
@@ -65,9 +66,9 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
   return (
     <div data-testid="road-container" className="absolute inset-x-0 bottom-0 z-10 bg-road" style={{ height: "var(--road)" }}>
       <motion.div className="kerb absolute inset-x-0 top-0 h-3 border-y-3 border-ink" style={{ backgroundPosition: dashPos }} />
-      <motion.div data-testid="road-asphalt" className="lane absolute inset-x-0 top-[36%] h-[6px]" style={{ backgroundPosition: dashPos }} />
+      <motion.div data-testid="road-asphalt" className="lane absolute inset-x-0 top-[44%] h-[6px]" style={{ backgroundPosition: dashPos }} />
 
-      <motion.div style={{ x: stripX }} className="absolute inset-y-0 left-0 w-[1100vw]">
+      <motion.div style={{ x: stripX }} className="absolute inset-y-0 left-0 w-[1300vw]">
         <Traffic />
         <Potholes />
         {painted.map((p) => (
@@ -85,7 +86,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
         {hopped ? "Meter's on · scroll to drive →" : "Auto stand · Indiranagar"}
       </motion.p>
 
-      <motion.div style={{ x: autoX, opacity: autoOpacity }} className="absolute bottom-[6%] left-[3vw] w-[48vw] max-w-[320px] md:left-[7vw] md:w-[24vw]">
+      <motion.div style={{ x: autoX, opacity: autoOpacity }} className="absolute bottom-[6%] left-[6vw] w-[32vw] max-w-[230px] md:left-[9vw] md:w-[11vw] md:min-w-[160px]">
         <motion.div
           data-testid="auto-rickshaw-vehicle"
           initial={{ x: "-90vw" }}
@@ -97,7 +98,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
             animate={hopped ? { y: [0, -2.5, 0, -1.5, 0] } : { y: 0 }}
             transition={hopped ? { duration: 0.35, repeat: Infinity } : {}}
           >
-            <AutoRickshaw wheelRotate={wheelRotate} running={hopped} passenger={passenger && !parked} />
+            <AutoRickshaw wheelRotate={wheelRotate} running={hopped} passenger={passenger && !parked} uber={uber} />
           </motion.div>
         </motion.div>
       </motion.div>
