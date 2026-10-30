@@ -30,10 +30,18 @@ export const STOPS = [
     text: ["Hi team, stuck on Sarjapur Road in the rain, so I dictated this from the auto. Running a few minutes late, but the notes are ready."] },
   { id: "blr", W: 800, dwell: [0.66, 0.72], at: 0.69, en: "Kempegowda Airport", kn: "ಕೆಂಪೇಗೌಡ ವಿಮಾನ ನಿಲ್ದಾಣ", eta: "Getting dark", here: "Dropped off · BLR → LAX",
     app: "WhatsApp", icon: "chat", pose: "/avatar/blr.png",
-    text: ["Boarding now! Bengaluru to LA. I'll text you the moment I land. Save me some benne dosa."] },
+    incoming: "Wait, you actually quit Uber??",
+    text: [
+      "Scariest call I've ever made. I had autonomy, which most people wait years for, but you don't go from executor to thought leader by staying comfortable.",
+      "So business school first.",
+    ] },
   { id: "ucla", W: 1100, dwell: [0.94, 1.01], at: 0.975, en: "UCLA, Los Angeles", eta: "Flight to LAX", here: "Landed in LA",
-    app: "Email", icon: "mail", pose: "/avatar/ucla.png",
-    text: ["Hi Wispr Flow team, I just landed at UCLA and dictated this entire ride with Flow. I'd love to help build what's next."] },
+    app: "Slack", icon: "slack", pose: "/avatar/ucla.png",
+    text: [
+      "Hi all, Aish here, your Lovable Campus Ambassador. Most PM projects end as a slide deck. I want ours to end as a live link.",
+      "No results yet, just a plan: make Lovable part of the PM course so everyone ships something real.",
+      "Who's building with me?",
+    ] },
 ];
 
 export const WORLD_IN = [0, 0.12, 0.16, 0.29, 0.33, 0.405, 0.49, 0.53, 0.66, 0.72, 0.94, 1];

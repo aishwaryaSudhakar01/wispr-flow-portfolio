@@ -1,28 +1,28 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward } from "lucide-react";
+import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward, Slack } from "lucide-react";
 
-const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle, presentation: Presentation };
+const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle, presentation: Presentation, slack: Slack };
 
 const BARS = [0.35, 0.6, 0.9, 0.55, 1, 0.7, 0.45, 0.8, 0.4, 0.65, 0.5];
 
 export const FlowButton = ({ listening }) => (
   <div data-testid="flow-dictation-button" data-listening={listening} className="pointer-events-none fixed left-1/2 top-[82px] z-50 -translate-x-1/2 md:top-[96px]">
-    <div className={`flex h-11 items-center gap-3 rounded-full bg-black px-1.5 transition-[box-shadow,opacity] duration-300 ${listening ? "shadow-[0_0_0_4px_rgba(234,215,251,0.5),0_0_30px_rgba(234,215,251,0.85)]" : "opacity-75"}`}>
-      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#5C5C5C]">
+    <div className={`flex h-11 items-center gap-3 rounded-full bg-black px-1.5 transition-shadow duration-300 ${listening ? "shadow-[0_0_0_4px_rgba(234,215,251,0.5),0_0_30px_rgba(234,215,251,0.85)]" : ""}`}>
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#5C5C5C]">
         <X className="h-4 w-4 text-white" strokeWidth={3} />
       </span>
       <span className="flex h-6 items-center gap-[3px]">
         {BARS.map((h, i) => (
           <motion.span
             key={i}
-            className={`block w-[3px] rounded-full ${listening ? "bg-white" : "bg-white/70"}`}
+            className={`block w-[3px] shrink-0 rounded-full ${listening ? "bg-white" : "bg-white/70"}`}
             animate={listening ? { height: [3, 20 * h, 5, 15 * h, 3] } : { height: 3 }}
             transition={listening ? { duration: 0.8, repeat: Infinity, delay: i * 0.06 } : { duration: 0.3 }}
           />
         ))}
       </span>
-      <span className="grid h-8 w-8 place-items-center rounded-full bg-white">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white">
         <Check className="h-4 w-4 text-black" strokeWidth={3.5} />
       </span>
     </div>
@@ -32,7 +32,7 @@ export const FlowButton = ({ listening }) => (
 const buildWords = (paragraphs) =>
   paragraphs.flatMap((p, pi) => p.split(" ").map((text, wi) => ({ text, newPara: pi > 0 && wi === 0 })));
 
-const useTypewriter = (paragraphs, onListening) => {
+const useTypewriter = (paragraphs, onListening, firstDelay = 350) => {
   const [count, setCount] = useState(0);
   const words = buildWords(paragraphs);
   const done = count >= words.length;
@@ -49,7 +49,7 @@ const useTypewriter = (paragraphs, onListening) => {
     }
     const prev = words[count - 1]?.text || "";
     const delay =
-      (count === 0 ? 350 : 55 + Math.random() * 60) +
+      (count === 0 ? firstDelay : 55 + Math.random() * 60) +
       (/[.,!?]$/.test(prev) ? 110 : 0) +
       (words[count]?.newPara ? 160 : 0);
     const t = setTimeout(() => {
@@ -64,7 +64,7 @@ const useTypewriter = (paragraphs, onListening) => {
 };
 
 export const DictationBubble = ({ stop, onListening, onNext }) => {
-  const { words, count, done, skip } = useTypewriter(stop.text, onListening);
+  const { words, count, done, skip } = useTypewriter(stop.text, onListening, stop.incoming ? 950 : 350);
   const Icon = ICONS[stop.icon];
   const R = 15;
   const C = 2 * Math.PI * R;
@@ -81,7 +81,7 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center px-3 pt-[138px] md:items-center md:px-0 md:pt-0">
+    <div className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center pl-[34vw] pr-3 pt-[138px] md:items-center md:px-0 md:pt-0">
     <motion.div
       data-testid="dictation-bubble"
       initial={{ opacity: 0, y: -14, scale: 0.97 }}
@@ -103,6 +103,17 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
             <X className="relative h-5 w-5" strokeWidth={2.5} />
           </button>
         </div>
+        {stop.incoming && (
+          <motion.div
+            data-testid="dictation-incoming"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.15 }}
+            className="mt-4 max-w-[80%] rounded-2xl rounded-bl-sm bg-[#2A2A2A] px-3.5 py-2 text-[15px] text-white/90 md:text-base"
+          >
+            {stop.incoming}
+          </motion.div>
+        )}
         <div data-testid="dictation-text" className="mt-4 min-h-[6.5em] space-y-2.5 text-[17px] font-semibold leading-snug md:text-xl">
           {paragraphs.map((para, pi) => (
             <p key={pi}>
