@@ -17,6 +17,7 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
 ## Implemented (2026-10-29)
+- Iteration 10: user's Wispr Start/End recordings (/public/sounds, mp3 converted from m4a) play on dictation start/end; Flow button redesigned (grey X circle, dotted waveform, white check circle)
 - Iteration 9: avatar split into body/head/front layers (/app/scripts/avatar_split.py) so only head + hair bobble at the neck, blink + mouth; boarding pass KIA - LAX; stronger Flow start/end chimes + soft per-word typing tick; bubble left rail removed; stop "hero" mode (blurred white backdrop, avatar left-middle, bubble centered); sunrise removed; fixed post-Next scroll jump
 - Iteration 8: hardened stop lock (rAF check every frame, blocks wheel/touch/keys while paused, html clip) so fast flings/touch can't skip stops
 - Iteration 7: mellow rain + distant horns ambience on Sarjapur stretch (WebAudio, auto); auto stops itself at each stop and scroll locks (can't skip); full-body standing avatar per stop (/public/avatar/*.png) with head wobble + mouth while dictating; Wispr-Flow-style dictation button (top), black dictation bubble (avatar rail, lavender app pill, progress ring, word-by-word transcript, Next) with start/end chimes; "Okay, off to …" line after Next. Dictation texts are editable placeholders in /src/data/route.js

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { useScroll, useTransform, useMotionValue, useMotionValueEvent, AnimatePresence } from "framer-motion";
-import { honk, setAmbience } from "@/lib/honk";
+import { honk, setAmbience, unlockFlowSounds } from "@/lib/honk";
 import { Nav } from "@/components/ride/Nav";
 import { Headline } from "@/components/ride/Headline";
 import { FarLayer, MidLayer, NearLayer } from "@/components/ride/Roadside";
@@ -135,6 +135,7 @@ export default function Landing() {
   };
   const hopIn = () => {
     setHopped(true);
+    unlockFlowSounds();
     beep();
   };
   const toStart = () => lenisRef.current?.scrollTo(0, { duration: 2.2 });

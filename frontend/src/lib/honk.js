@@ -40,30 +40,41 @@ export const honk = () => {
 };
 
 let rain;
-const chime = (notes, peak = 0.2) => {
-  try {
-    const c = getCtx();
-    notes.forEach(([f0, f1], i) => {
-      const t = c.currentTime + 0.02 + i * 0.11;
-      const o = c.createOscillator();
-      const g = c.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(f0, t);
-      o.frequency.exponentialRampToValueAtTime(f1, t + 0.09);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
-      o.connect(g);
-      g.connect(c.destination);
-      o.start(t);
-      o.stop(t + 0.4);
-    });
-  } catch (e) {
-    // audio not available
+const clips = {};
+const clip = (name) => {
+  if (!clips[name]) {
+    clips[name] = new Audio(`/sounds/${name}.mp3`);
+    clips[name].preload = "auto";
   }
+  return clips[name];
 };
-export const flowStart = () => chime([[520, 700], [700, 1040]]);
-export const flowEnd = () => chime([[1040, 760], [700, 520]]);
+export const unlockFlowSounds = () => {
+  ["wispr-start", "wispr-end"].forEach((n) => {
+    const a = clip(n);
+    a.muted = true;
+    a.play()
+      .then(() => {
+        a.pause();
+        a.currentTime = 0;
+        a.muted = false;
+      })
+      .catch(() => {
+        a.muted = false;
+      });
+  });
+};
+const lastPlayed = {};
+const playClip = (n) => {
+  const now = Date.now();
+  if (now - (lastPlayed[n] || 0) < 400) return;
+  lastPlayed[n] = now;
+  const a = clip(n);
+  a.muted = false;
+  a.currentTime = 0;
+  a.play().catch(() => {});
+};
+export const flowStart = () => playClip("wispr-start");
+export const flowEnd = () => playClip("wispr-end");
 
 export const tick = () => {
   try {

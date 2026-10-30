@@ -1,23 +1,31 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { X, StickyNote, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { X, Check, StickyNote, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { flowStart, flowEnd, tick } from "@/lib/honk";
 
 const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle };
 
-const BARS = [0.35, 0.6, 0.9, 0.55, 1, 0.7, 0.45, 0.8, 0.4];
+const BARS = [0.35, 0.6, 0.9, 0.55, 1, 0.7, 0.45, 0.8, 0.4, 0.65, 0.5];
 
 export const FlowButton = ({ listening }) => (
   <div data-testid="flow-dictation-button" data-listening={listening} className="pointer-events-none fixed left-1/2 top-[82px] z-50 -translate-x-1/2 md:top-[96px]">
-    <div className={`flex h-9 items-center gap-[3px] rounded-full border-2 bg-black px-4 transition-[box-shadow,border-color] duration-300 ${listening ? "border-lavender shadow-[0_0_0_4px_rgba(234,215,251,0.45),0_0_28px_rgba(234,215,251,0.8)]" : "border-black/80 opacity-70"}`}>
-      {BARS.map((h, i) => (
-        <motion.span
-          key={i}
-          className={`block w-[3px] rounded-full ${listening ? "bg-white" : "bg-white/40"}`}
-          animate={listening ? { height: [4, 18 * h, 6, 14 * h, 4] } : { height: 4 }}
-          transition={listening ? { duration: 0.8, repeat: Infinity, delay: i * 0.07 } : { duration: 0.3 }}
-        />
-      ))}
+    <div className={`flex h-11 items-center gap-3 rounded-full bg-black px-1.5 transition-[box-shadow,opacity] duration-300 ${listening ? "shadow-[0_0_0_4px_rgba(234,215,251,0.5),0_0_30px_rgba(234,215,251,0.85)]" : "opacity-75"}`}>
+      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#5C5C5C]">
+        <X className="h-4 w-4 text-white" strokeWidth={3} />
+      </span>
+      <span className="flex h-6 items-center gap-[3px]">
+        {BARS.map((h, i) => (
+          <motion.span
+            key={i}
+            className={`block w-[3px] rounded-full ${listening ? "bg-white" : "bg-white/70"}`}
+            animate={listening ? { height: [3, 20 * h, 5, 15 * h, 3] } : { height: 3 }}
+            transition={listening ? { duration: 0.8, repeat: Infinity, delay: i * 0.06 } : { duration: 0.3 }}
+          />
+        ))}
+      </span>
+      <span className="grid h-8 w-8 place-items-center rounded-full bg-white">
+        <Check className="h-4 w-4 text-black" strokeWidth={3.5} />
+      </span>
     </div>
   </div>
 );
@@ -58,7 +66,7 @@ export const DictationBubble = ({ stop, muted, onListening, onNext }) => {
   const C = 2 * Math.PI * R;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center px-3 pt-[128px] md:items-center md:px-0 md:pt-0">
+    <div className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center px-3 pt-[138px] md:items-center md:px-0 md:pt-0">
     <motion.div
       data-testid="dictation-bubble"
       initial={{ opacity: 0, y: -14, scale: 0.97 }}
