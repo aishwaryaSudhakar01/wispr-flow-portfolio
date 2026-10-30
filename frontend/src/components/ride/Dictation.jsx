@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { X, Check, StickyNote, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward } from "lucide-react";
 
-const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle };
+const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle, presentation: Presentation };
 
 const BARS = [0.35, 0.6, 0.9, 0.55, 1, 0.7, 0.45, 0.8, 0.4, 0.65, 0.5];
 
@@ -29,37 +29,56 @@ export const FlowButton = ({ listening }) => (
   </div>
 );
 
-const useTypewriter = (text, onListening) => {
+const buildWords = (paragraphs) =>
+  paragraphs.flatMap((p, pi) => p.split(" ").map((text, wi) => ({ text, newPara: pi > 0 && wi === 0 })));
+
+const useTypewriter = (paragraphs, onListening) => {
   const [count, setCount] = useState(0);
-  const words = text.split(" ");
+  const words = buildWords(paragraphs);
   const done = count >= words.length;
 
   useEffect(() => {
     onListening(true);
     return () => onListening(false);
-  }, [text]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [paragraphs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (done) {
       onListening(false);
       return undefined;
     }
-    const prev = words[count - 1] || "";
-    const delay = (count === 0 ? 350 : 55 + Math.random() * 60) + (/[.,!?]$/.test(prev) ? 110 : 0);
+    const prev = words[count - 1]?.text || "";
+    const delay =
+      (count === 0 ? 350 : 55 + Math.random() * 60) +
+      (/[.,!?]$/.test(prev) ? 110 : 0) +
+      (words[count]?.newPara ? 160 : 0);
     const t = setTimeout(() => {
       setCount((c) => c + 1);
     }, delay);
     return () => clearTimeout(t);
   }, [count, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { words, count, done };
+  const skip = () => setCount(words.length);
+
+  return { words, count, done, skip };
 };
 
 export const DictationBubble = ({ stop, onListening, onNext }) => {
-  const { words, count, done } = useTypewriter(stop.text, onListening);
+  const { words, count, done, skip } = useTypewriter(stop.text, onListening);
   const Icon = ICONS[stop.icon];
   const R = 15;
   const C = 2 * Math.PI * R;
+
+  const paragraphs = [];
+  let current = [];
+  words.slice(0, count).forEach((w) => {
+    if (w.newPara && current.length) {
+      paragraphs.push(current);
+      current = [];
+    }
+    current.push(w);
+  });
+  if (current.length) paragraphs.push(current);
 
   return (
     <div className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center px-3 pt-[138px] md:items-center md:px-0 md:pt-0">
@@ -84,16 +103,32 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
             <X className="relative h-5 w-5" strokeWidth={2.5} />
           </button>
         </div>
-        <p data-testid="dictation-text" className="mt-4 min-h-[5.5em] text-[17px] font-semibold leading-snug md:text-xl">
-          {words.slice(0, count).map((w, i) => (
-            <motion.span key={i} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
-              {w}{" "}
-            </motion.span>
+        <div data-testid="dictation-text" className="mt-4 min-h-[6.5em] space-y-2.5 text-[17px] font-semibold leading-snug md:text-xl">
+          {paragraphs.map((para, pi) => (
+            <p key={pi}>
+              {para.map((w, i) => (
+                <motion.span key={i} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
+                  {w.text}{" "}
+                </motion.span>
+              ))}
+            </p>
           ))}
-        </p>
-        <p data-testid="dictation-status" className="mt-2 text-[15px] text-[#9A9A9A] md:text-lg">
-          {done ? `Flow typed ${words.length} words into ${stop.app}.` : "Flow is listening…"}
-        </p>
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <p data-testid="dictation-status" className="text-[15px] text-[#9A9A9A] md:text-lg">
+            {done ? `Flow typed ${words.length} words into ${stop.app}.` : "Flow is listening…"}
+          </p>
+          {!done && (
+            <button
+              type="button"
+              onClick={skip}
+              data-testid="dictation-skip-button"
+              className="flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#9A9A9A] transition-colors duration-150 hover:text-white"
+            >
+              Skip ahead <SkipForward className="h-3.5 w-3.5" strokeWidth={2.5} />
+            </button>
+          )}
+        </div>
         <div className="mt-4 flex justify-end">
           <button
             type="button"

@@ -11,7 +11,8 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Figtree', 'sans-serif'],
-        kannada: ['"Noto Sans Kannada"', 'Figtree', 'sans-serif']
+        kannada: ['"Noto Sans Kannada"', 'Figtree', 'sans-serif'],
+        devanagari: ['"Noto Sans Devanagari"', 'Figtree', 'sans-serif']
       },
       borderWidth: {
         3: '3px'

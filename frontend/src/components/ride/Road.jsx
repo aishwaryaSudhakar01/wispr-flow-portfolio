@@ -44,7 +44,7 @@ const Potholes = () => (
 );
 
 const Traffic = () => (
-  <div className="absolute inset-x-0 top-0 h-[42%]" data-testid="traffic">
+  <div className="absolute inset-x-0 top-0 z-0 h-[42%]" data-testid="traffic">
     {TRAFFIC.map((t, i) => {
       const [V, w] = KINDS[t.k];
       return (
@@ -75,7 +75,15 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
         <Traffic />
         <Potholes />
         {painted.map((p) => (
-          <span key={p.text} className="absolute top-[12%] whitespace-nowrap text-lg font-black uppercase tracking-[0.1em] text-cream md:text-5xl" style={{ left: p.left }}>
+          <span
+            key={p.text}
+            className="absolute top-[12%] z-20 whitespace-nowrap text-lg font-black uppercase tracking-[0.1em] text-cream md:text-5xl"
+            style={{
+              left: p.left,
+              textShadow:
+                "0.045em 0 0 #0B0B0B, -0.045em 0 0 #0B0B0B, 0 0.045em 0 #0B0B0B, 0 -0.045em 0 #0B0B0B, 0.045em 0.045em 0 #0B0B0B, -0.045em -0.045em 0 #0B0B0B, 0.045em -0.045em 0 #0B0B0B, -0.045em 0.045em 0 #0B0B0B",
+            }}
+          >
             {p.text}
           </span>
         ))}

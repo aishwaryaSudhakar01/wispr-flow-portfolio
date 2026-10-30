@@ -32,9 +32,11 @@ export const MidLayer = ({ x }) => (
   </motion.div>
 );
 
+const ROAD_STOPS = STOPS.filter((s) => s.id !== "pune");
 const ART = { ctr: CTRDrawing, hsr: CafeDrawing, uber: UberOffice, blr: AirportDrawing, ucla: RoyceHall };
 
 const StopSet = ({ stop, index }) => {
+  if (stop.id === "pune") return null;
   const Art = ART[stop.id];
   return (
     <>
@@ -81,8 +83,8 @@ export const NearLayer = ({ x, night }) => (
     {TREES.map(([left, Tree]) => (
       <At key={left} left={`${left}vw`} className="w-[28vw] md:w-[14vw]"><Tree className="h-auto w-full" /></At>
     ))}
-    {STOPS.map((s, i) => (
-      <StopSet key={s.id} stop={s} index={i} />
+    {STOPS.map((s) => (
+      <StopSet key={s.id} stop={s} index={ROAD_STOPS.findIndex((r) => r.id === s.id)} />
     ))}
   </motion.div>
 );

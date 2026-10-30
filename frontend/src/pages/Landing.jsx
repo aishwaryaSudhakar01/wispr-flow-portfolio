@@ -10,8 +10,9 @@ import { EndOfRoad } from "@/components/ride/EndOfRoad";
 import { NightSky, DrizzleTint, Rain } from "@/components/ride/Night";
 import { FlyingPlane } from "@/components/ride/Flight";
 import { StandingAvatar, StopBackdrop } from "@/components/ride/StandingAvatar";
+import { PuneDetour } from "@/components/ride/PuneDetour";
 import { FlowButton, DictationBubble } from "@/components/ride/Dictation";
-import { WORLD_IN, WORLD_OUT, STOPS } from "@/data/route";
+import { WORLD_IN, WORLD_OUT, STOPS, useProgressValue } from "@/data/route";
 
 export default function Landing() {
   const [hopped, setHopped] = useState(false);
@@ -22,6 +23,8 @@ export default function Landing() {
   const my = useMotionValue(0);
   const [active, setActive] = useState(-1);
   const [listening, setListening] = useState(false);
+  const [puneLeaving, setPuneLeaving] = useState(false);
+  const [rideFinished, setRideFinished] = useState(false);
   const visited = useRef(0);
   const lockY = useRef(null);
 
@@ -68,6 +71,7 @@ export default function Landing() {
 
 
   const continueRide = () => {
+    if (visited.current === STOPS.length - 1) setRideFinished(true);
     visited.current += 1;
     lockY.current = null;
     document.documentElement.classList.remove("ride-paused");
@@ -75,6 +79,17 @@ export default function Landing() {
     setListening(false);
     lenisRef.current?.start();
     lenisRef.current?.scrollTo(window.scrollY, { immediate: true, force: true });
+  };
+  const handleNext = () => {
+    if (STOPS[active]?.id === "pune") {
+      setPuneLeaving(true);
+      setTimeout(() => {
+        setPuneLeaving(false);
+        continueRide();
+      }, 2300);
+    } else {
+      continueRide();
+    }
   };
   useEffect(() => {
     window.history.scrollRestoration = "manual";
@@ -108,6 +123,7 @@ export default function Landing() {
   const dashPos = useTransform(world, (v) => `${-v}vw 0`);
   const headOpacity = useTransform(progress, [0, 0.07], [1, 0]);
   const headY = useTransform(progress, [0, 0.07], [0, -90]);
+  const headlineGone = useProgressValue(progress, (p) => p > 0.07, false);
   const night = useTransform(progress, [0.53, 0.68, 0.84, 0.9], [0, 1, 1, 0]);
   const drizzle = useTransform(progress, [0.36, 0.41, 0.53, 0.58], [0, 1, 1, 0]);
   useMotionValueEvent(drizzle, "change", (v) => {
@@ -139,7 +155,7 @@ export default function Landing() {
   return (
     <div className="bg-cream font-sans text-ink">
       <Nav progress={progress} muted={muted} onToggleMute={() => setMuted((m) => !m)} onLogo={toStart} />
-      {hopped && <FlowButton listening={listening} />}
+      {hopped && headlineGone && !rideFinished && <FlowButton listening={listening} />}
       <section ref={rideRef} data-testid="ride-section" className="relative" style={{ height: "1000vh" }}>
         <div onPointerMove={onMove} className="sticky top-0 h-[100svh] overflow-hidden" style={{ "--road": "clamp(260px, 40svh, 420px)" }}>
           <div className="absolute inset-x-0 top-0" style={{ bottom: "var(--road)" }}>
@@ -153,12 +169,14 @@ export default function Landing() {
           <Headline style={{ opacity: headOpacity, y: headY }} />
           <Road progress={progress} world={world} stripX={stripX} dashPos={dashPos} hopped={hopped} parked={active >= 0} onHop={hopIn} mx={mx} my={my} />
           <Rain opacity={drizzle} />
-          <AnimatePresence>{active >= 0 && <StopBackdrop key="backdrop" />}</AnimatePresence>
           <AnimatePresence>
-            {active >= 0 && <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />}
+            {active >= 0 && (STOPS[active].id === "pune" ? <PuneDetour key="pune-detour" leaving={puneLeaving} /> : <StopBackdrop key="backdrop" />)}
           </AnimatePresence>
           <AnimatePresence>
-            {active >= 0 && <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={continueRide} />}
+            {active >= 0 && !puneLeaving && <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />}
+          </AnimatePresence>
+          <AnimatePresence>
+            {active >= 0 && !puneLeaving && <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={handleNext} />}
           </AnimatePresence>
         </div>
       </section>
