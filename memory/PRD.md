@@ -16,6 +16,9 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-10-30)
+- Iteration 12: hero "Meter's Running." merged onto one line (subheading now sits right below, tighter); dictation typing sped up (~55-165ms/word vs ~150-320ms) and the typing tick sound removed entirely; auto-rickshaw vehicle enlarged (~307px wide @1920, up from ~230px cap); Road.jsx painted road text now shows directional "X → Y" signage between every stop (Indiranagar→Malleshwaram, Malleshwaram→HSR Layout, HSR Layout→Sarjapur Road, Sarjapur Road→Kempegowda Airport, plus existing BLR→LAX/Welcome to LA) replacing the old unused "off" field (removed from route.js); CTR and HSR dictation text rewritten to real career content (CTR: ops/growth analogy over dosa; HSR: data-analyst-intern SQL/Python automation + 2.6x call conversion story); EndOfRoad closing section fully restructured into a single 100svh viewport — heading, then Book-ride/LinkedIn buttons side-by-side with the "$3,000" budget box (not stacked below), footer directly after; removed the horizontally-scrolling editorial marquee banner entirely. Verified end-to-end via testing_agent (100% pass, zero console errors, full 5-stop ride traversal).
+
 ## Implemented (2026-10-29)
 - Iteration 11: removed Wispr start/end sounds + "Okay, off to…" line; hero "Meter's Running" + Aish intro; closing "Meter's Stopped…" headline, stacked Book/LinkedIn buttons, "What I'd do with $3,000" card; world stretched (stops W 220/400/600/800/1100) with Bangalore name-board places (Pizza 4 Piece, Carbon Park, UB City, Bull Temple, Brahma Brews, Big Brewski, Phoenix Mall of Asia) + small shops/trees/lights; auto redrawn as real Bangalore 3-wheeler (BangaloreAuto.jsx, #2E8B3E/#F5C518/#1A1A1A), smaller than cars, "Uber Auto" sign from Uber stop; fixed horizontal-scroll shift (overflow-x: clip)
 - Iteration 10: user's Wispr Start/End recordings (/public/sounds, mp3 converted from m4a) play on dictation start/end; Flow button redesigned (grey X circle, dotted waveform, white check circle)
@@ -34,6 +37,6 @@ Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/
 - End section: slow marquee, "stops being paved", back-to-stand button, footer; sound toggle + honk button
 
 ## Backlog
-- P0: Build the career stops (chapters) along the road
+- P1: Real career-content dictation text still pending for "uber" (Sarjapur), "blr" (airport) and "ucla" stops (currently placeholder/travel-flavor text; ctr + hsr now have real content)
 - P1: Stop detail panels, real about/contact info
 - P2: Night mode ride, rain weather easter egg
