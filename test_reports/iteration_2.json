@@ -1,0 +1,23 @@
+{
+  "summary": "Frontend-only verification of iteration-2 fork changes on the scroll-driven portfolio. All 7 new behaviors verified end-to-end at 1920x1080 with zero console/page errors: (1) flow-dictation-button hidden before hop-in, remains hidden immediately after hop-in while headline shows, appears past p>0.07, hidden again after UCLA Next and in the closing section. (2) CTR dictation renders 2 <p> paragraphs; final paragraph exactly 'Growth is that, just bigger: find what's working, and help more people find it too.' Skip button present during typing, completes text instantly, disappears when done, Next becomes enabled. (3) HSR renders 3 <p> paragraphs; paragraph 2 starts 'Then came the harder part'; paragraph 3 is 'Insight only matters when someone acts on it.' (4) NEW Pune stop between HSR and Uber: pune-detour + pune-map appear, pune-detour-tag text 'Quick detour: a consulting stint', pune-scene + pune-sign (पुणे / PUNE) appear after ~2s, standing-avatar + dictation-bubble appear with app pill 'PowerPoint' and 2 paragraphs. No stop-sign-pune in DOM. (5) nav-eta while approaching Pune: place='Pune', time='Quick detour' (Next); at Pune: time='Quick detour Pune' (Arrived). (6) Pune leaving: within ~150ms of Next click the avatar/bubble are still mounted but at ~1.35s avatar is gone while pune-detour overlay remains visible (reversing); at ~2.85s pune-detour is unmounted and ride continues to Uber normally. (7) Stop-sign numbering with no gap: ctr=STOP 01, hsr=STOP 02, uber=STOP 03, blr=STOP 04; stop-sign-pune absent; UCLA uses BruinSign. (8) Painted road directional texts have z-index 20 and a multi-directional dark text-shadow outline (rgb(11,11,11)) for legibility over traffic. Full ride traversal CTR→HSR→Pune→Uber→BLR→UCLA→closing completed with no errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Dictation.jsx useTypewriter: when `done` becomes true the circular progress uses count/words.length which is fine, but if words array is empty (edge case) division-by-zero would NaN strokeDashoffset — not a current risk since every stop has text but worth guarding.",
+    "Landing.jsx handleNext uses setTimeout 2300ms hardcoded; if PuneDetour reversal animation timings in PuneDetour.jsx (phase→1→0 over 950ms) are ever tuned, these two numbers should be unified into a shared constant to avoid drift.",
+    "Roadside.jsx StopSet both filters pune via ROAD_STOPS.findIndex and returns null for pune.id — redundant guard (harmless) but duplicated intent; could rely on one.",
+    "PuneDetour.jsx overlay is pointer-events-none which is correct, but z-[35] sits between road (z-10) and avatar/bubble (z-50) — avatar visibility during leaving is correctly controlled by Landing.jsx conditional, verified."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All iteration-2 behaviors verified at 1920x1080. Observed values: stop-signs text (ctr='STOP 01', hsr='STOP 02', uber='STOP 03', blr='STOP 04'), stop-sign-pune absent (good). Pune leaving timeline: avatar+bubble unmount by ~1.35s (reactive to puneLeaving=true), detour overlay unmounts just before 2.85s after Next click. Approaching-Pune nav shows place='Pune' time='Quick detour'; at-Pune nav time='Quick detour Pune'. Flow-button correctly hidden before hop-in and after rideFinished (UCLA Next). Road painted-text textShadow string = multi-directional 0.045em outline @ #0B0B0B, computed shadow ~2.16px, z-index 20. Zero console errors across full traversal."
+}

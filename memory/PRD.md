@@ -16,7 +16,17 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
-## Implemented (2026-10-30)
+## Implemented (2026-10-30, iteration 13)
+- NEW stop "Pune" inserted between HSR and Uber: a full-screen "map detour" cutscene (PuneDetour.jsx) plays instead of the normal road backdrop — hand-drawn India outline with glowing Bangalore pin, animated dotted line to Pune with a "Quick detour: a consulting stint" tag, crossfading into a Shaniwar-Wada-gate scene + green "पुणे/Pune" sign; reverses symmetrically (avatar/bubble hide immediately, map un-draws over ~2.3s) when Next is clicked, before the ride continues to Uber. World position freezes at 400vw (same as HSR) throughout so the physical road never visibly moves during the detour. New avatar pose generated (image-edit of the CTR pose, same bitmoji style, holding a plate of misal pav) and split into body/head/front layers via the existing avatar_split.py pipeline (/public/avatar/pune*.png).
+- Dictation bubbles now render multi-paragraph text (array of paragraph strings per stop in route.js, grouped into separate <p> tags) — CTR (2 paras), HSR (3 paras) and Pune (2 paras) now read as distinct thoughts instead of one block.
+- Added a "Skip ahead" button inside the dictation bubble that instantly completes the typewriter animation, visible only while typing is in progress.
+- Roadside stop-sign numbering renumbered to skip Pune cleanly (Stop 01 ctr, 02 hsr, 03 uber, 04 blr, UCLA uses the Bruin badge) — no gaps; Pune has no roadside landmark/sign since it's an off-road cutscene.
+- Nav ETA bar now shows "Pune"/"Quick detour" while approaching and "Quick detour Pune" once arrived.
+- Floating Wispr "flow-dictation-button" now only appears after the hero headline fully fades (progress > 7%) and disappears again for good once the UCLA stop's Next is clicked (stays hidden through the closing section).
+- Painted road directional text (e.g. "HSR Layout → Sarjapur Road") now has a multi-directional dark text-shadow outline + explicit z-index above traffic, so it stays legible even where buses/cars visually overlap it.
+- Verified end-to-end via testing_agent (100% pass, zero console errors) across the full 6-stop ride incl. the new Pune detour, paragraph rendering, skip button, and renumbering.
+
+## Implemented (2026-10-30, iteration 12)
 - Iteration 12: hero "Meter's Running." merged onto one line (subheading now sits right below, tighter); dictation typing sped up (~55-165ms/word vs ~150-320ms) and the typing tick sound removed entirely; auto-rickshaw vehicle enlarged (~307px wide @1920, up from ~230px cap); Road.jsx painted road text now shows directional "X → Y" signage between every stop (Indiranagar→Malleshwaram, Malleshwaram→HSR Layout, HSR Layout→Sarjapur Road, Sarjapur Road→Kempegowda Airport, plus existing BLR→LAX/Welcome to LA) replacing the old unused "off" field (removed from route.js); CTR and HSR dictation text rewritten to real career content (CTR: ops/growth analogy over dosa; HSR: data-analyst-intern SQL/Python automation + 2.6x call conversion story); EndOfRoad closing section fully restructured into a single 100svh viewport — heading, then Book-ride/LinkedIn buttons side-by-side with the "$3,000" budget box (not stacked below), footer directly after; removed the horizontally-scrolling editorial marquee banner entirely. Verified end-to-end via testing_agent (100% pass, zero console errors, full 5-stop ride traversal).
 
 ## Implemented (2026-10-29)
@@ -37,6 +47,6 @@ Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/
 - End section: slow marquee, "stops being paved", back-to-stand button, footer; sound toggle + honk button
 
 ## Backlog
-- P1: Real career-content dictation text still pending for "uber" (Sarjapur), "blr" (airport) and "ucla" stops (currently placeholder/travel-flavor text; ctr + hsr now have real content)
+- P1: Real career-content dictation text still pending for "uber" (Sarjapur), "blr" (airport) and "ucla" stops (currently placeholder/travel-flavor text; ctr + hsr + pune now have real content)
 - P1: Stop detail panels, real about/contact info
 - P2: Night mode ride, rain weather easter egg
