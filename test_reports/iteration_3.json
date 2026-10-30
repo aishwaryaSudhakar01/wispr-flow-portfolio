@@ -1,0 +1,23 @@
+{
+  "summary": "Frontend-only verification of iteration-3 fork fixes to the Pune detour (bugs 1/2/3). All 3 fixes verified end-to-end at 1920x1080 with zero console/pageerror. (1) MAP SHAPE: New INDIA_PATH renders a recognizable India outline — triangular/diamond landmass tapering to a point at the bottom with a clear top-right wing (Northeast appendage) and a west-side indentation/bump. Captured in /app/.screenshots/india_map_phase1.png during the line-drawing phase. (2) SEQUENCING: avatar+dictation-bubble are now correctly gated behind the onReady callback from PuneDetour. Observed timeline from pune-detour mount: @immediate — avatar=False bubble=False, pune-map visible; @~1.3s — pune-detour-tag=True (line drawing phase 1), scene=False, avatar=False; @~2.7s — pune-scene=True+pune-sign=True, scene shown alone; avatar+bubble appear only after onReady fires at ~3.9s on top of the already-visible Shaniwar Wada scene. Avatar is NOT simultaneous with the map/line animation — the bug is fixed. (3) UBER LIVERY: data-testid 'uber-auto-sign' is now active immediately after Pune reversal — confirmed present at progress=0.3725 (Pune lock point, right after detour fully unmounts) and at every fraction 0.385→0.459 before reaching the Uber stop. Visible 'Uber Auto' sign painted on the auto-rickshaw well before the Uber dictation bubble appears. (4) REVERSAL: skip + Next at Pune → within 200ms avatar=False+bubble=False; detour overlay remains and reverses (phase 2→1→0); pune-scene gone by ~1.1s; pune-detour fully unmounted by ~2.4s after Next. (5) REGRESSION SPOT-CHECK: CTR/HSR skip + Next flow still works; Uber stop (p=0.51) still shows dictation-bubble with the 'Email' app pill and the standard typing/skip/next controls. Zero console errors across the full CTR→HSR→Pune→Uber traversal.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "PuneDetour.jsx useEffect depends only on `leaving` (eslint-disable) and calls onReady?.() inside the timer — if the parent re-renders with a new onReady identity mid-animation, the stale closure is still used. Not a current risk (Landing.jsx passes an inline arrow but puneReady setter is stable), but safer to put onReady in the dep array or wrap with useRef.",
+    "Landing.jsx handleNext timeout 2500ms and PuneDetour leaving sequence 1200ms + implicit fade duration are coupled across two files; a shared constant (e.g., PUNE_LEAVE_MS) in /src/data/route.js would prevent drift as noted in iteration_2.",
+    "Road.jsx `uber` flag uses useProgressValue which only reacts on motion value 'change' events. If the user never scrolls past 0.39 after Pune (e.g., refresh at Pune lock point), progress may stay <0.39 and uber livery would be False. In practice the Lenis unlock + continueRide path appears to cross the threshold reliably (verified True at p=0.3725 after Pune in testing), but the invariant is non-obvious — consider making `uber` derived off a Pune-visited flag instead of raw progress for determinism.",
+    "PuneDetour.jsx INDIA_PATH is a long inline string — fine for now but worth extracting to /src/data/svg-paths.js if more map shapes are added."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Pune lock behavior: scrolling to total*0.3725 pixels reliably triggers pune-detour mount; wait_for_selector 'pune-detour' then wait ~4200ms before expecting dictation-bubble (onReady fires at 3900ms). After clicking dictation-next-button at Pune, detour overlay persists for ~2400ms (reversal) before unmounting; avatar+bubble unmount within ~200ms due to puneLeaving gate. uber-auto-sign is observable as present starting at p=0.3725 (right after detour unmounts), well before Uber stop at 0.51. Visual map screenshot saved at /app/.screenshots/india_map_phase1.png shows the redrawn INDIA_PATH. Zero console errors throughout. No regressions in CTR/HSR skip/next flow or Uber-stop dictation."
+}
