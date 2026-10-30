@@ -158,7 +158,7 @@ export default function Landing() {
             {active >= 0 && <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />}
           </AnimatePresence>
           <AnimatePresence>
-            {active >= 0 && <DictationBubble key={STOPS[active].id} stop={STOPS[active]} muted={muted} onListening={setListening} onNext={continueRide} />}
+            {active >= 0 && <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={continueRide} />}
           </AnimatePresence>
         </div>
       </section>

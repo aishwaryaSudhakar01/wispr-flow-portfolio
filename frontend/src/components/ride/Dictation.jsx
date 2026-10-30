@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { X, Check, StickyNote, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { tick } from "@/lib/honk";
 
 const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle };
 
@@ -30,7 +29,7 @@ export const FlowButton = ({ listening }) => (
   </div>
 );
 
-const useTypewriter = (text, muted, onListening) => {
+const useTypewriter = (text, onListening) => {
   const [count, setCount] = useState(0);
   const words = text.split(" ");
   const done = count >= words.length;
@@ -46,9 +45,8 @@ const useTypewriter = (text, muted, onListening) => {
       return undefined;
     }
     const prev = words[count - 1] || "";
-    const delay = (count === 0 ? 700 : 150 + Math.random() * 170) + (/[.,!?]$/.test(prev) ? 260 : 0);
+    const delay = (count === 0 ? 350 : 55 + Math.random() * 60) + (/[.,!?]$/.test(prev) ? 110 : 0);
     const t = setTimeout(() => {
-      if (!muted) tick();
       setCount((c) => c + 1);
     }, delay);
     return () => clearTimeout(t);
@@ -57,8 +55,8 @@ const useTypewriter = (text, muted, onListening) => {
   return { words, count, done };
 };
 
-export const DictationBubble = ({ stop, muted, onListening, onNext }) => {
-  const { words, count, done } = useTypewriter(stop.text, muted, onListening);
+export const DictationBubble = ({ stop, onListening, onNext }) => {
+  const { words, count, done } = useTypewriter(stop.text, onListening);
   const Icon = ICONS[stop.icon];
   const R = 15;
   const C = 2 * Math.PI * R;

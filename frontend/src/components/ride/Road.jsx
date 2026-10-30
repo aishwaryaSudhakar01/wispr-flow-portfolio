@@ -5,7 +5,10 @@ import { Car, Bike, Bus } from "./Vehicles";
 import { useProgressValue, DROP_OFF } from "@/data/route";
 
 const painted = [
-  { left: "100vw", text: "Swalpa adjust maadi" },
+  { left: "100vw", text: "Indiranagar → Malleshwaram" },
+  { left: "300vw", text: "Malleshwaram → HSR Layout" },
+  { left: "500vw", text: "HSR Layout → Sarjapur Road" },
+  { left: "700vw", text: "Sarjapur Road → Kempegowda Airport" },
   { left: "920vw", text: "BLR → LAX · 14,000 km" },
   { left: "1050vw", text: "Welcome to Los Angeles" },
 ];
@@ -86,7 +89,7 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
         {hopped ? "Meter's on · scroll to drive →" : "Auto stand · Indiranagar"}
       </motion.p>
 
-      <motion.div style={{ x: autoX, opacity: autoOpacity }} className="absolute bottom-[6%] left-[6vw] w-[32vw] max-w-[230px] md:left-[9vw] md:w-[11vw] md:min-w-[160px]">
+      <motion.div style={{ x: autoX, opacity: autoOpacity }} className="absolute bottom-[4%] left-[4vw] w-[42vw] max-w-[310px] md:left-[7vw] md:w-[16vw] md:min-w-[220px]">
         <motion.div
           data-testid="auto-rickshaw-vehicle"
           initial={{ x: "-90vw" }}
