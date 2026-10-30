@@ -2,7 +2,7 @@ import { motion, useTransform, useSpring } from "framer-motion";
 import { AutoRickshaw } from "./BangaloreAuto";
 import { HopInLever } from "./HopInLever";
 import { Car, Bike, Bus } from "./Vehicles";
-import { useProgressValue, DROP_OFF } from "@/data/route";
+import { useProgressValue, DROP_OFF, STOPS } from "@/data/route";
 
 const painted = [
   { left: "100vw", text: "Indiranagar → Malleshwaram" },
@@ -61,7 +61,8 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
   const autoOpacity = useTransform(progress, [0.652, 0.662], [1, 0]);
   const wheelRotate = useTransform(world, (w) => w * 30);
   const passenger = useProgressValue(progress, (p) => p < DROP_OFF, true);
-  const uber = useProgressValue(progress, (p) => p >= 0.49, false);
+  const puneEnd = STOPS.find((s) => s.id === "pune").dwell[1];
+  const uber = useProgressValue(progress, (p) => p >= puneEnd, false);
   const hintOpacity = useTransform(progress, [0, 0.04], [1, 0]);
   const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 18 });
   const rotX = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 120, damping: 18 });

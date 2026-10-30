@@ -24,6 +24,7 @@ export default function Landing() {
   const [active, setActive] = useState(-1);
   const [listening, setListening] = useState(false);
   const [puneLeaving, setPuneLeaving] = useState(false);
+  const [puneReady, setPuneReady] = useState(false);
   const [rideFinished, setRideFinished] = useState(false);
   const visited = useRef(0);
   const lockY = useRef(null);
@@ -77,6 +78,7 @@ export default function Landing() {
     document.documentElement.classList.remove("ride-paused");
     setActive(-1);
     setListening(false);
+    setPuneReady(false);
     lenisRef.current?.start();
     lenisRef.current?.scrollTo(window.scrollY, { immediate: true, force: true });
   };
@@ -86,7 +88,7 @@ export default function Landing() {
       setTimeout(() => {
         setPuneLeaving(false);
         continueRide();
-      }, 2300);
+      }, 2500);
     } else {
       continueRide();
     }
@@ -170,13 +172,17 @@ export default function Landing() {
           <Road progress={progress} world={world} stripX={stripX} dashPos={dashPos} hopped={hopped} parked={active >= 0} onHop={hopIn} mx={mx} my={my} />
           <Rain opacity={drizzle} />
           <AnimatePresence>
-            {active >= 0 && (STOPS[active].id === "pune" ? <PuneDetour key="pune-detour" leaving={puneLeaving} /> : <StopBackdrop key="backdrop" />)}
+            {active >= 0 && (STOPS[active].id === "pune" ? <PuneDetour key="pune-detour" leaving={puneLeaving} onReady={() => setPuneReady(true)} /> : <StopBackdrop key="backdrop" />)}
           </AnimatePresence>
           <AnimatePresence>
-            {active >= 0 && !puneLeaving && <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />}
+            {active >= 0 && !puneLeaving && (STOPS[active].id !== "pune" || puneReady) && (
+              <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />
+            )}
           </AnimatePresence>
           <AnimatePresence>
-            {active >= 0 && !puneLeaving && <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={handleNext} />}
+            {active >= 0 && !puneLeaving && (STOPS[active].id !== "pune" || puneReady) && (
+              <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={handleNext} />
+            )}
           </AnimatePresence>
         </div>
       </section>

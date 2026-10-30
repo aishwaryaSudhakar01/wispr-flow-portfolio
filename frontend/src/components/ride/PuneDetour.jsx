@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const INDIA_PATH =
+  "M140 10 L175 22 L195 15 Q225 20 250 40 Q232 55 215 58 Q232 75 240 92 Q222 118 218 130 Q226 155 215 180 L200 215 Q182 250 165 278 Q158 292 150 302 Q140 290 128 270 L108 232 L96 198 L90 165 Q75 148 68 138 Q50 128 40 118 Q55 105 68 98 Q80 80 88 65 L100 42 L118 22 Z";
+
 const IndiaMap = ({ phase }) => (
   <motion.div
     data-testid="pune-map"
@@ -9,28 +12,22 @@ const IndiaMap = ({ phase }) => (
     transition={{ duration: 0.6 }}
     className="absolute inset-0 flex items-center justify-center"
   >
-    <svg viewBox="0 0 320 380" className="h-[58svh] w-auto max-w-[82vw] md:h-[64svh]" aria-hidden="true">
-      <path
-        d="M128 18 Q164 4 192 24 Q206 42 198 64 Q232 70 244 98 Q266 112 258 138 Q282 152 272 178 Q294 196 280 220 Q296 248 270 262 Q276 290 246 298 Q244 324 214 326 Q206 350 178 342 Q168 364 142 350 Q126 336 134 314 Q104 306 110 280 Q82 272 90 244 Q64 232 78 206 Q58 184 78 160 Q66 132 92 116 Q82 86 112 72 Q104 44 128 18 Z"
-        fill="#FEFFEE"
-        stroke="#0B0B0B"
-        strokeWidth="3.5"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 300 330" className="h-[56svh] w-auto max-w-[78vw] md:h-[62svh]" aria-hidden="true">
+      <path d={INDIA_PATH} fill="#FEFFEE" stroke="#0B0B0B" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" />
       <motion.circle
-        cx="212"
-        cy="276"
+        cx="155"
+        cy="248"
         r="7"
         fill="#EAD7FB"
         stroke="#0B0B0B"
         strokeWidth="2.5"
-        style={{ transformOrigin: "212px 276px" }}
+        style={{ transformOrigin: "155px 248px" }}
         animate={{ scale: [1, 1.3, 1] }}
         transition={{ duration: 1.5, repeat: Infinity }}
       />
-      <text x="224" y="280" className="fill-ink text-[13px] font-extrabold">Bengaluru</text>
+      <text x="167" y="252" className="fill-ink text-[13px] font-extrabold">Bengaluru</text>
       <motion.path
-        d="M212 276 Q172 232 140 182"
+        d="M155 248 Q120 205 98 155"
         fill="none"
         stroke="#1F4A40"
         strokeWidth="3"
@@ -41,13 +38,13 @@ const IndiaMap = ({ phase }) => (
         transition={{ duration: 1.3, ease: "easeInOut" }}
       />
       <motion.g
-        style={{ transformOrigin: "140px 182px" }}
+        style={{ transformOrigin: "98px 155px" }}
         initial={{ scale: 0, opacity: 0 }}
         animate={phase >= 1 ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
         transition={{ delay: phase >= 1 ? 1.1 : 0, duration: 0.35, type: "spring", stiffness: 260, damping: 16 }}
       >
-        <circle cx="140" cy="182" r="7" fill="#1F4A40" stroke="#0B0B0B" strokeWidth="2.5" />
-        <text x="114" y="170" className="fill-ink text-[13px] font-extrabold">Pune</text>
+        <circle cx="98" cy="155" r="7" fill="#1F4A40" stroke="#0B0B0B" strokeWidth="2.5" />
+        <text x="42" y="143" className="fill-ink text-[13px] font-extrabold">Pune</text>
       </motion.g>
     </svg>
     <AnimatePresence>
@@ -102,22 +99,29 @@ const PuneScene = ({ phase }) => (
   </AnimatePresence>
 );
 
-export const PuneDetour = ({ leaving }) => {
+// Entry: 0 (map + Bengaluru pin) -> 900ms -> 1 (dotted line draws to Pune, tag + pin drop) -> 2400ms -> 2 (crossfade into
+// the Shaniwar Wada / Pune scene, held alone) -> onReady fires at 3900ms once the scene has settled, only then does the
+// parent reveal the avatar + dictation bubble on top.
+// Leaving (reverse): 2 -> 1 (Pune scene crossfades back to the map, line still drawn) -> 1200ms -> 0 (line retracts back
+// toward Bengaluru) before the parent unmounts the whole overlay and releases the scroll lock.
+export const PuneDetour = ({ leaving, onReady }) => {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
     if (leaving) {
       setPhase(1);
-      const t = setTimeout(() => setPhase(0), 950);
+      const t = setTimeout(() => setPhase(0), 1200);
       return () => clearTimeout(t);
     }
-    const t1 = setTimeout(() => setPhase(1), 850);
-    const t2 = setTimeout(() => setPhase(2), 2250);
+    const t1 = setTimeout(() => setPhase(1), 900);
+    const t2 = setTimeout(() => setPhase(2), 2400);
+    const t3 = setTimeout(() => onReady?.(), 3900);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(t3);
     };
-  }, [leaving]);
+  }, [leaving]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <motion.div
