@@ -125,9 +125,9 @@ const PuneScene = ({ phase }) => (
   </AnimatePresence>
 );
 
-// Entry: 0 (map + Bengaluru pin) -> 900ms -> 1 (dotted line draws to Pune, tag + pin drop) -> 2400ms -> 2 (crossfade into
-// the Shaniwar Wada / Pune scene, held alone) -> onReady fires at 3900ms once the scene has settled, only then does the
-// parent reveal the avatar + dictation bubble on top.
+// Entry: 0 (map + Bengaluru pin) -> 900ms -> 1 (dotted line draws to Pune, tag + pin drop, held for a beat to actually
+// read it) -> 3300ms -> 2 (crossfade into the Shaniwar Wada / Pune scene, held alone for a beat) -> onReady fires at
+// 4900ms once the scene has settled, only then does the parent reveal the avatar + dictation bubble on top.
 // Leaving (reverse): 2 -> 1 (Pune scene crossfades back to the map, line still drawn) -> 1200ms -> 0 (line retracts back
 // toward Bengaluru) before the parent unmounts the whole overlay and releases the scroll lock.
 export const PuneDetour = ({ leaving, onReady }) => {
@@ -140,8 +140,8 @@ export const PuneDetour = ({ leaving, onReady }) => {
       return () => clearTimeout(t);
     }
     const t1 = setTimeout(() => setPhase(1), 900);
-    const t2 = setTimeout(() => setPhase(2), 2400);
-    const t3 = setTimeout(() => onReady?.(), 3900);
+    const t2 = setTimeout(() => setPhase(2), 3300);
+    const t3 = setTimeout(() => onReady?.(), 4900);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);

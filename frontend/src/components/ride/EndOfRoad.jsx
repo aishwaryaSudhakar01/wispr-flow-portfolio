@@ -29,43 +29,34 @@ export const EndOfRoad = () => (
         </h2>
       </Reveal>
       <Reveal delay={0.15} className="mt-8 md:mt-10">
-        <div data-testid="cta-container" className="flex flex-col gap-6 rounded-[28px] border-3 border-ink bg-lavender p-6 shadow-[6px_6px_0_#0B0B0B] md:flex-row md:items-stretch md:gap-8 md:p-8">
-          <div className="flex flex-col justify-center gap-3 md:w-[270px] md:shrink-0">
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking your ride")}`} data-testid="book-ride-button" className={`${BTN} bg-cream text-ink`}>
-              <span className={`${ICON_WRAP} bg-ink/10`}>
-                <Mail className="h-5 w-5" strokeWidth={2.75} />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-base font-extrabold md:text-lg">Book this ride</span>
-                <span className="text-xs font-medium text-ink/65">Start with an email.</span>
-              </span>
-            </a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="linkedin-button" className={`${BTN} bg-moss text-cream`}>
-              <span className={`${ICON_WRAP} bg-cream/15`}>
-                <Linkedin className="h-5 w-5" strokeWidth={2.75} />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-base font-extrabold md:text-lg">Grab a filter coffee</span>
-                <span className="text-xs font-medium text-cream/70">Let's connect on LinkedIn.</span>
-              </span>
-            </a>
-            <a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" data-testid="portfolio-button" className={`${BTN} bg-ink text-cream`}>
-              <span className={`${ICON_WRAP} bg-cream/10`}>
-                <Map className="h-5 w-5" strokeWidth={2.75} />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-base font-extrabold md:text-lg">See the full map</span>
-                <span className="text-xs font-medium text-cream/60">The full story.</span>
-              </span>
-            </a>
-          </div>
-          <div className="hidden w-px self-stretch bg-ink/15 md:block" />
-          <div data-testid="budget-box" className="flex flex-1 flex-col justify-center">
-            <h3 data-testid="budget-title" className="text-xl font-black tracking-tight md:text-2xl">What I'd do with $3,000</h3>
-            <p data-testid="budget-text" className="mt-3 text-sm leading-relaxed text-ink/85 md:text-base">
-              I'm a student paying for AI tools in dollars — Claude, Wispr Flow, and Lovable keep me building. Mostly, I want to fly home to Bangalore this December to see my parents.
-            </p>
-          </div>
+        <div data-testid="cta-container" className="flex flex-col gap-4 rounded-[28px] border-3 border-ink bg-lavender p-6 shadow-[6px_6px_0_#0B0B0B] md:flex-row md:gap-5 md:p-8">
+          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking your ride")}`} data-testid="book-ride-button" className={`${BTN} flex-1 bg-cream text-ink`}>
+            <span className={`${ICON_WRAP} bg-ink/10`}>
+              <Mail className="h-5 w-5" strokeWidth={2.75} />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-base font-extrabold md:text-lg">Book this ride</span>
+              <span className="text-xs font-medium text-ink/65">Start with an email.</span>
+            </span>
+          </a>
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="linkedin-button" className={`${BTN} flex-1 bg-moss text-cream`}>
+            <span className={`${ICON_WRAP} bg-cream/15`}>
+              <Linkedin className="h-5 w-5" strokeWidth={2.75} />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-base font-extrabold md:text-lg">Grab a filter coffee</span>
+              <span className="text-xs font-medium text-cream/70">Let's connect on LinkedIn.</span>
+            </span>
+          </a>
+          <a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" data-testid="portfolio-button" className={`${BTN} flex-1 bg-ink text-cream`}>
+            <span className={`${ICON_WRAP} bg-cream/10`}>
+              <Map className="h-5 w-5" strokeWidth={2.75} />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-base font-extrabold md:text-lg">See the full map</span>
+              <span className="text-xs font-medium text-cream/60">The full story.</span>
+            </span>
+          </a>
         </div>
       </Reveal>
     </div>

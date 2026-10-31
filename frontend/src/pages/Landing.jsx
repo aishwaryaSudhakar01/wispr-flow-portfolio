@@ -7,6 +7,7 @@ import { Headline } from "@/components/ride/Headline";
 import { FarLayer, MidLayer, NearLayer } from "@/components/ride/Roadside";
 import { Road } from "@/components/ride/Road";
 import { EndOfRoad } from "@/components/ride/EndOfRoad";
+import { CallSummary } from "@/components/ride/CallSummary";
 import { NightSky, DrizzleTint, Rain } from "@/components/ride/Night";
 import { FlyingPlane } from "@/components/ride/Flight";
 import { StandingAvatar, StopBackdrop, AutoCabin } from "@/components/ride/StandingAvatar";
@@ -209,6 +210,7 @@ export default function Landing() {
           </AnimatePresence>
         </div>
       </section>
+      <CallSummary />
       <EndOfRoad />
     </div>
   );

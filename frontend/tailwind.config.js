@@ -28,6 +28,7 @@ module.exports = {
         road: '#141414',
         lavender: '#EAD7FB',
         moss: '#1F4A40',
+        rust: '#D9541F',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
