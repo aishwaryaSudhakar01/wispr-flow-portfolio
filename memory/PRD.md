@@ -16,6 +16,10 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-07, iteration 23)
+- Fixed user-reported "Pune avatar is blinking/glitching" bug in `StandingAvatar.jsx`. Root cause (confirmed via live DOM transform polling, not guesswork): the talking-mouth animation used 7 unpaced keyframes with big erratic swings (`scaleY: [0.15, 1, 0.35, 0.9, 0.2, 0.75, 0.15]`, 0.9s, no easing) producing a jittery/spasming mouth on every standing-avatar stop (ctr/hsr/pune/blr/ucla all share this component — Pune's longer dictation + slower detour pacing just made the user stare at it longest and notice first). Also hardened the eyelid blink: both `<Lid>` spans now read from one shared `useMotionValue` driven by a single imperative `animate()` call (new `useBlink()` hook) instead of two independent `animate` props, which guarantees the two eyes can never visually drift apart into a lopsided half-closed "wink". Mouth keyframes smoothed to `[0.2, 0.55, 0.85, 0.5, 0.2]` over 1.3s with `easeInOut`, matched to the head-sway cadence.
+- Verified via testing_agent (iteration_12, 100% pass, zero bugs): programmatically confirmed lid computed-transforms are pixel-identical frame-by-frame at ctr/hsr/pune, and mouth scaleY samples now oscillate smoothly (max adjacent delta ~0.17-0.20) with no spasming, across the full hop-in → ctr → hsr → pune detour flow.
+
 ## Implemented (2026-07, iteration 22)
 - Added a bouncing arrow hint above the hop-in lever (Road.jsx): a small lavender circle badge with a downward ArrowDown icon, continuously bobbing, appears on page load and fades out (AnimatePresence) the moment the user pulls the lever (`hopped` becomes true). Self-tested via screenshots on desktop + mobile, confirmed visible pre-hop and gone post-hop.
 
