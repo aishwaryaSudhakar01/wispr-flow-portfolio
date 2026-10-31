@@ -85,17 +85,17 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-50 flex items-start pl-[42vw] pr-3 pt-[158px] md:items-center md:pl-[calc(5vw+370px)] md:pr-[5vw] md:pt-0">
+    <div className="pointer-events-none absolute inset-0 z-50 flex items-start pl-[36vw] pr-2 pt-[140px] md:items-center md:pl-[calc(5vw+370px)] md:pr-[5vw] md:pt-0">
     <motion.div
       data-testid="dictation-bubble"
       initial={{ opacity: 0, y: -14, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -10, scale: 0.97 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="pointer-events-auto w-full rounded-[26px] bg-black p-4 pr-5 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-full md:max-w-[540px] md:p-6"
+      className="pointer-events-auto w-full rounded-[26px] bg-black p-3.5 pr-4 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-full md:max-w-[540px] md:p-6"
     >
-      <div className="min-w-0">
-        <div className="flex items-start justify-between gap-3">
+      <div className="flex max-h-[70svh] min-w-0 min-h-0 flex-col md:block md:max-h-none">
+        <div className="shrink-0 flex items-start justify-between gap-3">
           <span data-testid="dictation-app-pill" className="inline-flex items-center gap-2 rounded-lg bg-lavender px-3 py-1.5 text-sm font-medium text-ink md:text-base">
             <Icon className="h-4 w-4" strokeWidth={2.25} /> {stop.app}
           </span>
@@ -113,12 +113,12 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.15 }}
-            className="mt-4 max-w-[80%] rounded-2xl rounded-bl-sm bg-[#2A2A2A] px-3.5 py-2 text-[15px] text-white/90 md:text-base"
+            className="mt-3 shrink-0 max-w-[80%] rounded-2xl rounded-bl-sm bg-[#2A2A2A] px-3.5 py-2 text-[15px] text-white/90 md:mt-4 md:text-base"
           >
             {stop.incoming}
           </motion.div>
         )}
-        <div data-testid="dictation-text" className="mt-4 min-h-[6.5em] space-y-2.5 text-[17px] font-semibold leading-snug md:text-xl">
+        <div data-testid="dictation-text" className="mt-3 min-h-[4em] flex-1 overflow-y-auto space-y-2 text-[15.5px] font-semibold leading-snug md:mt-4 md:min-h-[6.5em] md:flex-none md:overflow-visible md:space-y-2.5 md:text-xl">
           {paragraphs.map((para, pi) => (
             <p key={pi}>
               {para.map((w, i) => (
@@ -129,8 +129,8 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
             </p>
           ))}
         </div>
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <p data-testid="dictation-status" className="text-[15px] text-[#9A9A9A] md:text-lg">
+        <div className="mt-2 shrink-0 flex items-center justify-between gap-3">
+          <p data-testid="dictation-status" className="text-[13px] text-[#9A9A9A] md:text-lg">
             {done ? `Flow typed ${words.length} words into ${stop.app}.` : "Flow is listening…"}
           </p>
           {!done && (
@@ -144,13 +144,13 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
             </button>
           )}
         </div>
-        <div className="mt-4 flex justify-end">
+        <div className="mt-3 shrink-0 flex justify-end md:mt-4">
           <button
             type="button"
             data-testid="dictation-next-button"
             disabled={!done}
             onClick={onNext}
-            className="rounded-xl bg-[#EFEBE3] px-6 py-2.5 text-lg font-medium text-ink transition-[opacity,transform] duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:hover:scale-100"
+            className="rounded-xl bg-[#EFEBE3] px-6 py-2 text-base font-medium text-ink transition-[opacity,transform] duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:py-2.5 md:text-lg"
           >
             Next
           </button>
