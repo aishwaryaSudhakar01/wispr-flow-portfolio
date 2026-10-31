@@ -10,65 +10,69 @@ const IndiaMap = ({ phase }) => (
     initial={{ opacity: 0 }}
     animate={{ opacity: phase >= 2 ? 0 : 1 }}
     transition={{ duration: 0.6 }}
-    className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 md:flex-row md:justify-center md:gap-14 lg:gap-24"
+    className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 md:flex-row md:items-center md:justify-center md:gap-0 md:px-0"
   >
-    <svg viewBox="0 0 760 850" className="h-[38svh] w-auto shrink-0 md:h-[60svh]" aria-hidden="true">
-      <path d={INDIA_PATH} fill="#FEFFEE" stroke="#0B0B0B" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
-      <motion.circle
-        cx="253"
-        cy="658"
-        r="13"
-        fill="#EAD7FB"
-        stroke="#0B0B0B"
-        strokeWidth="4"
-        style={{ transformOrigin: "253px 658px" }}
-        animate={{ scale: [1, 1.3, 1] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-      />
-      <text x="272" y="665" className="fill-ink text-[26px] font-extrabold">Bengaluru</text>
-      <motion.path
-        d="M253 658 Q205 585 161 515"
-        fill="none"
-        stroke="#1F4A40"
-        strokeWidth="5"
-        strokeDasharray="3 15"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: phase >= 1 ? 1 : 0 }}
-        transition={{ duration: 1.3, ease: "easeInOut" }}
-      />
-      <motion.g
-        style={{ transformOrigin: "161px 515px" }}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={phase >= 1 ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
-        transition={{ delay: phase >= 1 ? 1.1 : 0, duration: 0.35, type: "spring", stiffness: 260, damping: 16 }}
-      >
-        <circle cx="161" cy="515" r="13" fill="#1F4A40" stroke="#0B0B0B" strokeWidth="4" />
-        <text x="178" y="522" className="fill-ink text-[26px] font-extrabold">Pune</text>
-      </motion.g>
-    </svg>
-    <AnimatePresence>
-      {phase >= 1 && (
-        <motion.div
-          data-testid="pune-detour-tag"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 14 }}
-          transition={{ delay: 0.9, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[300px] text-center md:max-w-xs md:text-left"
+    <div className="flex shrink-0 justify-center md:w-[46vw] md:max-w-[520px] md:justify-end md:pr-10 lg:pr-16">
+      <svg viewBox="0 0 760 850" className="h-[38svh] w-auto shrink-0 md:h-[60svh]" aria-hidden="true">
+        <path d={INDIA_PATH} fill="#FEFFEE" stroke="#0B0B0B" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
+        <motion.circle
+          cx="253"
+          cy="658"
+          r="13"
+          fill="#EAD7FB"
+          stroke="#0B0B0B"
+          strokeWidth="4"
+          style={{ transformOrigin: "253px 658px" }}
+          animate={{ scale: [1, 1.3, 1] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        />
+        <text x="272" y="665" className="fill-ink text-[26px] font-extrabold">Bengaluru</text>
+        <motion.path
+          d="M253 658 Q205 585 161 515"
+          fill="none"
+          stroke="#1F4A40"
+          strokeWidth="5"
+          strokeDasharray="3 15"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: phase >= 1 ? 1 : 0 }}
+          transition={{ duration: 1.3, ease: "easeInOut" }}
+        />
+        <motion.g
+          style={{ transformOrigin: "161px 515px" }}
+          initial={{ scale: 0, opacity: 0 }}
+          animate={phase >= 1 ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
+          transition={{ delay: phase >= 1 ? 1.1 : 0, duration: 0.35, type: "spring", stiffness: 260, damping: 16 }}
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border-3 border-ink bg-lavender px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_#0B0B0B] md:text-xs">
-            Quick detour
-          </span>
-          <h3 className="mt-3 text-2xl font-black leading-[1.1] tracking-[-0.02em] text-ink md:text-4xl">
-            Bengaluru <span className="text-moss">&rarr;</span> Pune
-          </h3>
+          <circle cx="161" cy="515" r="13" fill="#1F4A40" stroke="#0B0B0B" strokeWidth="4" />
+          <text x="178" y="522" className="fill-ink text-[26px] font-extrabold">Pune</text>
+        </motion.g>
+      </svg>
+    </div>
+    <div className="flex justify-center md:w-[46vw] md:max-w-[520px] md:justify-start md:pl-10 lg:pl-16">
+      <AnimatePresence>
+        {phase >= 1 && (
+          <motion.div
+            data-testid="pune-detour-tag"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 14 }}
+            transition={{ delay: 0.9, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[300px] text-center md:max-w-xs md:text-left"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full border-3 border-ink bg-lavender px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_#0B0B0B] md:text-xs">
+              Quick detour
+            </span>
+            <h3 className="mt-3 text-2xl font-black leading-[1.1] tracking-[-0.02em] text-ink md:text-4xl">
+              Bengaluru <span className="text-moss">&rarr;</span> Pune
+            </h3>
           <p className="mt-2 text-sm font-medium text-ink/70 md:text-base">
             A short consulting stint, before the ride rolls back to Bangalore.
           </p>
         </motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </div>
   </motion.div>
 );
 

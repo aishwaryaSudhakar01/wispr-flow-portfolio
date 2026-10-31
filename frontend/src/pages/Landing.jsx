@@ -63,7 +63,7 @@ export default function Landing() {
       window.scrollTo(0, y);
       document.documentElement.classList.add("ride-paused");
       const stopIndex = visited.current;
-      activeTimer.current = setTimeout(() => setActive(stopIndex), 2500);
+      activeTimer.current = setTimeout(() => setActive(stopIndex), 1500);
     };
     const block = (e) => {
       if (lockY.current != null && e.cancelable) e.preventDefault();

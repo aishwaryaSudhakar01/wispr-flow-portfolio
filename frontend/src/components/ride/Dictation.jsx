@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward, Slack, Sparkles } from "lucide-react";
+import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward, Slack, Wand2 } from "lucide-react";
 
 const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle, presentation: Presentation, slack: Slack };
 
@@ -196,8 +196,17 @@ export const UberDictationBubble = ({ stop, onListening, onNext }) => {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -10, scale: 0.97 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="pointer-events-auto w-full rounded-[26px] bg-black p-3.5 pr-4 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-full md:max-w-[540px] md:p-6"
+      className="pointer-events-auto relative w-full overflow-hidden rounded-[26px] bg-black p-3.5 pr-4 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-full md:max-w-[540px] md:p-6"
     >
+      {cleaning && (
+        <motion.div
+          data-testid="cleanup-swoosh"
+          initial={{ x: "-130%" }}
+          animate={{ x: "230%" }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 skew-x-[-12deg] bg-gradient-to-r from-transparent via-lavender/70 to-transparent"
+        />
+      )}
       <div className="flex max-h-[64svh] min-w-0 min-h-0 flex-col md:block md:max-h-none">
         <div className="shrink-0 flex items-start justify-between gap-3">
           <span data-testid="dictation-app-pill" className="inline-flex items-center gap-2 rounded-lg bg-lavender px-3 py-1.5 text-sm font-medium text-ink md:text-base">
@@ -270,8 +279,8 @@ export const UberDictationBubble = ({ stop, onListening, onNext }) => {
               onClick={runCleanup}
               className="flex items-center gap-2 rounded-xl bg-lavender px-4 py-2 text-[13px] font-bold text-ink transition-[opacity,transform] duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:px-5 md:py-2.5 md:text-base"
             >
-              <Sparkles className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-              {cleaning ? "Agentically cleaning…" : "It's agentically cleaning everything up"}
+              <Wand2 className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+              {cleaning ? "Cleaning up…" : "Clean up"}
             </button>
           ) : (
             <button

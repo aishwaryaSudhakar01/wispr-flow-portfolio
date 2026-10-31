@@ -23,11 +23,9 @@ export const EndOfRoad = () => (
       <Reveal className="max-w-4xl">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-moss">End of the ride · UCLA, Los Angeles</p>
         <h2 data-testid="closing-message" className="text-3xl font-black leading-[1.3] tracking-[-0.03em] sm:text-4xl lg:text-6xl">
-          <span className="text-moss">Meter's Stopped.</span>
+          <span className="text-moss">Adjusted yet?</span>
           <br />
-          <span className="mt-1 inline-block md:mt-2">Swalpa adjust Maadi, Wispr.</span>
-          <br />
-          <span className="mt-1 inline-block bg-lavender px-2 py-0.5 [box-decoration-break:clone] md:mt-2">Make room for one more on the growth team.</span>
+          <span className="mt-1 inline-block bg-lavender px-2 py-0.5 [box-decoration-break:clone] md:mt-2">There's room for one more on your growth team.</span>
         </h2>
       </Reveal>
       <Reveal delay={0.15} className="mt-8 md:mt-10">

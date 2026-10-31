@@ -13,11 +13,11 @@ const Line = ({ children, delay }) => (
 
 export const Headline = ({ style }) => (
   <motion.div style={style} className="absolute inset-x-0 top-[104px] z-20 px-5 md:top-[116px] md:px-[6vw]" data-testid="hero-section">
-    <h1 data-testid="hero-headline" className="font-black leading-[0.92] tracking-[-0.035em] text-ink" style={{ fontSize: "clamp(2.6rem, min(10.5vw, 12svh), 8.4rem)" }}>
-      <Line delay={0.35}>
-        Meter's{" "}
+    <h1 data-testid="hero-headline" className="font-black leading-[0.92] tracking-[-0.035em] text-ink" style={{ fontSize: "clamp(2.3rem, min(9vw, 11svh), 7.4rem)" }}>
+      <Line delay={0.35}>Swalpa Adjust Maadi,</Line>
+      <Line delay={0.55}>
         <span className="relative inline-block text-moss">
-          Running.
+          Wispr.
           <svg viewBox="0 0 300 24" className="absolute -bottom-[0.06em] left-0 h-[0.16em] w-full overflow-visible" fill="none" aria-hidden="true">
             <motion.path
               d="M4 16 Q60 4 120 14 T 296 10"
@@ -26,7 +26,7 @@ export const Headline = ({ style }) => (
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ delay: 1.1, duration: 0.9, ease: EASE }}
+              transition={{ delay: 1.3, duration: 0.9, ease: EASE }}
             />
           </svg>
         </span>
