@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend regression for 5 changes (hero copy, closing copy, 1.5s pause timing, Pune map position-stability, Uber Clean up button + swoosh) all PASS. Completed full end-to-end ride (hop-in -> ctr -> hsr -> pune -> uber -> blr -> ucla -> EndOfRoad) on desktop 1920x1080 with zero console errors. Hero text also validated on mobile 390x844.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "detailed_results": {
+    "hero_desktop": "'Swalpa Adjust Maadi,\\nWispr.' - 'Meter' text absent. Wispr in moss with underline SVG rendered. PASS",
+    "hero_mobile": "Same two-line hero renders correctly at 390x844, no overlap with nav. PASS",
+    "closing_text": "'Adjusted yet?\\nThere's room for one more on your growth team.' - exactly 2 lines, moss + lavender highlight. No 'Meter's Stopped', no middle 'Swalpa' line, no 'Make room' phrasing. PASS",
+    "cta_buttons": "book-ride-button ('Book this ride / Start with an email.'), linkedin-button ('Grab a filter coffee / Let's connect on LinkedIn.'), portfolio-button ('See the full map / The full story.') all render. PASS",
+    "pause_timing_1_5s": "At CTR (0.14): dictation-bubble count @800ms=0, @2000ms=1. StopBackdrop/StandingAvatar also absent at 800ms. Confirms 1.5s delay. PASS",
+    "pune_map_stability": "pune-map svg bounding box identical phase0 vs phase1: x=316.625 both frames, dx=0.00px. Map sits in left column from first frame; detour-tag appears in right column without shifting the map. PASS",
+    "uber_cleanup_button": "Text='Clean up' (no 'agentically'), 1 svg icon (Wand2) present. PASS",
+    "uber_cleanup_swoosh": "cleanup-swoosh element rendered during ~900ms cleaning transition (verified count>=1 ~150ms after click). dictation-clean-email appears after with greeting + 2 bullets + signoff formatted correctly. PASS",
+    "console_errors": "0 errors across full ride"
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: PuneDetour.jsx has a stray eslint-disable comment and the IndiaMap outer motion.div still uses md:justify-center while children have fixed md:w-[46vw] columns — works correctly but the outer justify-center is now redundant.",
+    "Minor: Landing.jsx handleNext uses hard-coded 2500ms for puneLeaving while PuneDetour's reverse transition is 1200ms — the extra ~1300ms buffer is fine but could be tightened."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 5 changes in this round verified end-to-end. Hop-in requires a vertical mouse drag on [data-testid='lever-handle'] (not a click). Pune map position stability was asserted via bounding box equality between phase0 (pre-text) and phase1 (post-text) screenshots at desktop 1920x1080."
+}

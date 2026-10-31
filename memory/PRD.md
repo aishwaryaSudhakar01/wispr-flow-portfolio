@@ -16,6 +16,14 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-07, iteration 19)
+- Hero H1 changed from "Meter's Running." to "Swalpa Adjust Maadi, Wispr." (two-line reveal, "Wispr." in moss with underline).
+- Closing h2 simplified to 2 lines only: "Adjusted yet?" (moss) + "There's room for one more on your growth team." (lavender highlight) — removed the old 3-line "Meter's Stopped / Swalpa adjust Maadi Wispr / Make room..." copy.
+- Destination pause (time shown before dictation/avatar appear at a stop) reduced from 2.5s to 1.5s.
+- Fixed Pune detour map "jump": IndiaMap now sits in a permanent fixed-width left column from the very first frame; the "Quick detour / Bengaluru → Pune" text column on the right no longer causes the map to re-center/shift when it fades in.
+- Uber stop's cleanup button relabeled "Clean up" (Wand2 icon, removed "agentically" wording); clicking it now shows a lavender swoosh light-streak animation sweeping across the card during the raw→clean email transformation instead of just a text status change.
+- Verified via testing_agent (iteration_10, 100% pass, zero bugs) — full hop-in→ctr→hsr→pune→uber→blr→ucla→EndOfRoad ride confirmed end-to-end on desktop + mobile, zero console errors.
+
 ## Implemented (2026-07, iteration 18)
 - Fixed layout crowding caused by the new progress bar: FlowButton idle state changed from a thick 28px pill to a thin 3px line; FlowButton pushed down (top-[82px]→122px mobile, 96px→138px desktop) for a clear gap below the nav's progress bar; dictation bubble + standing avatar shifted further down (mobile pt-[140px]→184px, desktop added md:pt-16 shift, StandingAvatar matching md:pt-16) so there's breathing room between the flow button and the avatar/dictation scene; inner scrollable max-height tightened 70svh→64svh to keep the Next-button-never-clipped guarantee with the larger offsets. Verified via testing_agent (iteration_8, 100% pass, zero bugs) across desktop/mobile/small-mobile — confirmed gaps, thin idle line, and no Next-button clipping regression.
 
