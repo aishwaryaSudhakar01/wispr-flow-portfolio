@@ -16,6 +16,16 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-10-31, iteration 15)
+- Fixed real, accurate India map outline in PuneDetour.jsx: traced directly from a user-supplied reference map image via OpenCV contour extraction + polygon simplification (not hand-guessed), now clearly recognizable (J&K zigzag top, NE "chicken neck" appendage, Gujarat/Kutch peninsula, tapering Kanyakumari tip); Bengaluru/Pune pins repositioned to real relative geography, and the "Pune" text label moved to sit clearly inside the landmass next to its pin (was rendering outside the outline).
+- Redesigned the Shaniwar Wada illustration into a recognizable gate-fort silhouette (twin rounded bastion towers, central dark arched doorway, projecting cream upper pavilion with crenellations) using only Wispr palette colors (cream/moss/ink).
+- FlowButton (floating Wispr pill) corrected to always be a horizontal black pill (idle and listening) — an earlier version incorrectly made the idle state a vertical white pill; also now hidden entirely whenever any stop's dictation-bubble is open (prevents it visually colliding with the big bubble).
+- Fixed a real cross-viewport layout bug: the dictation-bubble was overlapping the standing-avatar at "md" tablet/small-laptop widths (~768-1300px) because padding reset to 0 at the md breakpoint while the bubble had a fixed 540px width. Replaced with a single consistent `calc()`-based left-padding formula at every breakpoint and a responsive `max-w-[540px]` bubble width — verified by testing_agent with a positive 22-51px gap at 390/1024/1280/1440/1920px widths.
+- BLR/airport stop now opens with an incoming WhatsApp-style message ("Wait, you actually quit Uber??") before Aish's dictated reply (2 paragraphs); UCLA stop's app pill changed to "Slack" with a 3-paragraph pitch ending "Who's building with me?"
+- EndOfRoad closing section restructured per user feedback: removed the decorative tree illustration entirely; heading broken into 3 clearly spaced lines ("Meter's Stopped." / "Swalpa adjust Maadi, Wispr." / "Make room for one more on the growth team."); buttons + "$3,000" budget text now live inside ONE unified bordered card (not two separate floating elements); added a third CTA button "See the full map" linking to the user's Lovable portfolio (aishwaryas-portfolio.lovable.app).
+- Caught and fixed a self-introduced regression (missing `import { motion } from "framer-motion"` in EndOfRoad.jsx that crashed the whole app) before it reached the user, confirmed via testing_agent (zero console errors across all viewports).
+- Verified end-to-end via testing_agent (100% pass across iteration_4 and iteration_5 reports).
+
 ## Implemented (2026-10-30, iteration 14)
 - Fixed 3 Pune-detour bugs reported after iteration 13: (1) redrew the India map SVG with a proper recognizable country silhouette (triangular landmass tapering to a southern point, NE "chicken neck" wing, west-side Gujarat/Kutch peninsula bump) replacing the earlier blob-like shape; (2) fixed a sequencing bug where the avatar+dictation-bubble appeared at the same instant as the map/line-draw animation, completely covering the Shaniwar Wada scene — now gated behind a `puneReady` state in Landing.jsx that only flips true via PuneDetour's `onReady` callback once the full entry sequence (map alone → dotted line Bengaluru→Pune with tag → crossfade into the Shaniwar Wada scene → settle/hold ~1s) has genuinely finished (~3.9s); (3) the auto-rickshaw now switches to "Uber Auto" livery immediately after the Pune detour ends (`progress >= pune.dwell[1]` i.e. ~0.39) instead of waiting until progress 0.49, so "Pune back to Bangalore, then Uber auto" reads correctly. Verified end-to-end via testing_agent (100% pass, zero console errors) — timeline, map shape, and Uber-livery timing all confirmed.
 
@@ -50,6 +60,6 @@ Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/
 - End section: slow marquee, "stops being paved", back-to-stand button, footer; sound toggle + honk button
 
 ## Backlog
-- P1: Real career-content dictation text still pending for "uber" (Sarjapur), "blr" (airport) and "ucla" stops (currently placeholder/travel-flavor text; ctr + hsr + pune now have real content)
+- P1: Real career-content dictation text still pending for "uber" (Sarjapur) stop (currently placeholder/travel-flavor text; ctr, hsr, pune, blr, ucla now have real content)
 - P1: Stop detail panels, real about/contact info
 - P2: Night mode ride, rain weather easter egg
