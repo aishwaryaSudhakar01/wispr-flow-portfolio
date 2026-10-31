@@ -13,7 +13,7 @@ const Lid = ({ left }) => (
 const layer = (src, part) => src.replace(".png", `-${part}.png`);
 
 export const StandingAvatar = ({ src, talking }) => (
-  <div className="pointer-events-none absolute inset-0 z-40 flex items-end pb-[3%] md:items-center md:pb-0 md:pl-[5vw]">
+  <div className="pointer-events-none absolute inset-0 z-40 flex items-end pb-[3%] md:items-center md:pb-0 md:pl-[5vw] md:pt-16">
     <motion.div
       data-testid="standing-avatar"
       initial={{ opacity: 0, x: "10vw", y: 30 }}
