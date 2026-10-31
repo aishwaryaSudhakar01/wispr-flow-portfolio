@@ -21,7 +21,6 @@ export const EndOfRoad = () => (
   <section data-testid="closing-section" className="relative flex min-h-[100svh] flex-col bg-cream">
     <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-10 md:px-[6vw] md:py-14">
       <Reveal className="max-w-4xl">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-moss">End of the ride · UCLA, Los Angeles</p>
         <h2 data-testid="closing-message" className="text-3xl font-black leading-[1.3] tracking-[-0.03em] sm:text-4xl lg:text-6xl">
           <span className="text-moss">Adjusted yet?</span>
           <br />

@@ -59,14 +59,14 @@ export const StopBackdrop = () => (
 );
 
 export const AutoCabin = ({ dictating }) => (
-  <div className="pointer-events-none absolute inset-0 z-40 flex items-end justify-start pb-[6%] pl-[7vw] md:items-center md:justify-start md:pb-0 md:pl-[7vw] md:pt-16">
+  <div className="pointer-events-none absolute inset-0 z-40 flex items-end justify-start pb-[6%] pl-[3vw] md:items-center md:justify-start md:pb-0 md:pl-[3vw] md:pt-16">
     <motion.div
       data-testid="auto-cabin"
       initial={{ opacity: 0, scale: 0.88 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.88 }}
       transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      className="w-[56vw] max-w-[300px] md:w-[24vw] md:max-w-[360px]"
+      className="w-[52vw] max-w-[280px] md:w-[22vw] md:max-w-[340px]"
     >
       <AutoRickshaw wheelRotate={0} running={false} passenger uber dictating={dictating} />
     </motion.div>

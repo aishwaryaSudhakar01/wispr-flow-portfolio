@@ -16,6 +16,14 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-07, iteration 21)
+- Rain/drizzle now starts after Pune ends, not during it (useTransform range shifted from [0.36,0.41,0.53,0.58] to [0.4,0.45,0.53,0.58] in Landing.jsx, clearing Pune's dwell window [0.355,0.39]).
+- Uber's AutoCabin illustration shifted further left (pl-[7vw]→pl-[3vw], slightly smaller max-width) for more breathing room before the dictation card.
+- CallSummary notetaker tabs reordered to "My Thoughts, Transcript, Summary" (Summary stays active/underlined, now last); Wispr icon recolored to pure black+white (was moss-green on lavender tile, now black icon on a white tile).
+- Removed the "End of the ride · UCLA, Los Angeles" eyebrow line above the EndOfRoad closing headline.
+- Hero subheading simplified to "I'm Aish. This ride is why I'd be a good fit for Wispr's growth team." (removed the "Ops taught me to fix things. Building taught me to ship them." middle sentence).
+- Self-tested via direct screenshots across the full ride sequence (Pune/rain timing, Uber cabin spacing, notetaker tabs+icon, closing headline, hero) — all confirmed working, no regressions observed.
+
 ## Implemented (2026-07, iteration 20)
 - Pune detour slowed down for readability: entry timeline now 900ms (line draws) → 3300ms (crossfade to Shaniwar Wada, giving ~1s to read the "Quick detour" text) → 4900ms (dictation appears, giving ~1s to view the Shaniwar Wada scene).
 - NEW post-ride section (`CallSummary.jsx`): a normal (non-scroll-jacked) section inserted after the ride ends and before the closing section. Shows a laptop illustration — first a ~2s video-call wrap-up (Aish avatar tile + Wispr icon tile, "Call ended" label), then crossfades into a Wispr-Flow-notetaker-style summary ("My thoughts/Summary/Transcript" tabs, "1 MIN READ" chip, serif title "Why Aish wants to work at Wispr") that builds 3 sections one at a time with a skeleton "generating" placeholder before each (Why Wispr — 3 bullets, Why $3,000 — 2 bullets, Next steps — 1 action row). Every "Aish" mention is bold+orange (new `rust: #D9541F` tailwind color), "(Wispr Team)" is bold+violet. A "Next" button lights up once generation finishes and smooth-scrolls to the closing section.

@@ -143,7 +143,7 @@ export default function Landing() {
   const headY = useTransform(progress, [0, 0.07], [0, -90]);
   const headlineGone = useProgressValue(progress, (p) => p > 0.07, false);
   const night = useTransform(progress, [0.53, 0.68, 0.84, 0.9], [0, 1, 1, 0]);
-  const drizzle = useTransform(progress, [0.36, 0.41, 0.53, 0.58], [0, 1, 1, 0]);
+  const drizzle = useTransform(progress, [0.4, 0.45, 0.53, 0.58], [0, 1, 1, 0]);
   useMotionValueEvent(drizzle, "change", (v) => {
     if (hopped) setAmbience(muted ? 0 : v);
   });

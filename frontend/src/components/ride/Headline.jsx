@@ -40,7 +40,7 @@ export const Headline = ({ style }) => (
     >
       <CoffeeTumbler className="h-12 w-10 shrink-0 md:h-14 md:w-12" />
       <p data-testid="hero-subheading" className="text-base font-medium leading-snug text-ink/80 md:text-lg">
-        <span className="font-extrabold text-ink">I'm Aish.</span> Ops taught me to fix things. Building taught me to ship them. This ride is why I'd be a good fit for Wispr's growth team.
+        <span className="font-extrabold text-ink">I'm Aish.</span> This ride is why I'd be a good fit for Wispr's growth team.
       </p>
     </motion.div>
   </motion.div>

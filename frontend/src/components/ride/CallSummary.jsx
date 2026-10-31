@@ -5,7 +5,7 @@ import { AVATAR } from "@/data/route";
 
 const WisprMark = ({ className }) => (
   <svg viewBox="0 0 48 48" className={className} fill="none" aria-hidden="true">
-    <rect x="2" y="2" width="44" height="44" rx="14" fill="#1F4A40" stroke="#0B0B0B" strokeWidth="2" />
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="#0B0B0B" stroke="#0B0B0B" strokeWidth="2" />
     <g stroke="#FEFFEE" strokeWidth="4.5" strokeLinecap="round">
       <line x1="13" y1="29" x2="13" y2="19" />
       <line x1="21.5" y1="33" x2="21.5" y2="15" />
@@ -103,7 +103,7 @@ export const CallSummary = () => {
                   <img src={AVATAR} alt="Aish" className="h-16 w-16 rounded-full object-cover md:h-24 md:w-24" />
                   <span className="absolute bottom-2 left-2.5 text-[11px] font-semibold text-white/70 md:text-sm">Aish</span>
                 </div>
-                <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-lavender">
+                <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-white">
                   <WisprMark className="h-12 w-12 md:h-16 md:w-16" />
                   <span className="absolute bottom-2 left-2.5 text-[11px] font-semibold text-ink/70 md:text-sm">Wispr</span>
                 </div>
@@ -131,9 +131,9 @@ export const CallSummary = () => {
                 className="flex h-full flex-col overflow-y-auto bg-cream p-5 md:p-8"
               >
                 <div className="flex shrink-0 items-center gap-4 border-b border-ink/10 pb-2 text-[11px] font-semibold text-ink/35 md:text-sm">
-                  <span>My thoughts</span>
-                  <span className="-mb-[9px] border-b-2 border-ink pb-2 text-ink">Summary</span>
+                  <span>My Thoughts</span>
                   <span>Transcript</span>
+                  <span className="-mb-[9px] border-b-2 border-ink pb-2 text-ink">Summary</span>
                 </div>
                 <div className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-ink/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ink/50 md:text-xs">
                   <Clock className="h-3 w-3" strokeWidth={2.5} /> 1 min read
