@@ -4,6 +4,7 @@ import { useMotionValueEvent } from "framer-motion";
 export const AVATAR = "/aishwarya-avatar.png?v=3";
 export const EMAIL = "aishwaryasudhakar12@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/aishwaryasudhakar01/";
+export const PORTFOLIO = "https://aishwaryas-portfolio.lovable.app";
 
 export const STOPS = [
   { id: "ctr", W: 220, dwell: [0.12, 0.16], at: 0.14, en: "CTR, Malleshwaram", kn: "ಸಿಟಿಆರ್, ಮಲ್ಲೇಶ್ವರಂ", eta: "10 min", here: "Benne Dosa time",

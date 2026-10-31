@@ -81,14 +81,14 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center pl-[34vw] pr-3 pt-[138px] md:items-center md:px-0 md:pt-0">
+    <div className="pointer-events-none absolute inset-0 z-50 flex items-start pl-[42vw] pr-3 pt-[130px] md:items-center md:pl-[calc(5vw+370px)] md:pr-[5vw] md:pt-0">
     <motion.div
       data-testid="dictation-bubble"
       initial={{ opacity: 0, y: -14, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -10, scale: 0.97 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="pointer-events-auto w-full rounded-[26px] bg-black p-4 pr-5 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-[540px] md:p-6"
+      className="pointer-events-auto w-full rounded-[26px] bg-black p-4 pr-5 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-full md:max-w-[540px] md:p-6"
     >
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-3">

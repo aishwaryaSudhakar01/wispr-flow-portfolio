@@ -20,7 +20,7 @@ export const StandingAvatar = ({ src, talking }) => (
       animate={{ opacity: 1, x: 0, y: 0 }}
       exit={{ opacity: 0, y: 30 }}
       transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      className="relative aspect-[501/894] h-[36svh] md:h-[min(74svh,620px)]"
+      className="relative aspect-[501/894] h-[30svh] md:h-[min(74svh,620px)]"
     >
       <img src={layer(src, "body")} alt="Aishwarya standing" className="absolute inset-0 h-full w-full" />
       <motion.div
