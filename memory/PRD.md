@@ -16,6 +16,9 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-07, iteration 22)
+- Added a bouncing arrow hint above the hop-in lever (Road.jsx): a small lavender circle badge with a downward ArrowDown icon, continuously bobbing, appears on page load and fades out (AnimatePresence) the moment the user pulls the lever (`hopped` becomes true). Self-tested via screenshots on desktop + mobile, confirmed visible pre-hop and gone post-hop.
+
 ## Implemented (2026-07, iteration 21)
 - Rain/drizzle now starts after Pune ends, not during it (useTransform range shifted from [0.36,0.41,0.53,0.58] to [0.4,0.45,0.53,0.58] in Landing.jsx, clearing Pune's dwell window [0.355,0.39]).
 - Uber's AutoCabin illustration shifted further left (pl-[7vw]→pl-[3vw], slightly smaller max-width) for more breathing room before the dictation card.

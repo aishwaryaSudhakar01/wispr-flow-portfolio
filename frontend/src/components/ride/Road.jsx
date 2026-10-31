@@ -1,4 +1,5 @@
-import { motion, useTransform, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useTransform, useSpring } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { AutoRickshaw } from "./BangaloreAuto";
 import { HopInLever } from "./HopInLever";
 import { Car, Bike, Bus } from "./Vehicles";
@@ -115,7 +116,20 @@ export const Road = ({ progress, world, stripX, dashPos, hopped, parked, onHop, 
         </motion.div>
       </motion.div>
 
-      <motion.div style={{ opacity: hintOpacity }} className="absolute right-4 top-[6%] md:right-[6vw] md:top-auto md:bottom-[18%]">
+      <motion.div style={{ opacity: hintOpacity }} className="absolute right-4 top-[6%] flex flex-col items-center md:right-[6vw] md:top-auto md:bottom-[18%]">
+        <AnimatePresence>
+          {!hopped && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 1.1, duration: 0.4 }} data-testid="hop-in-hint-arrow" className="mb-1.5">
+              <motion.span
+                animate={{ y: [0, 9, 0] }}
+                transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: 1.1 }}
+                className="grid h-9 w-9 place-items-center rounded-full border-3 border-ink bg-lavender shadow-[3px_3px_0_#0B0B0B] md:h-10 md:w-10"
+              >
+                <ArrowDown className="h-5 w-5 text-ink" strokeWidth={3} />
+              </motion.span>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <HopInLever hopped={hopped} onHop={onHop} />
       </motion.div>
     </div>
