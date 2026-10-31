@@ -21,7 +21,7 @@ export const CTRDrawing = ({ className = "" }) => (
       <path d="M212 172 Q236 146 260 172 Z" fill="#F2C46B" />
       <rect x="230" y="154" width="11" height="9" rx="2" fill={C} strokeWidth="2" />
     </g>
-    <T x="115" y="92.5" fontSize="11.5" fontWeight="800" fill={C} letterSpacing="0.5">SHRI SAGAR (C.T.R.)</T>
+    <T x="115" y="92.5" fontSize="17" fontWeight="800" fill={C} letterSpacing="1.5">CTR</T>
   </svg>
 );
 

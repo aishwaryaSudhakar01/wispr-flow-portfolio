@@ -69,8 +69,8 @@ const Mall = () => (
 const SMALL = ["CHAI POINT", "BAKERY", "MEDICALS", "XEROX", "TENDER COCONUT", "FRUIT STALL", "STATIONERY"];
 
 export const PLACES = [
-  { left: 106, w: "w-[30vw] md:w-[13vw]", el: <Shopfront name="PIZZA 4 PIECE" size={14} /> },
-  { left: 136, w: "w-[30vw] md:w-[13vw]", el: <Shopfront name="CARBON PARK" roof="#F2C46B" /> },
+  { left: 106, w: "w-[30vw] md:w-[13vw]", el: <Shopfront name="PIZZA 4PS" size={14} /> },
+  { left: 136, w: "w-[30vw] md:w-[13vw]", el: <Shopfront name="CUBBON PARK" roof="#F2C46B" size={13} /> },
   { left: 166, w: "w-[26vw] md:w-[12vw]", el: <Towers /> },
   { left: 194, w: "w-[26vw] md:w-[12vw]", el: <Temple /> },
   { left: 340, w: "w-[30vw] md:w-[13vw]", el: <Shopfront name="BRAHMA BREWS" roof="#F2C46B" /> },
