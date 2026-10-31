@@ -8,24 +8,28 @@ const BARS = [0.35, 0.6, 0.9, 0.55, 1, 0.7, 0.45, 0.8, 0.4, 0.65, 0.5];
 
 export const FlowButton = ({ listening }) => (
   <div data-testid="flow-dictation-button" data-listening={listening} className="pointer-events-none fixed left-1/2 top-[82px] z-50 -translate-x-1/2 md:top-[96px]">
-    <div className={`flex h-11 items-center gap-3 rounded-full bg-black px-1.5 transition-shadow duration-300 ${listening ? "shadow-[0_0_0_4px_rgba(234,215,251,0.5),0_0_30px_rgba(234,215,251,0.85)]" : ""}`}>
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#5C5C5C]">
-        <X className="h-4 w-4 text-white" strokeWidth={3} />
-      </span>
-      <span className="flex h-6 items-center gap-[3px]">
-        {BARS.map((h, i) => (
-          <motion.span
-            key={i}
-            className={`block w-[3px] shrink-0 rounded-full ${listening ? "bg-white" : "bg-white/70"}`}
-            animate={listening ? { height: [3, 20 * h, 5, 15 * h, 3] } : { height: 3 }}
-            transition={listening ? { duration: 0.8, repeat: Infinity, delay: i * 0.06 } : { duration: 0.3 }}
-          />
-        ))}
-      </span>
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white">
-        <Check className="h-4 w-4 text-black" strokeWidth={3.5} />
-      </span>
-    </div>
+    {listening ? (
+      <div className="flex h-11 items-center gap-3 rounded-full bg-black px-1.5 shadow-[0_0_0_4px_rgba(234,215,251,0.5),0_0_30px_rgba(234,215,251,0.85)]">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#5C5C5C]">
+          <X className="h-4 w-4 text-white" strokeWidth={3} />
+        </span>
+        <span className="flex h-6 items-center gap-[3px]">
+          {BARS.map((h, i) => (
+            <motion.span
+              key={i}
+              className="block w-[3px] shrink-0 rounded-full bg-white"
+              animate={{ height: [4, 22 * h, 6, 18 * h, 4] }}
+              transition={{ duration: 0.7, repeat: Infinity, delay: i * 0.055, ease: "easeInOut" }}
+            />
+          ))}
+        </span>
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white">
+          <Check className="h-4 w-4 text-black" strokeWidth={3.5} />
+        </span>
+      </div>
+    ) : (
+      <div className="h-7 w-16 rounded-full bg-[#9A9A9A]" />
+    )}
   </div>
 );
 
@@ -81,7 +85,7 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-50 flex items-start pl-[42vw] pr-3 pt-[130px] md:items-center md:pl-[calc(5vw+370px)] md:pr-[5vw] md:pt-0">
+    <div className="pointer-events-none absolute inset-0 z-50 flex items-start pl-[42vw] pr-3 pt-[158px] md:items-center md:pl-[calc(5vw+370px)] md:pr-[5vw] md:pt-0">
     <motion.div
       data-testid="dictation-bubble"
       initial={{ opacity: 0, y: -14, scale: 0.97 }}
