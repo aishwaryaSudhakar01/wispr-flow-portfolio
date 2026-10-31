@@ -1,0 +1,22 @@
+{
+  "summary": "Full regression + new-surface testing on desktop (1920x1080) and mobile (390x844). (1) Pune pacing: at 2800ms after scroll, the 'Quick detour / Bengaluru -> Pune' tag is visible but Shaniwar Wada scene is NOT yet visible (confirms the slower 3300ms crossfade). At ~5s the scene has appeared, dictation still absent. At ~7.5s dictation bubble appears (confirms the new 4900ms onReady). Pune Next works and transitions correctly to Uber. (2) NEW CallSummary: data-testid='call-summary-section' renders a laptop frame; call tiles (Aish avatar left, Wispr tile right) show first; 'call-ended-label' appears at ~1.2s; crossfades into 'notetaker-summary' with 'My thoughts/Summary/Transcript' tabs, '1 MIN READ' chip and serif title 'Why Aish wants to work at Wispr'. All 3 sections (summary-section-0/1/2) revealed one at a time, 'summary-generating' skeleton seen mid-generation. Every 'Aish' token (6 instances in CallSummary) is bold (font-weight 800) + orange rgb(217,84,31) matching tailwind rust #D9541F; '(Wispr Team)' is bold + violet rgb(124,58,237). summary-next-button starts disabled and is enabled once all 3 sections render; clicking it smooth-scrolls into closing-section. All 3 section headings ('Why Wispr', 'Why $3,000', 'Next steps') render fully on both viewports; mobile notetaker scrollHeight==clientHeight (594=594), desktop 577 vs 574 (3px, non-clipping, scroll-area). (3) EndOfRoad regression: budget-box, budget-title, budget-text are all absent (confirmed null). The 3 CTAs render with correct sublabels and span full card width in a flex row on desktop, stacked column on mobile. Headline 'Adjusted yet?' / 'There's room for one more on your growth team.' preserved. (4) Full end-to-end hop-in -> ctr -> hsr -> pune -> uber (Clean up swoosh + clean email verified) -> blr -> ucla -> CallSummary -> EndOfRoad completed on both viewports with ZERO console errors and ZERO page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: desktop notetaker-summary scrollHeight (577) is 3px taller than clientHeight (574) at 1920x1080 - content is still fully visible (overflow-y-auto inside laptop box swallows it) but the inner content essentially fills the box exactly. If any copy grows the laptop screen may need another small height bump. Non-blocking.",
+    "CallSummary.jsx useEffect depends only on [inView] which is correct; timers are cleaned up on unmount - good.",
+    "Rich text component correctly bolds 'Aish' and '(Wispr Team)' including inside the serif title."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A - frontend only", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "To navigate the ride: drag [data-testid='lever-handle'] vertically ~80px to hop in. For each stop, window.scrollTo(0, rideSection.offsetTop + at*(h-vh)), wait 2800ms for the 1.5s pause+typewriter, then click [data-testid='dictation-skip-button'] to skip typing, then click [data-testid='dictation-next-button'] to advance. Pune needs an extra ~5s wait after the initial 2800ms, and after Pune Next, wait ~3s for the leaving transition. Uber uses dictation-cleanup-button and shows dictation-clean-email after click. After UCLA Next, scrollIntoView() the CallSummary section; its full internal timeline is ~5900ms before summary-next-button becomes enabled."
+}

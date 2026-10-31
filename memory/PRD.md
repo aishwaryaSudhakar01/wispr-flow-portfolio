@@ -16,6 +16,12 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-07, iteration 20)
+- Pune detour slowed down for readability: entry timeline now 900ms (line draws) → 3300ms (crossfade to Shaniwar Wada, giving ~1s to read the "Quick detour" text) → 4900ms (dictation appears, giving ~1s to view the Shaniwar Wada scene).
+- NEW post-ride section (`CallSummary.jsx`): a normal (non-scroll-jacked) section inserted after the ride ends and before the closing section. Shows a laptop illustration — first a ~2s video-call wrap-up (Aish avatar tile + Wispr icon tile, "Call ended" label), then crossfades into a Wispr-Flow-notetaker-style summary ("My thoughts/Summary/Transcript" tabs, "1 MIN READ" chip, serif title "Why Aish wants to work at Wispr") that builds 3 sections one at a time with a skeleton "generating" placeholder before each (Why Wispr — 3 bullets, Why $3,000 — 2 bullets, Next steps — 1 action row). Every "Aish" mention is bold+orange (new `rust: #D9541F` tailwind color), "(Wispr Team)" is bold+violet. A "Next" button lights up once generation finishes and smooth-scrolls to the closing section.
+- EndOfRoad (closing section): removed the "What I'd do with $3,000" text box (that content now lives in CallSummary's "Why $3,000" section); the 3 CTA buttons now span the full card width (row on desktop, stacked on mobile) instead of sitting in a narrower column.
+- Verified via testing_agent (iteration_11, 100% pass, zero bugs, zero console errors) — full hop-in→ctr→hsr→pune→uber→blr→ucla→CallSummary→EndOfRoad ride confirmed end-to-end on desktop + mobile.
+
 ## Implemented (2026-07, iteration 19)
 - Hero H1 changed from "Meter's Running." to "Swalpa Adjust Maadi, Wispr." (two-line reveal, "Wispr." in moss with underline).
 - Closing h2 simplified to 2 lines only: "Adjusted yet?" (moss) + "There's room for one more on your growth team." (lavender highlight) — removed the old 3-line "Meter's Stopped / Swalpa adjust Maadi Wispr / Make room..." copy.
