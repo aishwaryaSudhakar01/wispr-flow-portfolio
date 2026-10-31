@@ -16,6 +16,9 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-10-31, iteration 16)
+- Fixed the floating Wispr "flow-dictation-button" for real this time: it's now ALWAYS visible once the ride starts (no longer hidden while a stop's dictation-bubble is open) — while actively listening/typing it shows a horizontal black pill with X/animated waveform/check (waveform bars now clearly animate height to feel "agentic"/actually-recording); while idle (driving between stops, or paused before/after typing) it collapses to a plain static dark-gray horizontal bar with no icons at all, matching the two reference images the user supplied. Bumped mobile dictation-bubble top clearance (130px→158px) so the always-visible pill never visually collides with the big bubble. Verified by testing_agent across mobile/1280/1920 — zero overlap, bars genuinely animating, idle state confirmed plain.
+
 ## Implemented (2026-10-31, iteration 15)
 - Fixed real, accurate India map outline in PuneDetour.jsx: traced directly from a user-supplied reference map image via OpenCV contour extraction + polygon simplification (not hand-guessed), now clearly recognizable (J&K zigzag top, NE "chicken neck" appendage, Gujarat/Kutch peninsula, tapering Kanyakumari tip); Bengaluru/Pune pins repositioned to real relative geography, and the "Pune" text label moved to sit clearly inside the landmass next to its pin (was rendering outside the outline).
 - Redesigned the Shaniwar Wada illustration into a recognizable gate-fort silhouette (twin rounded bastion towers, central dark arched doorway, projecting cream upper pavilion with crenellations) using only Wispr palette colors (cream/moss/ink).
