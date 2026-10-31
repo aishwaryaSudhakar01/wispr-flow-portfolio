@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward, Slack } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Check, StickyNote, Linkedin, Mail, MessageCircle, Presentation, SkipForward, Slack, Sparkles } from "lucide-react";
 
 const ICONS = { notes: StickyNote, linkedin: Linkedin, mail: Mail, chat: MessageCircle, presentation: Presentation, slack: Slack };
 
@@ -160,6 +160,136 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
     </div>
   );
 };
+
+export const UberDictationBubble = ({ stop, onListening, onNext }) => {
+  const { words, count, done: rawDone, skip } = useTypewriter(stop.raw, onListening, 950);
+  const [cleaning, setCleaning] = useState(false);
+  const [cleaned, setCleaned] = useState(false);
+  const cleanupTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(cleanupTimer.current), []);
+
+  const rawParagraphs = [];
+  let current = [];
+  words.slice(0, count).forEach((w) => {
+    if (w.newPara && current.length) {
+      rawParagraphs.push(current);
+      current = [];
+    }
+    current.push(w);
+  });
+  if (current.length) rawParagraphs.push(current);
+
+  const runCleanup = () => {
+    setCleaning(true);
+    cleanupTimer.current = setTimeout(() => {
+      setCleaning(false);
+      setCleaned(true);
+    }, 900);
+  };
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-50 flex items-start pl-[36vw] pr-2 pt-[184px] md:items-center md:pl-[calc(5vw+370px)] md:pr-[5vw] md:pt-16">
+    <motion.div
+      data-testid="dictation-bubble"
+      initial={{ opacity: 0, y: -14, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -10, scale: 0.97 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="pointer-events-auto w-full rounded-[26px] bg-black p-3.5 pr-4 text-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] md:w-full md:max-w-[540px] md:p-6"
+    >
+      <div className="flex max-h-[64svh] min-w-0 min-h-0 flex-col md:block md:max-h-none">
+        <div className="shrink-0 flex items-start justify-between gap-3">
+          <span data-testid="dictation-app-pill" className="inline-flex items-center gap-2 rounded-lg bg-lavender px-3 py-1.5 text-sm font-medium text-ink md:text-base">
+            <Mail className="h-4 w-4" strokeWidth={2.25} /> {stop.app}
+          </span>
+          <button type="button" onClick={cleaned ? onNext : undefined} aria-label="Close dictation" data-testid="dictation-close" className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black md:h-12 md:w-12">
+            <X className="relative h-5 w-5" strokeWidth={2.5} />
+          </button>
+        </div>
+        <div data-testid="dictation-text" className="mt-3 min-h-[4em] flex-1 overflow-y-auto md:mt-4 md:min-h-[6.5em] md:flex-none md:overflow-visible">
+          <AnimatePresence mode="wait">
+            {!cleaned ? (
+              <motion.div key="raw" exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className="space-y-2">
+                {rawParagraphs.map((para, pi) => (
+                  <p key={pi} className="rounded-2xl rounded-bl-sm bg-[#2A2A2A] px-3.5 py-2.5 text-[14px] italic leading-snug text-white/70 md:text-[15px]">
+                    {para.map((w, i) => (
+                      <motion.span key={i} initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16 }}>
+                        {w.text}{" "}
+                      </motion.span>
+                    ))}
+                  </p>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="clean"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                data-testid="dictation-clean-email"
+                className="space-y-1.5 text-[14.5px] font-medium leading-snug text-white/95 md:text-base"
+              >
+                {stop.text.map((line, i) =>
+                  line === "" ? (
+                    <div key={i} className="h-2" />
+                  ) : line.startsWith("- ") ? (
+                    <p key={i} className="flex gap-2 pl-1">
+                      <span className="text-lavender">•</span>
+                      <span>{line.slice(2)}</span>
+                    </p>
+                  ) : (
+                    <p key={i}>{line}</p>
+                  )
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <div className="mt-2 shrink-0 flex items-center justify-between gap-3">
+          <p data-testid="dictation-status" className="text-[13px] text-[#9A9A9A] md:text-lg">
+            {cleaned ? `Flow cleaned this into ${stop.app}.` : cleaning ? "Cleaning up…" : rawDone ? "Ready to clean up" : "Flow is listening…"}
+          </p>
+          {!rawDone && (
+            <button
+              type="button"
+              onClick={skip}
+              data-testid="dictation-skip-button"
+              className="flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#9A9A9A] transition-colors duration-150 hover:text-white"
+            >
+              Skip ahead <SkipForward className="h-3.5 w-3.5" strokeWidth={2.5} />
+            </button>
+          )}
+        </div>
+        <div className="mt-3 shrink-0 flex justify-end md:mt-4">
+          {!cleaned ? (
+            <button
+              type="button"
+              data-testid="dictation-cleanup-button"
+              disabled={!rawDone || cleaning}
+              onClick={runCleanup}
+              className="flex items-center gap-2 rounded-xl bg-lavender px-4 py-2 text-[13px] font-bold text-ink transition-[opacity,transform] duration-200 hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:px-5 md:py-2.5 md:text-base"
+            >
+              <Sparkles className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+              {cleaning ? "Agentically cleaning…" : "It's agentically cleaning everything up"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-testid="dictation-next-button"
+              onClick={onNext}
+              className="rounded-xl bg-[#EFEBE3] px-6 py-2 text-base font-medium text-ink transition-[opacity,transform] duration-200 hover:scale-[1.03] active:scale-95 md:py-2.5 md:text-lg"
+            >
+              Next
+            </button>
+          )}
+        </div>
+      </div>
+    </motion.div>
+    </div>
+  );
+};
+
 
 export const HeadingLine = ({ text }) => (
   <motion.p

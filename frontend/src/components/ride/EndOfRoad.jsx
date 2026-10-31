@@ -14,7 +14,8 @@ const Reveal = ({ children, delay = 0, className = "" }) => (
   </motion.div>
 );
 
-const BTN = "inline-flex items-center justify-center gap-3 rounded-full border-3 border-ink px-6 py-3.5 text-base font-extrabold shadow-[5px_5px_0_#0B0B0B] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#0B0B0B] active:translate-y-0.5 active:shadow-[2px_2px_0_#0B0B0B] md:text-lg";
+const BTN = "flex items-center gap-3.5 rounded-2xl border-3 border-ink px-5 py-3 text-left shadow-[5px_5px_0_#0B0B0B] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#0B0B0B] active:translate-y-0.5 active:shadow-[2px_2px_0_#0B0B0B]";
+const ICON_WRAP = "grid h-10 w-10 shrink-0 place-items-center rounded-full";
 
 export const EndOfRoad = () => (
   <section data-testid="closing-section" className="relative flex min-h-[100svh] flex-col bg-cream">
@@ -31,15 +32,33 @@ export const EndOfRoad = () => (
       </Reveal>
       <Reveal delay={0.15} className="mt-8 md:mt-10">
         <div data-testid="cta-container" className="flex flex-col gap-6 rounded-[28px] border-3 border-ink bg-lavender p-6 shadow-[6px_6px_0_#0B0B0B] md:flex-row md:items-stretch md:gap-8 md:p-8">
-          <div className="flex flex-col justify-center gap-3.5 md:w-[250px] md:shrink-0">
+          <div className="flex flex-col justify-center gap-3 md:w-[270px] md:shrink-0">
             <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking your ride")}`} data-testid="book-ride-button" className={`${BTN} bg-cream text-ink`}>
-              <Mail className="h-5 w-5" strokeWidth={2.75} /> Book this ride
+              <span className={`${ICON_WRAP} bg-ink/10`}>
+                <Mail className="h-5 w-5" strokeWidth={2.75} />
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-base font-extrabold md:text-lg">Book this ride</span>
+                <span className="text-xs font-medium text-ink/65">Start with an email.</span>
+              </span>
             </a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-testid="linkedin-button" className={`${BTN} bg-moss text-cream`}>
-              <Linkedin className="h-5 w-5" strokeWidth={2.75} /> LinkedIn
+              <span className={`${ICON_WRAP} bg-cream/15`}>
+                <Linkedin className="h-5 w-5" strokeWidth={2.75} />
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-base font-extrabold md:text-lg">Grab a filter coffee</span>
+                <span className="text-xs font-medium text-cream/70">Let's connect on LinkedIn.</span>
+              </span>
             </a>
             <a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" data-testid="portfolio-button" className={`${BTN} bg-ink text-cream`}>
-              <Map className="h-5 w-5" strokeWidth={2.75} /> See the full map
+              <span className={`${ICON_WRAP} bg-cream/10`}>
+                <Map className="h-5 w-5" strokeWidth={2.75} />
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-base font-extrabold md:text-lg">See the full map</span>
+                <span className="text-xs font-medium text-cream/60">The full story.</span>
+              </span>
             </a>
           </div>
           <div className="hidden w-px self-stretch bg-ink/15 md:block" />

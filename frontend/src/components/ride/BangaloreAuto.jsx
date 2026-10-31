@@ -15,7 +15,7 @@ const Wheel = ({ cx, cy, r, rotate, dim }) => (
   </motion.g>
 );
 
-export const AutoRickshaw = ({ wheelRotate, running, passenger = true, uber = false }) => (
+export const AutoRickshaw = ({ wheelRotate, running, passenger = true, uber = false, dictating = false }) => (
   <svg viewBox="0 0 200 150" className="h-auto w-full overflow-visible" fill="none" data-testid="auto-rickshaw-svg" aria-label="Bangalore auto rickshaw">
     <defs>
       <clipPath id="seat-clip">
@@ -52,6 +52,14 @@ export const AutoRickshaw = ({ wheelRotate, running, passenger = true, uber = fa
       <circle cx="189" cy="96" r="6" fill="#FFF6B0" />
       <path d="M14 118 H6" />
     </g>
+    {dictating && (
+      <g data-testid="cabin-dictating">
+        <rect x="93" y="52" width="16" height="25" rx="3" fill="#0B0B0B" stroke="#FEFFEE" strokeWidth="1.5" />
+        <rect x="95.5" y="55.5" width="11" height="15" rx="1" fill="#EAD7FB" />
+        <motion.circle cx="113" cy="48" r="3" fill="none" stroke="#EAD7FB" strokeWidth="2" animate={{ scale: [1, 1.6, 1], opacity: [0.8, 0.2, 0.8] }} transition={{ duration: 1, repeat: Infinity }} />
+        <motion.circle cx="113" cy="48" r="6.5" fill="none" stroke="#EAD7FB" strokeWidth="1.5" animate={{ scale: [1, 1.6, 1], opacity: [0.5, 0, 0.5] }} transition={{ duration: 1, repeat: Infinity, delay: 0.2 }} />
+      </g>
+    )}
     {uber && (
       <g data-testid="uber-auto-sign">
         <rect x="24" y="100" width="52" height="14" rx="3" fill={K} />

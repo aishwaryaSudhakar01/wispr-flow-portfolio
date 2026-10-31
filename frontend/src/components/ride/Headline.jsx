@@ -12,7 +12,7 @@ const Line = ({ children, delay }) => (
 );
 
 export const Headline = ({ style }) => (
-  <motion.div style={style} className="absolute inset-x-0 top-[92px] z-20 px-5 md:top-[104px] md:px-[6vw]" data-testid="hero-section">
+  <motion.div style={style} className="absolute inset-x-0 top-[104px] z-20 px-5 md:top-[116px] md:px-[6vw]" data-testid="hero-section">
     <h1 data-testid="hero-headline" className="font-black leading-[0.92] tracking-[-0.035em] text-ink" style={{ fontSize: "clamp(2.6rem, min(10.5vw, 12svh), 8.4rem)" }}>
       <Line delay={0.35}>
         Meter's{" "}

@@ -10,9 +10,9 @@ const IndiaMap = ({ phase }) => (
     initial={{ opacity: 0 }}
     animate={{ opacity: phase >= 2 ? 0 : 1 }}
     transition={{ duration: 0.6 }}
-    className="absolute inset-0 flex items-center justify-center"
+    className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 md:flex-row md:justify-center md:gap-14 lg:gap-24"
   >
-    <svg viewBox="0 0 760 850" className="h-[58svh] w-auto max-w-[80vw] md:h-[64svh]" aria-hidden="true">
+    <svg viewBox="0 0 760 850" className="h-[38svh] w-auto shrink-0 md:h-[60svh]" aria-hidden="true">
       <path d={INDIA_PATH} fill="#FEFFEE" stroke="#0B0B0B" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
       <motion.circle
         cx="253"
@@ -49,16 +49,24 @@ const IndiaMap = ({ phase }) => (
     </svg>
     <AnimatePresence>
       {phase >= 1 && (
-        <motion.span
+        <motion.div
           data-testid="pune-detour-tag"
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 8 }}
-          transition={{ delay: 0.9, duration: 0.4 }}
-          className="absolute left-1/2 top-[12%] -translate-x-1/2 whitespace-nowrap rounded-full border-3 border-ink bg-lavender px-4 py-1.5 text-xs font-bold text-ink shadow-[3px_3px_0_#0B0B0B] md:text-sm"
+          exit={{ opacity: 0, y: 14 }}
+          transition={{ delay: 0.9, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[300px] text-center md:max-w-xs md:text-left"
         >
-          Quick detour: a consulting stint
-        </motion.span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border-3 border-ink bg-lavender px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_#0B0B0B] md:text-xs">
+            Quick detour
+          </span>
+          <h3 className="mt-3 text-2xl font-black leading-[1.1] tracking-[-0.02em] text-ink md:text-4xl">
+            Bengaluru <span className="text-moss">&rarr;</span> Pune
+          </h3>
+          <p className="mt-2 text-sm font-medium text-ink/70 md:text-base">
+            A short consulting stint, before the ride rolls back to Bangalore.
+          </p>
+        </motion.div>
       )}
     </AnimatePresence>
   </motion.div>

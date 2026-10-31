@@ -9,9 +9,9 @@ import { Road } from "@/components/ride/Road";
 import { EndOfRoad } from "@/components/ride/EndOfRoad";
 import { NightSky, DrizzleTint, Rain } from "@/components/ride/Night";
 import { FlyingPlane } from "@/components/ride/Flight";
-import { StandingAvatar, StopBackdrop } from "@/components/ride/StandingAvatar";
+import { StandingAvatar, StopBackdrop, AutoCabin } from "@/components/ride/StandingAvatar";
 import { PuneDetour } from "@/components/ride/PuneDetour";
-import { FlowButton, DictationBubble } from "@/components/ride/Dictation";
+import { FlowButton, DictationBubble, UberDictationBubble } from "@/components/ride/Dictation";
 import { WORLD_IN, WORLD_OUT, STOPS, useProgressValue } from "@/data/route";
 
 export default function Landing() {
@@ -28,6 +28,18 @@ export default function Landing() {
   const [rideFinished, setRideFinished] = useState(false);
   const visited = useRef(0);
   const lockY = useRef(null);
+  const activeTimer = useRef(null);
+
+  useEffect(() => {
+    STOPS.forEach((s) => {
+      if (s.cabin) return;
+      ["body", "head", "front"].forEach((part) => {
+        const img = new Image();
+        img.src = s.pose.replace(".png", `-${part}.png`);
+        img.decode?.().catch(() => {});
+      });
+    });
+  }, []);
 
   useEffect(() => {
     let id;
@@ -50,7 +62,8 @@ export default function Landing() {
       lenisRef.current?.stop();
       window.scrollTo(0, y);
       document.documentElement.classList.add("ride-paused");
-      setActive(visited.current);
+      const stopIndex = visited.current;
+      activeTimer.current = setTimeout(() => setActive(stopIndex), 2500);
     };
     const block = (e) => {
       if (lockY.current != null && e.cancelable) e.preventDefault();
@@ -64,6 +77,7 @@ export default function Landing() {
     window.addEventListener("keydown", keys);
     return () => {
       cancelAnimationFrame(id);
+      clearTimeout(activeTimer.current);
       window.removeEventListener("wheel", block);
       window.removeEventListener("touchmove", block);
       window.removeEventListener("keydown", keys);
@@ -75,6 +89,7 @@ export default function Landing() {
     if (visited.current === STOPS.length - 1) setRideFinished(true);
     visited.current += 1;
     lockY.current = null;
+    clearTimeout(activeTimer.current);
     document.documentElement.classList.remove("ride-paused");
     setActive(-1);
     setListening(false);
@@ -176,12 +191,20 @@ export default function Landing() {
           </AnimatePresence>
           <AnimatePresence>
             {active >= 0 && !puneLeaving && (STOPS[active].id !== "pune" || puneReady) && (
-              <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />
+              STOPS[active].cabin ? (
+                <AutoCabin key="uber-cabin" dictating={listening} />
+              ) : (
+                <StandingAvatar key={STOPS[active].id} src={STOPS[active].pose} talking={listening} />
+              )
             )}
           </AnimatePresence>
           <AnimatePresence>
             {active >= 0 && !puneLeaving && (STOPS[active].id !== "pune" || puneReady) && (
-              <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={handleNext} />
+              STOPS[active].cabin ? (
+                <UberDictationBubble key="uber-dictation" stop={STOPS[active]} onListening={setListening} onNext={handleNext} />
+              ) : (
+                <DictationBubble key={STOPS[active].id} stop={STOPS[active]} onListening={setListening} onNext={handleNext} />
+              )
             )}
           </AnimatePresence>
         </div>
