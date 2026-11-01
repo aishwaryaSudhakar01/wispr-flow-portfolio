@@ -1,4 +1,5 @@
-import { motion, useMotionValue, animate } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
+import { Pointer } from "lucide-react";
 
 const TRAVEL = 54;
 
@@ -43,6 +44,20 @@ export const HopInLever = ({ hopped, onHop }) => {
             whileHover={hopped ? {} : { scale: 1.08 }}
             className="absolute left-1/2 top-1 -ml-[17px] block h-[34px] w-[34px] cursor-grab rounded-full border-3 border-ink bg-moss active:cursor-grabbing"
           />
+          <AnimatePresence>
+            {!hopped && (
+              <motion.span
+                initial={{ opacity: 0 }}
+                exit={{ opacity: 0 }}
+                animate={{ y: [0, 0, TRAVEL, TRAVEL, 0], opacity: [0, 1, 1, 0, 0] }}
+                transition={{ duration: 2.2, times: [0, 0.08, 0.55, 0.78, 1], repeat: Infinity, repeatDelay: 0.6, ease: "easeInOut", delay: 1.1 }}
+                data-testid="hop-in-hint-hand"
+                className="pointer-events-none absolute left-1/2 top-1 -ml-[19px] grid h-[38px] w-[38px] place-items-center"
+              >
+                <Pointer className="h-7 w-7 -rotate-12 text-ink drop-shadow-[1px_2px_0_rgba(254,255,238,0.9)]" strokeWidth={2.5} fill="#FEFFEE" />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </span>
         <span className="pr-2">
           <span data-testid="lever-status" className="block text-[11px] font-bold uppercase tracking-[0.18em] text-moss">

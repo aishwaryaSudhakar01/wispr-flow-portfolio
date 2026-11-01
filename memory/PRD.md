@@ -16,6 +16,9 @@ User answers: Name "Swalpa Adjust Maadi". Intro "Squeeze in. It's a long ride fr
 ## Architecture
 Frontend only (React + Tailwind + framer-motion + lenis). Landing at /src/pages/Landing.jsx; components in /src/components/ride/. Web Audio honk in /src/lib/honk.js. No backend use yet.
 
+## Implemented (2026-07, iteration 25)
+- Replaced the hop-in lever's bouncing-arrow hint with an animated dragging-hand icon (lucide `Pointer`) layered directly on top of the lever's actual handle, inside HopInLever.jsx. It fades in at the handle's resting position, visibly pulls down the full travel distance, holds a beat at the bottom, then fades out and loops — directly demonstrating the drag gesture on the real interactive element instead of a disconnected arrow badge beside it. Removed the old standalone arrow badge from Road.jsx. Self-tested via screenshots across the animation cycle (hand visible at top, mid-pull, faded) — renders correctly, no console errors.
+
 ## Implemented (2026-07, iteration 24)
 - Text fixes per user request: roadside shopfront "PIZZA 4 PIECE" → "PIZZA 4PS" and "CARBON PARK" → "CUBBON PARK" (Bangalore.jsx); CTR landmark building sign simplified from "SHRI SAGAR (C.T.R.)" to just "CTR" (Landmarks.jsx). Verified via screenshot at the CTR stop.
 - User also reported the UCLA avatar's "Lovable Campus Ambassador" lanyard not showing; walked the full ride end-to-end (hop-in → ctr → hsr → pune → uber → blr → ucla) and it rendered correctly every time — user confirmed it's now working on their end (likely a transient load glitch), no code change needed.
