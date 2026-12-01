@@ -91,6 +91,7 @@ html, body { overflow-x: clip; }
 .lenis.lenis-stopped { overflow: clip; }
 html.ride-paused, html.ride-paused body { overflow: clip; overscroll-behavior: none; }
 html.ride-paused body { touch-action: none; }
+html.ride-paused [data-testid="dictation-text"] { touch-action: pan-y; }
 
 body::after {
     content: "";

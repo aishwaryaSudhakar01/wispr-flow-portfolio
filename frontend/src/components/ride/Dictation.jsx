@@ -118,7 +118,7 @@ export const DictationBubble = ({ stop, onListening, onNext }) => {
             {stop.incoming}
           </motion.div>
         )}
-        <div data-testid="dictation-text" className="mt-3 min-h-[4em] flex-1 overflow-y-auto space-y-2 text-[15.5px] font-semibold leading-snug md:mt-4 md:min-h-[6.5em] md:flex-none md:overflow-visible md:space-y-2.5 md:text-xl">
+        <div data-testid="dictation-text" data-lenis-prevent className="mt-3 min-h-[4em] flex-1 overflow-y-auto overscroll-contain space-y-2 text-[15.5px] font-semibold leading-snug md:mt-4 md:min-h-[6.5em] md:flex-none md:overflow-visible md:space-y-2.5 md:text-xl">
           {paragraphs.map((para, pi) => (
             <p key={pi}>
               {para.map((w, i) => (
@@ -216,7 +216,7 @@ export const UberDictationBubble = ({ stop, onListening, onNext }) => {
             <X className="relative h-5 w-5" strokeWidth={2.5} />
           </button>
         </div>
-        <div data-testid="dictation-text" className="mt-3 min-h-[4em] flex-1 overflow-y-auto md:mt-4 md:min-h-[6.5em] md:flex-none md:overflow-visible">
+        <div data-testid="dictation-text" data-lenis-prevent className="mt-3 min-h-[4em] flex-1 overflow-y-auto overscroll-contain md:mt-4 md:min-h-[6.5em] md:flex-none md:overflow-visible">
           <AnimatePresence mode="wait">
             {!cleaned ? (
               <motion.div key="raw" exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className="space-y-2">

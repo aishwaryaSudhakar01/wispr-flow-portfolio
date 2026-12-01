@@ -67,7 +67,9 @@ export default function Landing() {
       activeTimer.current = setTimeout(() => setActive(stopIndex), 1500);
     };
     const block = (e) => {
-      if (lockY.current != null && e.cancelable) e.preventDefault();
+      if (lockY.current == null || !e.cancelable) return;
+      if (e.target.closest?.('[data-testid="dictation-text"]')) return;
+      e.preventDefault();
     };
     const keys = (e) => {
       if (lockY.current != null && [" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"].includes(e.key) && e.target === document.body) e.preventDefault();
